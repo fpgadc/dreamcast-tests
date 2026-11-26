@@ -101,6 +101,12 @@ static void pvrio_hw_say(const char *text);
 #ifdef REG_OVERRIDE
 static const struct { uint32_t addr, value; } pvrio_override[] = { REG_OVERRIDE };
 #endif
+#ifndef _arch_dreamcast
+/* on a PC: the last value written to each register (offset from 0x005f8000), so that a test can read one back as it
+   would on a console (pvrio_reg_last; timemeas's PC emission, TM_EMIT) */
+static uint32_t pvrio_reg_shadow[0x2000 / 4];
+static uint32_t pvrio_reg_last(uint32_t addr) { return pvrio_reg_shadow[(addr & 0x1fffu) >> 2]; }
+#endif
 static void pvrio_reg(uint32_t addr, uint32_t value) {
 #ifdef REG_OVERRIDE
     unsigned o;
@@ -109,6 +115,9 @@ static void pvrio_reg(uint32_t addr, uint32_t value) {
             value = pvrio_override[o].value;
 #endif
     pvrio_hash('R', addr, &value, 1);
+#ifndef _arch_dreamcast
+    pvrio_reg_shadow[(addr & 0x1fffu) >> 2] = value;
+#endif
     pvrio_hw_reg(addr, value);
 }
 static void pvrio_w32(uint32_t addr, const uint32_t *words, int count) {
@@ -197,6 +206,7 @@ static void pvrio_video(int fb_packmode, uint32_t fb) {
     int depth = fb_packmode == fb_packmode_0888 ? 3 : fb_packmode == fb_packmode_565 ? 1 : 0;
     printf("# display\n");
     printf("reg FB_R_CTRL %08x\n", (unsigned)(0x00800001 | depth << 2));
+    pvrio_reg_shadow[0x044 >> 2] = 0x00800001u | (uint32_t)depth << 2;
     printf("reg FB_R_SIZE %08x\n", (unsigned)(1 << 20 | 479 << 10 | (words - 1)));
     printf("reg FB_R_SOF1 %08x\nreg FB_R_SOF2 %08x\nreg SPG_CONTROL 00000100\n", (unsigned)fb, (unsigned)fb);
 }

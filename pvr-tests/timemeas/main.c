@@ -56,6 +56,29 @@
 #include <dc/perfctr.h>
 #endif
 
+/* TM_EMIT (a PC build: gcc -DTM_EMIT, make -C pvr-tests/timemeas emit): the timed scenes for a simulator of the core
+   (polly2-rtl's p2-offline). The scenes are sent as on a console, but nothing is timed here: each measured render is
+   preceded by "echo T <what> <a> <b> <c> <d>" (each palette clock render by "echo O <what> <k> <tiles>", then its
+   pixels "echo R <tile> <y> ..." read back), and the simulator's own clocks of the renders that follow make the
+   console's "T ... W ..." line (polly2-rtl tools/timing/tm_log.py), so that analyze.py, order.py and the rest read a
+   simulated run as they read a console's log. Every other line the console prints (F, L, P, "T end") is echoed too.
+   TM_REPS (1): renders of each scene; with more, the first is a warm-up as on a console and the rest are timed. The
+   pages are not drawn. */
+#if defined(TM_EMIT) && defined(_arch_dreamcast)
+#error "TM_EMIT is the PC emission of the timed scenes"
+#endif
+#if defined(_arch_dreamcast) || defined(TM_EMIT)
+#define TM_TIMED
+#endif
+/* a register read or written outside pvrsetup.h's sequence: directly on a console, through pvrio on a PC */
+#ifdef _arch_dreamcast
+#define TM_REG_RD(a)    (*(volatile uint32_t *)(0xa05f8000 + (a)))
+#define TM_REG_WR(a, v) (*(volatile uint32_t *)(0xa05f8000 + (a)) = (v))
+#else
+#define TM_REG_RD(a)    pvrio_reg_last(a)
+#define TM_REG_WR(a, v) pvrio_reg((a), (v))
+#endif
+
 #define ONE_TILE    0x3e0000u       /* 32 bit area, unused: the region array of one tile */
 #define ONE_TILE_NW 0x3e0100u       /* the same with the tile not written out */
 #define MANY_TILES  0x3e0200u       /* region arrays of n tiles */
@@ -377,7 +400,35 @@ static void layout(int L) {
     }
 }
 
-#ifdef _arch_dreamcast
+#ifdef TM_TIMED
+#ifndef _arch_dreamcast
+/* TM_EMIT: what the console prints becomes "echo" lines of the command stream (the simulator prints them in order with
+   its own lines); a line may be printed in pieces */
+#include <stdarg.h>
+#ifndef TM_REPS
+#define TM_REPS 1
+#endif
+static char tm_line[8192];
+static int tm_len;
+static int tm_echo(const char *fmt, ...) {
+    va_list ap;
+    char *nl;
+    int n;
+    va_start(ap, fmt);
+    n = vsnprintf(tm_line + tm_len, sizeof(tm_line) - (size_t)tm_len, fmt, ap);
+    va_end(ap);
+    if(n > 0) tm_len += n;
+    if(tm_len > (int)sizeof(tm_line) - 1) tm_len = (int)sizeof(tm_line) - 1;
+    while((nl = memchr(tm_line, '\n', (size_t)tm_len))) {
+        *nl = 0;
+        printf("echo %s\n", tm_line);
+        tm_len -= (int)(nl + 1 - tm_line);
+        memmove(tm_line, nl + 1, (size_t)tm_len);
+    }
+    return n;
+}
+#define printf(...) tm_echo(__VA_ARGS__)
+#endif
 /* ---- a render of the one tile, timed ---- */
 typedef struct { uint32_t isp, tsp; } times_t;
 
@@ -440,6 +491,14 @@ static void prepare(void) {
     pvrio_reg(FB_Y_CLIP_addr, clip_y ? clip_y : pvr_frame.FB_Y_CLIP);
 }
 
+#ifndef _arch_dreamcast
+static times_t go(void) {           /* TM_EMIT: the render; the simulator times it */
+    times_t t = { 0, 0 };
+    pvrio_reg(STARTRENDER_addr, 0xffffffff);
+    pvrio_wait(PVRIO_RENDER_DONE);
+    return t;
+}
+#else
 static times_t go(void) {
     volatile uint32_t *status = (volatile uint32_t *)0xa05f6900;        /* SB_ISTNRM: bit 0 video, 1 ISP, 2 TSP */
     volatile uint32_t *start = (volatile uint32_t *)(0xa05f8000 + STARTRENDER_addr);
@@ -466,6 +525,7 @@ static times_t go(void) {
     irq_restore(old);
     return t;
 }
+#endif
 
 static void sort(uint32_t *v, int n) {
     int i, j;
@@ -565,6 +625,17 @@ static void zk_region(const zk_entry_t *en, int n) {
 /* The lists are sent: render REPS times; the least and the middle of the ISP's time, of the TSP's, and of TSP
    minus ISP. (A tile that is not written out, no_writeout in its region array entry, never raises the TSP's
    bit: that bit is the end of the write-out. So there is no measuring the TSP without it.) */
+#ifndef _arch_dreamcast
+static void measure(const char *what, int a, int b, int c, int d) {
+    int k;
+    prepare();
+    pvrio_reg(REGION_BASE_addr, region_addr);
+    printf("T %s %d %d %d %d\n", what, a, b, c, d);
+    for(k = 0; k < TM_REPS; k++)
+        go();
+    pvr_frame_begin();
+}
+#else
 static void measure(const char *what, int a, int b, int c, int d) {
     const volatile uint32_t *fb = (const volatile uint32_t *)(0xa5000000 + SETUP_FB);
     uint32_t isp[REPS], tsp[REPS], dif[REPS];
@@ -583,6 +654,7 @@ static void measure(const char *what, int a, int b, int c, int d) {
            (unsigned long)(fb[0] & 0xffffff), (unsigned long)(fb[20 * 640 + 20] & 0xffffff));       /* the 0888 pixels (0, 0) and (20, 20) */
     pvr_frame_begin();
 }
+#endif
 
 /* The opaque list of the TSP scenes starts with 48 quads that never pass the depth test: ONE_TILE has an entry
    in front that draws nothing, whose background the TSP shades for about 2070 counts, and the ISP's work on
@@ -678,7 +750,30 @@ static void spantex_scene(int uf, int K, int L) {
     }
 }
 
-#ifdef TM_ORDER
+#if defined(TM_ORDER) && !defined(_arch_dreamcast)
+/* TM_EMIT: the palette clock's render; the simulator writes palette entry 0 while it runs (polly2-rtl P2_TIMED_WRITES)
+   and fills in "writes w counts c" */
+static void order_go(const char *what, int k, int ntiles) {
+    uint32_t line[32];
+    int x, y, n;
+    prepare();
+    pvrio_reg(REGION_BASE_addr, region_addr);
+    pvrio_reg(0x1000, 0xff000000u);         /* PALETTE_RAM[0] */
+    printf("O %s %d %d\n", what, k, ntiles);
+    go();
+    for(n = 0; n < ntiles; n++) {
+        const int tx = n / SETUP_TILES_Y, ty = n % SETUP_TILES_Y;
+        for(y = 0; y < 32; y++) {
+            pvrio_read32(SETUP_FB + (uint32_t)(((ty * 32 + y) * 640 + tx * 32) * 4), 32, line);
+            printf("R %d %d", n, y);
+            for(x = 0; x < 32; x++)
+                printf(" %lx", (unsigned long)(line[x] & 0xffffff));
+            printf("\n");
+        }
+    }
+    pvr_frame_begin();
+}
+#elif defined(TM_ORDER)
 /* The palette clock. Every pixel of the scene is an 8 bpp palette texel of index 0, decal, point sampled, and
    palette entry 0 (ARGB8888) is rewritten with a counter while the render runs. A pixel's colour is the
    counter when the TSP looked the entry up: when it was shaded. Lines "O what k tiles writes w counts c" (w
@@ -736,9 +831,8 @@ static void run_all(void) {
 
     /* The display reads the framebuffer once a scan line, and the core waits while it does: with the display on,
        times jitter in steps of about 600 counts (3 microseconds). So the display is off while this runs. */
-    volatile uint32_t *fb_r_ctrl = (volatile uint32_t *)(0xa05f8000 + 0x44);
-    const uint32_t fb_r = *fb_r_ctrl;
-    *fb_r_ctrl = fb_r & ~1u;
+    const uint32_t fb_r = TM_REG_RD(FB_R_CTRL_addr);
+    TM_REG_WR(FB_R_CTRL_addr, fb_r & ~1u);
     printf("T display %lx off\n", (unsigned long)fb_r);
     for(f = 0; f < NUM_FORMATS; f++) printf("F %d %s\n", f, formats[f].name);
     for(L = 0; L < NUM_LAYOUTS; L++) printf("L %d %s\n", L, layout_names[L]);
@@ -824,7 +918,7 @@ static void run_all(void) {
         vis = DepthMode_Always; bg_depth = 0; cur = &formats[0];
     }
 #ifdef TM_ALLF
-    *fb_r_ctrl = fb_r;
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
     return;
 #endif
@@ -947,7 +1041,7 @@ static void run_all(void) {
         bg_fmt = NULL;
         tex = tex_keep;
     }
-    *fb_r_ctrl = fb_r;
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
     return;
 #endif
@@ -1001,7 +1095,7 @@ static void run_all(void) {
                 }
         region_addr = ONE_TILE;
     }
-    *fb_r_ctrl = fb_r;
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
     return;
 #endif
@@ -1014,13 +1108,12 @@ static void run_all(void) {
        3 565; 4 565 with the offset bit and an offset colour of 0; 5 565 with an offset colour (as rows);
        6 untextured + 32 primitives that never pass, untextured; 7 the same with those 565 with an offset of 0. */
     {
-        volatile uint32_t *fb_w_ctrl = (volatile uint32_t *)(0xa05f8000 + FB_W_CTRL_addr);
-        const uint32_t fbw = *fb_w_ctrl;
+        const uint32_t fbw = TM_REG_RD(FB_W_CTRL_addr);
         static const int pn[2] = { 32, 64 }, pf[8] = { 0, 0, 0, 2, 4, 4, 0, 0 };
         int pk, pi, t, j;
         for(pk = 0; pk < 8; pk++)
             for(pi = 0; pi < 2; pi++) {
-                *fb_w_ctrl = pk == 1 ? ((fbw & ~15u) | 1u) : fbw;
+                TM_REG_WR(FB_W_CTRL_addr, pk == 1 ? ((fbw & ~15u) | 1u) : fbw);
                 region_nowo = pk == 2;
                 sprite_offs = pk == 4 || pk == 7 ? 0 : 0x00202020u;
                 tiles_region(pn[pi]);
@@ -1036,13 +1129,13 @@ static void run_all(void) {
                 }
                 measure("pfetch", pk, pn[pi], 0, 0);
             }
-        *fb_w_ctrl = fbw;
+        TM_REG_WR(FB_W_CTRL_addr, fbw);
         region_nowo = 0;
         sprite_offs = 0x00202020u;
         region_addr = ONE_TILE;
     }
 #ifdef TM_PFETCH
-    *fb_r_ctrl = fb_r;
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
     return;
 #endif
@@ -1086,7 +1179,7 @@ static void run_all(void) {
         region_addr = ONE_TILE;
     }
 #ifdef TM_ROWS
-    *fb_r_ctrl = fb_r;
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
     return;
 #endif
@@ -1100,13 +1193,12 @@ static void run_all(void) {
        in tiles of the TSP's pace. A queue of tiles leads by the same number of tiles in every k; a queue of runs
        by fewer tiles the more runs a tile has; a queue of primitives tells 2 from 3. */
     {
-        volatile uint32_t *fb_w_ctrl = (volatile uint32_t *)(0xa05f8000 + FB_W_CTRL_addr);
-        const uint32_t fbw = *fb_w_ctrl;
+        const uint32_t fbw = TM_REG_RD(FB_W_CTRL_addr);
         static const int qn[4] = { 8, 16, 32, 64 };
         int qk, qi, t, j;
         for(qk = 0; qk < 9; qk++)
             for(qi = 0; qi < 4; qi++) {
-                *fb_w_ctrl = qk == 1 ? ((fbw & ~15u) | 1u) : fbw;
+                TM_REG_WR(FB_W_CTRL_addr, qk == 1 ? ((fbw & ~15u) | 1u) : fbw);
                 tiles_region(qn[qi]);
                 region_addr = MANY_TILES;
                 ta_list_begin(ListType_Opaque);
@@ -1132,11 +1224,11 @@ static void run_all(void) {
                 }
                 measure("ispq", qk, qn[qi], 0, 0);
             }
-        *fb_w_ctrl = fbw;
+        TM_REG_WR(FB_W_CTRL_addr, fbw);
         region_addr = ONE_TILE;
     }
 #ifdef TM_ISPQ
-    *fb_r_ctrl = fb_r;
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
     return;
 #endif
@@ -1146,14 +1238,13 @@ static void run_all(void) {
        entry); 2: 0888 framebuffer, written out (about 1358 a tile instead of 1045). r: the lines before the burst,
        0 all T (565); 1 a 565 sprite over 0 .. 19; 2 8 texels a pixel over 0 .. 3; 3 8 texels a pixel over 0 .. 19. */
     {
-        volatile uint32_t *fb_w_ctrl = (volatile uint32_t *)(0xa05f8000 + FB_W_CTRL_addr);
-        const uint32_t fbw = *fb_w_ctrl;
+        const uint32_t fbw = TM_REG_RD(FB_W_CTRL_addr);
         static const int rf[4] = { 3, 3, 23, 23 }, rK[4] = { 0, 20, 4, 20 }, xL[7] = { 0, 2, 4, 6, 8, 10, 12 };
         int ps, wo, ri, li;
         shadow_bit = 1; shad_scale = 0x180;
         for(ps = 0; ps < 2; ps++)
             for(wo = 0; wo < 3; wo++) {
-                *fb_w_ctrl = wo == 2 ? fbw : ((fbw & ~15u) | 1u);
+                TM_REG_WR(FB_W_CTRL_addr, wo == 2 ? fbw : ((fbw & ~15u) | 1u));
                 region_nowo = wo == 1;
                 for(ri = 0; ri < 4; ri++)
                     for(li = 0; li < 7; li++) {
@@ -1163,11 +1254,11 @@ static void run_all(void) {
             }
         region_nowo = 0;
         shadow_bit = 0; shad_scale = 1;
-        *fb_w_ctrl = fbw;
+        TM_REG_WR(FB_W_CTRL_addr, fbw);
         region_addr = ONE_TILE;
     }
 #ifdef TM_SPANTEX3
-    *fb_r_ctrl = fb_r;
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
     return;
 #endif
@@ -1178,11 +1269,10 @@ static void run_all(void) {
        - 1: a burst of 30 L more runs of T right after U's lines. If the texturing is after the queue, U's pixels in
        it take longer to drain and more of the burst is hidden; if it is before, the same or less. */
     {
-        volatile uint32_t *fb_w_ctrl = (volatile uint32_t *)(0xa05f8000 + FB_W_CTRL_addr);
-        const uint32_t fbw = *fb_w_ctrl;
+        const uint32_t fbw = TM_REG_RD(FB_W_CTRL_addr);
         static const int tf[3] = { 3, 20, 23 }, tL[7] = { 0, 2, 4, 6, 8, 10, 12 };
         int ps, fi, li, t;
-        *fb_w_ctrl = (fbw & ~15u) | 1u;
+        TM_REG_WR(FB_W_CTRL_addr, (fbw & ~15u) | 1u);
         shadow_bit = 1; shad_scale = 0x180;
         for(ps = 0; ps < 2; ps++)
             for(fi = 0; fi < 3; fi++)
@@ -1258,11 +1348,11 @@ static void run_all(void) {
                     }
         }
         shadow_bit = 0; shad_scale = 1;
-        *fb_w_ctrl = fbw;
+        TM_REG_WR(FB_W_CTRL_addr, fbw);
         region_addr = ONE_TILE;
     }
 #ifdef TM_SPANTEX
-    *fb_r_ctrl = fb_r;
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
     return;
 #endif
@@ -1279,11 +1369,10 @@ static void run_all(void) {
        v 2 - v 1 a line is what a triangle's setup adds to a line paced by run starts: about a setup if the two share
        the arithmetic, little if the setup is made alongside. v 3 - v 4 the same on lines paced by shading. */
     {
-        volatile uint32_t *fb_w_ctrl = (volatile uint32_t *)(0xa05f8000 + FB_W_CTRL_addr);
-        const uint32_t fbw = *fb_w_ctrl;
+        const uint32_t fbw = TM_REG_RD(FB_W_CTRL_addr);
         static const int sf[2] = { 2, 4 }, sL[4] = { 8, 16, 24, 32 };
         int ps, fi, vv, li, t, y;
-        *fb_w_ctrl = (fbw & ~15u) | 1u;
+        TM_REG_WR(FB_W_CTRL_addr, (fbw & ~15u) | 1u);
         shadow_bit = 1; shad_scale = 0x180;
         for(ps = 0; ps < 2; ps++)
             for(fi = 0; fi < 2; fi++)
@@ -1326,11 +1415,11 @@ static void run_all(void) {
                         measure("share", sf[fi], vv, L, ps);
                     }
         shadow_bit = 0; shad_scale = 1;
-        *fb_w_ctrl = fbw;
+        TM_REG_WR(FB_W_CTRL_addr, fbw);
         region_addr = ONE_TILE;
     }
 #ifdef TM_SHARE
-    *fb_r_ctrl = fb_r;
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
     return;
 #endif
@@ -1339,8 +1428,7 @@ static void run_all(void) {
        1x1), b 0; q 1: run pitch, 64 tiles, a triangle cut into 1-pixel runs by 15 cheap-shadow sheets over lines
        0 .. a - 1 (a 24 or 32), pass b; offset colours 0x202020 (n + 1). */
     {
-        volatile uint32_t *fb_w_ctrl = (volatile uint32_t *)(0xa05f8000 + FB_W_CTRL_addr);
-        const uint32_t fbw = *fb_w_ctrl;
+        const uint32_t fbw = TM_REG_RD(FB_W_CTRL_addr);
         static const int of[4] = { 3, 5, 7, 48 };
         int fi, li, ps, t;
         for(fi = 0; fi < 4; fi++)
@@ -1351,7 +1439,7 @@ static void run_all(void) {
                 measure("offs2", of[fi], 0, li ? 5 : 2, 0);
             }
         cur = &formats[0];
-        *fb_w_ctrl = (fbw & ~15u) | 1u;
+        TM_REG_WR(FB_W_CTRL_addr, (fbw & ~15u) | 1u);
         shadow_bit = 1; shad_scale = 0x180;
         for(ps = 0; ps < 2; ps++)
             for(fi = 0; fi < 4; fi++)
@@ -1385,7 +1473,7 @@ static void run_all(void) {
                     measure("offs2", of[fi], 1, L, ps);
                 }
         shadow_bit = 0; shad_scale = 1;
-        *fb_w_ctrl = fbw;
+        TM_REG_WR(FB_W_CTRL_addr, fbw);
         region_addr = ONE_TILE;
     }
     /* ---- offs3 f o L: what makes an offset colour 0? One tile, 565 flat (f 2, 4 with offset) or Gouraud (3, 5 with
@@ -1409,7 +1497,7 @@ static void run_all(void) {
         offs_mode = -1; cur = &formats[0];
     }
 #ifdef TM_OFFS
-    *fb_r_ctrl = fb_r;
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
     return;
 #endif
@@ -1445,11 +1533,10 @@ static void run_all(void) {
        over each, cut into 1-pixel runs by 15 sheets of 1 x L at odd columns; f 2 or 4 (offset colour), o offset
        colour 0 or 0x202020 in both sets. 16 bit framebuffer as in spanshad. */
     {
-        volatile uint32_t *fb_w_ctrl = (volatile uint32_t *)(0xa05f8000 + FB_W_CTRL_addr);
-        const uint32_t fbw = *fb_w_ctrl;
+        const uint32_t fbw = TM_REG_RD(FB_W_CTRL_addr);
         static const int sL[3] = { 16, 24, 32 };
         int ps, fi, o, li, t;
-        *fb_w_ctrl = (fbw & ~15u) | 1u;
+        TM_REG_WR(FB_W_CTRL_addr, (fbw & ~15u) | 1u);
         shadow_bit = 1; shad_scale = 0x080;
         for(ps = 0; ps < 2; ps++)
             for(fi = 0; fi < 2; fi++)
@@ -1496,11 +1583,11 @@ static void run_all(void) {
                         measure("vol2pitch", fi ? 4 : 2, o, sL[li], ps);
                     }
         shadow_bit = 0; shad_scale = 1;
-        *fb_w_ctrl = fbw;
+        TM_REG_WR(FB_W_CTRL_addr, fbw);
         region_addr = ONE_TILE;
     }
 #ifdef TM_VOL2
-    *fb_r_ctrl = fb_r;
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
     return;
 #endif
@@ -1514,11 +1601,10 @@ static void run_all(void) {
        The lines from L on: T (R) or the background (D). o 0 or 16: the same runs further right. The slope over L
        is the cost of a line of these runs; the setups (5 against 9 sprites a tile) drop out. 16 bit framebuffer. */
     {
-        volatile uint32_t *fb_w_ctrl = (volatile uint32_t *)(0xa05f8000 + FB_W_CTRL_addr);
-        const uint32_t fbw = *fb_w_ctrl;
+        const uint32_t fbw = TM_REG_RD(FB_W_CTRL_addr);
         static const int lL[4] = { 8, 16, 24, 32 };
         int vv, oi, li, ps, t;
-        *fb_w_ctrl = (fbw & ~15u) | 1u;
+        TM_REG_WR(FB_W_CTRL_addr, (fbw & ~15u) | 1u);
         for(ps = 0; ps < 2; ps++)
             for(vv = 0; vv < 2; vv++)
                 for(oi = 0; oi < 2; oi++)
@@ -1675,11 +1761,11 @@ static void run_all(void) {
                                 measure("lineshare5", sh, 10 * M + vv, L, ps);
                             }
         }
-        *fb_w_ctrl = fbw;
+        TM_REG_WR(FB_W_CTRL_addr, fbw);
         region_addr = ONE_TILE;
     }
 #ifdef TM_LINE
-    *fb_r_ctrl = fb_r;
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
     return;
 #endif
@@ -1689,12 +1775,11 @@ static void run_all(void) {
        29) cut lines 0 .. L - 1 into 31 runs (30 of one pixel), L 0, 8, 16, 24, 32. The volumes are the same for
        every L but 0; what L adds is runs: the slope over L is 30 run starts a line. 16 bit framebuffer. */
     {
-        volatile uint32_t *fb_w_ctrl = (volatile uint32_t *)(0xa05f8000 + FB_W_CTRL_addr);
-        const uint32_t fbw = *fb_w_ctrl;
+        const uint32_t fbw = TM_REG_RD(FB_W_CTRL_addr);
         static const int ff[6] = { 0, 1, 2, 3, 4, 5 };
         static const int fL[5] = { 0, 8, 16, 24, 32 };
         int fi, li, ps, t;
-        *fb_w_ctrl = (fbw & ~15u) | 1u;
+        TM_REG_WR(FB_W_CTRL_addr, (fbw & ~15u) | 1u);
         shadow_bit = 1; shad_scale = 0x180;
         for(ps = 0; ps < 2; ps++)
             for(fi = 0; fi < 6; fi++)
@@ -1793,11 +1878,11 @@ static void run_all(void) {
                     }
         }
         shadow_bit = 0; shad_scale = 1;
-        *fb_w_ctrl = fbw;
+        TM_REG_WR(FB_W_CTRL_addr, fbw);
         region_addr = ONE_TILE;
     }
 #ifdef TM_SPANFMT
-    *fb_r_ctrl = fb_r;
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
     return;
 #endif
@@ -1813,12 +1898,11 @@ static void run_all(void) {
        v 3: 565, the k volumes are columns of one pixel over all 32 lines: every line is cut into 2k + 1 runs
        (sustained: nothing to hide in). */
     {
-        volatile uint32_t *fb_w_ctrl = (volatile uint32_t *)(0xa05f8000 + FB_W_CTRL_addr);
-        const uint32_t fbw = *fb_w_ctrl;
+        const uint32_t fbw = TM_REG_RD(FB_W_CTRL_addr);
         static const int sfm[4][2] = { { 23, 47 }, { 3, 5 }, { 3, 5 }, { 3, 5 } };
         static const int sB[4] = { 24, 24, 1, 0 };
         int t, q;
-        *fb_w_ctrl = (fbw & ~15u) | 1u;
+        TM_REG_WR(FB_W_CTRL_addr, (fbw & ~15u) | 1u);
         shadow_bit = 1; shad_scale = 0x180;
         for(v = 0; v < 4; v++)
             for(k = 0; k <= 15; k++)
@@ -1969,11 +2053,11 @@ static void run_all(void) {
                     }
         }
         shadow_bit = 0; shad_scale = 1;
-        *fb_w_ctrl = fbw;
+        TM_REG_WR(FB_W_CTRL_addr, fbw);
         region_addr = ONE_TILE;
     }
 #ifdef TM_SPAN
-    *fb_r_ctrl = fb_r;
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
     return;
 #endif
@@ -2009,11 +2093,10 @@ static void run_all(void) {
        a 0: lines 0-23 of the tile (about 2500 clocks of pixels); a 1: lines 16-23 (about 840, the background
        above it); a 2: lines 20-23 (about 420). N sprites of one pixel on line 24, DCalcCtrl d. */
     {
-        volatile uint32_t *fb_w_ctrl = (volatile uint32_t *)(0xa05f8000 + FB_W_CTRL_addr);
-        const uint32_t fbw = *fb_w_ctrl;
+        const uint32_t fbw = TM_REG_RD(FB_W_CTRL_addr);
         static const int top[3] = { 0, 16, 20 };
         int nn, t;
-        *fb_w_ctrl = (fbw & ~15u) | 1u;
+        TM_REG_WR(FB_W_CTRL_addr, (fbw & ~15u) | 1u);
         for(i = 0; i < 3; i++)
             for(nn = 0; nn <= 32; nn++)
                 for(p = 0; p < 2; p++) {
@@ -2031,11 +2114,11 @@ static void run_all(void) {
                     dcalc_ctrl = 0;
                     measure("ahead2", i, nn, p, 0);
                 }
-        *fb_w_ctrl = fbw;
+        TM_REG_WR(FB_W_CTRL_addr, fbw);
         region_addr = ONE_TILE;
     }
 #ifdef TM_AHEAD
-    *fb_r_ctrl = fb_r;
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
     return;
 #endif
@@ -2093,12 +2176,11 @@ static void run_all(void) {
        primitive's first pixel: if the first pixel waits for the whole setup, DCalcCtrl 1 costs 5 a tile; if it
        starts as soon as the planes it needs are there, an untextured primitive does not wait for the bit's work. */
     {
-        volatile uint32_t *fb_w_ctrl = (volatile uint32_t *)(0xa05f8000 + FB_W_CTRL_addr);
-        const uint32_t fbw = *fb_w_ctrl;
+        const uint32_t fbw = TM_REG_RD(FB_W_CTRL_addr);
         static const int tf[4] = { 0, 2, 7, 8 };
         static const int tn[2] = { 1, 64 };
         int pass, q, t;
-        *fb_w_ctrl = (fbw & ~15u) | 1u;
+        TM_REG_WR(FB_W_CTRL_addr, (fbw & ~15u) | 1u);
         for(pass = 0; pass < 2; pass++)
             for(i = 0; i < 4; i++)
                 for(q = 1; q <= 2; q++)
@@ -2112,12 +2194,12 @@ static void run_all(void) {
                                 rect(&formats[tf[i]], q == 1, DepthMode_Always, (t / SETUP_TILES_Y) * 32, (t % SETUP_TILES_Y) * 32, 32, 32, front, t, 0);
                             measure("dcalct", tf[i], 10 * tn[k] + q, p, pass);
                         }
-        *fb_w_ctrl = fbw;
+        TM_REG_WR(FB_W_CTRL_addr, fbw);
         dcalc_ctrl = 0;
         region_addr = ONE_TILE;
     }
 #ifdef TM_DCALC
-    *fb_r_ctrl = fb_r;
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
     return;
 #endif
@@ -2148,7 +2230,7 @@ static void run_all(void) {
         region_addr = ONE_TILE;
     }
 #ifdef TM_QUICK
-    *fb_r_ctrl = fb_r;
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
     return;
 #endif
@@ -2227,7 +2309,6 @@ static void run_all(void) {
        lists n:  the tile alone, with pointers to the first n of its five lists (opaque, opaque modifier,
                  translucent, translucent modifier, punch through) and the others marked empty. */
     {
-        volatile uint32_t *fb_w_ctrl = (volatile uint32_t *)(0xa05f8000 + FB_W_CTRL_addr);
         const uint32_t fbw = (uint32_t)pvr_cfg.fb_packmode | (uint32_t)(pvr_cfg.fb_dither ? 8 : 0);
         static const uint32_t clips[5][2] = { { 0, 0 }, { 639u << 16, 15u << 16 }, { 15u << 16, 479u << 16 }, { 15u << 16, 15u << 16 },
                                               { 100u | 200u << 16, 479u << 16 } };
@@ -2238,9 +2319,9 @@ static void run_all(void) {
                 ta_list_begin(ListType_Opaque);
                 if(k) { tiles_region(8); region_addr = MANY_TILES; }
                 else { one_tile_region(0); region_addr = ONE_VAR; }
-                *fb_w_ctrl = (fbw & ~15u) | (uint32_t)i;
+                TM_REG_WR(FB_W_CTRL_addr, (fbw & ~15u) | (uint32_t)i);
                 measure("wout", i, k ? 8 : 1, 0, 0);
-                *fb_w_ctrl = fbw;
+                TM_REG_WR(FB_W_CTRL_addr, fbw);
             }
         }
         for(i = 0; i < 5; i++) {
@@ -2470,10 +2551,9 @@ static void run_all(void) {
                  p bit 0: the region array entry's pre-sort bit, bit 1: bit 0 of ISP_FEED_CFG;
                  m 0 no sheet, 1 inside, 2 outside, 3 inside with the sheet BEHIND the translucent quad */
             {
-                volatile uint32_t *feed = (volatile uint32_t *)(0xa05f8000 + ISP_FEED_CFG_addr);
                 int kk, o, pp;
                 sheet_list = ListType_Translucent_Modifier_Volume;
-                printf("T feedcfg %08lx" "\n", (unsigned long)*feed);
+                printf("T feedcfg %08lx" "\n", (unsigned long)TM_REG_RD(ISP_FEED_CFG_addr));
                 /* mvtrs i p m o: a sequence, to see what the tile's behaviour depends on. A half transparent quad
                    with two volumes; p the entry's pre-sort bit; m 1: a sheet in front (inside); o 1: an opaque
                    quad under it. Until here every render of this program was pre-sorted. */
@@ -2526,7 +2606,7 @@ static void run_all(void) {
                             ta_list_begin(sheet_list);
                             sheet(m == 2 ? VolumeMode_Outside_Last : VolumeMode_Inside_Last, 0, 0, 32, 32);
                         }
-                        if(o == 2 || o == 3) *feed = 0x00800408u;
+                        if(o == 2 || o == 3) TM_REG_WR(ISP_FEED_CFG_addr, 0x00800408u);
                         measure("mvtrv", o, m, 0, 0);
                         cur = &formats[0];
                     }
@@ -2554,9 +2634,9 @@ static void run_all(void) {
                                     ta_list_begin(sheet_list);
                                     sheet(m == 2 ? VolumeMode_Outside_Last : VolumeMode_Inside_Last, 0, 0, 32, 32);
                                 }
-                                *feed = 0x00800408u | (uint32_t)(pp >> 1);
+                                TM_REG_WR(ISP_FEED_CFG_addr, 0x00800408u | (uint32_t)(pp >> 1));
                                 measure("mvtr", kk * 10 + o, pp, m, 0);
-                                *feed = 0x00800408u;
+                                TM_REG_WR(ISP_FEED_CFG_addr, 0x00800408u);
                                 cur = &formats[0];
                             }
                 presort = -1; one_tile_region(0);
@@ -2910,15 +2990,25 @@ static void run_all(void) {
         one_tile_region(0);
         region_addr = ONE_TILE;
     }
-    *fb_r_ctrl = fb_r;
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
 }
+#ifndef _arch_dreamcast
+#undef printf
+#endif
 #endif
 
 static void test_page(int page) {
 #ifdef _arch_dreamcast
     if(page == 0)
         run_all();
+#elif defined(TM_EMIT)
+    if(page == 0) {                 /* the timed scenes only: no pages */
+        run_all();
+        pvrio_close();
+        fflush(stdout);
+        _exit(0);
+    }
 #endif
     cur = &formats[0]; cur_own = 1;
     ta_list_begin(ListType_Opaque);
