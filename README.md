@@ -3647,9 +3647,16 @@ finished. A render that does not end is not stopped by the core reset, and every
 dcload's own screen included: garou_title (the first try of this run, before t17_run flushed a line a tile and
 before a timeout left video memory alone) kept the console busy for about 5 minutes and it came back by itself;
 after surfrocket_cliff the next upload (surfrocket_race) got no answer to its execute 9 minutes later, and the sweep
-stopped there. Not run (219): surfrocket_race to zombierev_title in name order (149), the 65 old-format dumps
-(so no comparison with rendertimes.txt yet), and surfrocket_cliff, garou_intro, garou_title, gunbird2_title, td6_menu
-(the busy dumps, meant to go last with t17.sh's T17_COOL pause after a timeout); mipmap and mvsc2_ingame (never finish).
+stopped there.
+
+**Resumed the same day, after power cycles: 846 of the 855 dumps timed** (fit/t17 regenerated over all of them, the
+65 old-format dumps included). Display off median 8.43 ms; display on / off median 1.0125 (0.997-1.100);
+rendertimes.txt / display off median 1.030 over the 62 dumps it has (rendertimes.txt / this run's display on 1.002).
+The four busy dumps (garou_intro, garou_title, gunbird2_title, td6_menu) ran last and finished; mipmap and
+mvsc2_ingame time out on their first frame (the program ends, the console stays up). Not timed (7): surfrocket_cliff
+(above) and the ut_* dumps: ut_corridor loaded and printed nothing for 3 minutes, and after a 10-minute pause the
+next upload (ut_demo) never reached KallistiOS, the console needing a power cycle again; ut_hall, ut_orb, ut_room,
+ut_title were left out with it.
 
 ## Still not covered
 
