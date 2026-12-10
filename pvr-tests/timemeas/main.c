@@ -51,6 +51,10 @@
                                           shading instruction, offset, bump, mip, 16-bit UV, SupSample, vertex fog, list
                                           and DCalcCtrl) and share2 (a setup's part on the arithmetic that run starts use,
                                           by the injected primitive's format): about a minute */
+/* #define TM_T7B */                   /* only the T7b scenes (2026-12-10): planes2 (T7's planes with SPAN_SORT_CFG 0x101,
+                                          0x10101 and the polygons' CacheBypass bit) and trk (one-pixel triangles with K
+                                          quads that never pass after each: the ISP slowed; opaque, translucent pre-sorted
+                                          and sorted per pixel): about two minutes */
 /* #define TM_SETUPK2 */               /* only the T6 scenes (2026-12-10): palette clock scenes 3 .. 123 against the store
                                           of set-up primitives (period, hot and cold, pinning, punch through, two tiles,
                                           formats); run with SPAN_SORT_CFG 0 (run2.sh timemeas+030=0) and as it is, never
@@ -229,6 +233,7 @@ static int shad_over = -1;          /* T7: textured polygons' ShadInstr instead 
 static int sup_on;                  /* T7: SupSample */
 static int fog_vtx;                 /* T7: FogCtrl vertex (the offset colour's alpha is the fog density) */
 static int uv16_on;                 /* T7: polygons with 16-bit UV (TA vertex type 4) */
+static int cbp_on;                  /* T7b: the polygons' CacheBypass bit (ISP/TSP word bit 21) */
 
 typedef struct {                    /* vertex, textured, packed colour, 32 bit UV, with two volumes (64 bytes) */
     PCW pcw;
@@ -250,6 +255,7 @@ static void header(const format_t *f, int DepthMode, PCW *pcw, ISP_TSP *isp, TSP
     isp->DepthMode = DepthMode;
     isp->CullMode = CullMode_None;
     isp->DCalcCtrl = dcalc_ctrl;
+    isp->CacheBypass = cbp_on;
     tsp->FogCtrl = f->fog ? FogCtrl_Table : FogCtrl_None;
     if(f->list == ListType_Translucent) {
         tsp->SrcInstr = BlendInstr_SrcAlpha;
@@ -977,6 +983,93 @@ static void run_all(void) {
             TM_REG_WR(FB_W_CTRL_addr, fbw);
             region_addr = ONE_TILE;
         }
+    }
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
+    printf("T end\n");
+    return;
+#endif
+
+#ifdef TM_T7B
+    /* ---- T7b (TM_T7B, 2026-12-10): where the opaque per-class setup cost lives (polly2-rtl docs/PLAN.md D17 (b)).
+       planes2 v list d code, code = cfg * 1000 + layout * 100 + twin * 2 + pass: T7's planes (1024 one-pixel quads,
+       layout 5, or sprites, layout 8, against their twin) with cfg 0: SPAN_SORT_CFG 0x101 (as T7), 1: 0x10101 (the
+       TSP cache bypassed; never 0x100 / 0x10001: they hang), 2: 0x101 with every polygon's CacheBypass bit set.
+       trk v mode (d + 10 K) code, code = sprite * 10000 + (n == 1024) * 1000 + twin * 2 + pass: n one-pixel quads
+       or sprites (lines first, so n 256 is lines 0-7), each followed by K untextured quads at its pixel that never
+       pass (compare NEVER: the ISP's work, 34 clocks a quad, no TSP work), in the scene and in its twin alike; mode
+       0 opaque, 1 translucent pre-sorted (the entry's bit 1), 2 translucent sorted per pixel (bit 0; K 0 only).
+       If the ISP and the TSP overlap per primitive, the quads after a seen one hide part of its TSP time and the
+       difference to the twin falls with K; if one waits for the other, it does not. With mode 2 the ISP's pass
+       is done before the TSP starts: the translucent TSP's time alone. v: 0 untextured gouraud, 1 565 gouraud
+       modulate, 2 565 gouraud offset, 3 bump, 4 565 mipmapped bilinear (formats 1, 3, 5, 14, 8). "E" lines: the
+       error interrupts (SB_ISTERR bits) seen during the scene before (ISP out of cache when sorted per pixel). */
+    {
+        static const int t7f[5] = { 1, 3, 5, 14, 8 };
+        static const char *t7n[5] = { "untextured gouraud", "565 gouraud modulate", "565 gouraud offset", "bump gouraud offset",
+                                      "565 gouraud mipmapped bilinear" };
+        static const int lists[3] = { ListType_Opaque, ListType_Translucent, ListType_Punch_Through };
+        static const int ks[4] = { 0, 1, 2, 4 };
+        format_t fm, fl;
+        int pass, cfg, sp, vi, li, d, tw, mode, ki, ni, i, kk;
+        for(vi = 0; vi < 5; vi++) printf("V %d %s\n", vi, t7n[vi]);
+        for(pass = 0; pass < 2; pass++)
+            for(cfg = 0; cfg < 3; cfg++) {
+                TM_REG_WR(SPAN_SORT_CFG_addr, cfg == 1 ? 0x10101u : 0x101u);
+                for(sp = 0; sp < 2; sp++)
+                    for(vi = 0; vi < 5; vi++) {
+                        if(sp && vi > 2) continue;
+                        for(li = 0; li < 3; li++)
+                            for(d = 0; d < 2; d++)
+                                for(tw = 0; tw < 2; tw++) {
+                                    fm = formats[t7f[vi]];
+                                    fm.list = lists[li];
+                                    cur = &fm; cur_own = 0; dcalc_ctrl = d; cbp_on = cfg == 2;
+                                    vis = tw ? DepthMode_Greater : DepthMode_Always; bg_depth = tw ? f32b_int(2) : 0;
+                                    begin(lists[li]);
+                                    layout(sp ? 8 : 5);
+                                    cbp_on = 0;
+                                    measure("planes2", vi, lists[li], d, cfg * 1000 + (sp ? 8 : 5) * 100 + tw * 2 + pass);
+                                }
+                    }
+            }
+        TM_REG_WR(SPAN_SORT_CFG_addr, 0x101u);
+        for(pass = 0; pass < 2; pass++)
+            for(mode = 0; mode < 3; mode++)
+                for(sp = 0; sp < 2; sp++)
+                    for(vi = 0; vi < 3; vi++)
+                        for(d = 0; d < 2; d++)
+                            for(ni = 0; ni < 2; ni++)
+                                for(ki = 0; ki < 4; ki++) {
+                                    const int n = ni ? 1024 : 256, K = ks[ki];
+                                    if(K && (mode == 2 || !ni)) continue;
+                                    for(tw = 0; tw < 2; tw++) {
+                                        const int list = mode ? ListType_Translucent : ListType_Opaque;
+                                        fm = formats[t7f[vi]];
+                                        fm.list = list;
+                                        fl = formats[0];
+                                        fl.list = list;
+                                        presort = mode == 0 ? -1 : mode == 1;
+                                        one_tile_region(1);
+                                        region_addr = ONE_VAR;
+                                        cur = &fm; cur_own = 0; dcalc_ctrl = d;
+                                        vis = tw ? DepthMode_Greater : DepthMode_Always; bg_depth = tw ? f32b_int(2) : 0;
+                                        begin(list);
+                                        for(i = 0; i < n; i++) {
+                                            rect(cur, sp, vis, i & 31, i >> 5, 1, 1, F32B_ONE, i, 0);
+                                            for(kk = 0; kk < K; kk++)
+                                                rect(&fl, 0, DepthMode_Never, i & 31, i >> 5, 1, 1, F32B_ONE, 0, 0);
+                                        }
+                                        measure("trk", vi, mode, d + 10 * K, sp * 10000 + ni * 1000 + tw * 2 + pass);
+#ifdef _arch_dreamcast
+                                        if(pvrio_seen_errors) {
+                                            printf("E %08lx\n", (unsigned long)pvrio_seen_errors);
+                                            pvrio_seen_errors = 0;
+                                        }
+#endif
+                                    }
+                                }
+        presort = -1; one_tile_region(0); region_addr = ONE_TILE;
+        dcalc_ctrl = 0; vis = DepthMode_Always; bg_depth = 0; cur = &formats[0];
     }
     TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");

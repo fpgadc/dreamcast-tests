@@ -13,6 +13,7 @@
 #         sortoff   -DTM_ORDER -DTM_SORTOFF    order scenes 32-42
 #         setupk2   -DTM_SETUPK2               T6's palette clock scenes (3 .. 128, main.c TM_SETUPK2)
 #         span2     -DTM_SPAN2                 T7's planes and share2 scenes
+#         t7b       -DTM_T7B                   T7b's planes2 and trk scenes
 #       and, for the console logs taken with SPAN_SORT_CFG overridden (run2.sh timemeas+030=<v>):
 #         <variant>-sort<v>  for order, setupk, sortoff and setupk2 and v in SORTCFGS (0 1 100 101 10101)
 #   ./tm-<variant> <folder> | refsw3-offline -      (<folder>: where the order variants' readbacks go)
@@ -34,7 +35,8 @@ DEF_setupk  = -DTM_ORDER -DTM_SETUPK
 DEF_sortoff = -DTM_ORDER -DTM_SORTOFF
 DEF_setupk2 = -DTM_SETUPK2
 DEF_span2   = -DTM_SPAN2
-BASE      = all cut order setupk sortoff setupk2 span2
+DEF_t7b     = -DTM_T7B
+BASE      = all cut order setupk sortoff setupk2 span2 t7b
 OVR       = $(foreach v,order setupk sortoff setupk2,$(foreach c,$(SORTCFGS),$(v)-sort$(c)))
 
 .PHONY: emit emit-clean

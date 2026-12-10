@@ -1046,6 +1046,8 @@ timemeas+030=0`) and `timemeas_run46_setupk2_sort101.log` (the same scenes as th
   textured triangle's TSP work fits in 40 clocks (and an offset one in ~42.6 with DCalcCtrl) when it is translucent:
   **the opaque 48 / 64 are not the length of one setup sequence that every primitive runs**; what the opaque (and
   punch-through) list adds per class is on another part of the path.
+  **(Withdrawn by T7b below: these lists are pre-sorted, and there the ISP is the slower side; sorted per pixel the
+  same translucent triangles cost 40 / 49 / 65, +5 with DCalcCtrl.)**
 - **Punch through costs more per class**: +6 untextured, +10 textured and offset; there (only) mipmapping costs +1.5,
   SupSample +1.3, bump +10.3; sprites 2.6-4.4 less than quads.
 
@@ -1112,10 +1114,57 @@ runs gives each run's cost (`t6.py`).
 - Sorted (0x101): the period scenes cost 3-6 a column and line up to 18 primitives a line, 9.2 / 7.3 at 20 / 24; the
   hot / cold scenes cost what they cost with the sorter off (every new one is a miss either way).
 
+### T7b: where the opaque per-class cost lives (scenes `planes2` and `trk`, 2026-12-10)
+
+For polly2-rtl's PLAN D17 (b): is the class-dependent cost of a triangle (39 / 48 / 64, bump 49, DCalcCtrl +5) on the
+TSP cache's path, and is the translucent 40 for every class the TSP's time or the ISP's? Log
+`fit/timemeas_logs/timemeas_run47_t7b.log` (`-DTM_T7B`, 1 min 17 s with the pages, one run; every scene first through
+refsw3-offline, `make emit`); table 29 in [tables_t6t7.txt](tables_t6t7.txt) (`t7b.py`).
+
+- `planes2`: T7's planes (1024 one-pixel quads or sprites against the twin) under SPAN_SORT_CFG 0x101, 0x10101 (the TSP
+  cache bypassed) and 0x101 with every polygon's CacheBypass bit set.
+- `trk`: n one-pixel quads or sprites (n 1024, or 256 on lines 0-7), each followed by K = 0, 1, 2, 4 untextured quads at
+  its pixel that never pass (compare NEVER: 34.00 clocks of the ISP's each, no TSP work, in the scene and its twin), in
+  the opaque list, the translucent list pre-sorted (the region array entry's bit, as every other scene here) and sorted
+  per pixel (K 0 only; every one of those renders, twins too, reports ISP out of cache, SB_ISTERR bit 0, with the
+  pictures and n 256 / 1024 agreeing).
+
+Clocks a seen triangle (or sprite), DCalcCtrl 0 / 1:
+
+| | opaque | translucent sorted per pixel | translucent pre-sorted, K 0 | pre-sorted, K 1 / 2 / 4 |
+|---|---|---|---|---|
+| quads, untextured | 39.0 / 44.0 | 40.0 / 45.0 | 40.0 / 40.0 | 40.0 / 40.0 / 39.9 |
+| quads, 565 | 48.1 / 53.1 | 49.1 / 54.1 | 40.1 / 40.1 | 40.1 / 40.0 / 40.0 |
+| quads, 565 offset | 64.1 / 69.1 | 65.1 / 70.1 | 40.4 / 42.6 | 40.1 / 40.0 / 40.0 (d 1 the same) |
+| sprites, untextured | 39.0 / 44.0 | 40.0 / 45.0 | 39.6 / 40.5 | 38.0 / 38.0 / 38.0 |
+| sprites, 565 | 48.1 / 53.1 | 49.1 / 54.1 | 46.4 / 50.7 | 38.1 / 38.0 / 38.0 |
+| sprites, 565 offset | 64.1 / 69.1 | 65.1 / 70.1 | 55.8 / 57.2 | 38.1 / 38.0 / 38.0 |
+
+- **The TSP cache is not where the class cost is**: with 0x10101 or with the polygons' CacheBypass bit every number of
+  T7's planes (opaque, translucent, punch through, quads and sprites, both DCalcCtrl, bump and mipmaps) stays within
+  0.1 clock (0x10101: 0.08 less in the opaque list), the DCalcCtrl +5 too. Neither setting hung.
+- **Sorted per pixel, translucent triangles pay the class cost and DCalcCtrl's +5**: 40 / 49 / 65 against the opaque 39
+  / 48 / 64, one clock more for every class, +5.0 with DCalcCtrl 1 (n 256 the same). The ISP's pass ends before the TSP
+  starts there, as in the opaque list (the ISP bit of the scene: 60,462 / 65,898 / 75,312 by class, as opaque's
+  60,478 / 65,914 / 75,330). So the opaque 39 / 48 / 64 / +5 are a per-primitive cost of the TSP that every list pays;
+  T7's "translucent 40 for every class" is not a cheaper setup.
+- **Pre-sorted, the ISP is the slower side**: the ISP's bit comes 38.9 clocks a seen quad (37.0 a sprite) after the
+  twin's, the same for every class (76,594 untextured, 565 and offset), and the TSP's ends right after it. The K quads
+  after each seen primitive add their 34 to scene and twin alike and leave the opaque numbers as they are (the TSP
+  starts after the ISP's pass), but pre-sorted they take away whatever was above the ISP's time: offset quads 40.4 ->
+  40.1, with DCalcCtrl 42.6 -> 40.1; sprites 46.4 / 55.8 -> 38.0. What remains, 38.0 a sprite and 40.0 a quad for
+  every class, is the ISP's own work for a seen pre-sorted primitive, beside which the TSP sets up and shades it.
+- So a pre-sorted primitive's TSP time hides behind the ISP up to its ISP time: a quad's 34 + 40 = 74 clocks hide
+  untextured and textured setups (and textured with DCalcCtrl), an offset one shows 0.4 above it (2.6 with DCalcCtrl);
+  a sprite's 19 + 38 = 57 shows the TSP's 58.6 / 65.4 / 74.8 clocks (untextured / 565 / offset; 59.5 / 69.7 / 76.2
+  with DCalcCtrl) a sprite, which are more than the 40 / 49 / 65 a primitive costs when the TSP runs alone [I: the
+  per-primitive hand-over of the pre-sorted path].
+
 ## Not known
 
 - What makes runs cost more when more than about 12 different triangles are on a line (not the store: T6).
-- What the opaque and punch-through lists add per class to a triangle that translucent ones do not (T7).
+- Why punch through costs +6 / +10 / +10 more per class than opaque (T7; T7b: the per-class setup itself is the
+  same in every list).
 - How the cutting of a tile into runs overlaps the ISP's work on the next tile ("How fast the ISP's side cuts").
 - Why some drains of the span sorter are shaded before the drains in front of them ("In what order the
   TSP shades a tile"): T6 shows set-up hits overtaking up to 15 waiting misses; the exact issue rule is open.
@@ -1139,10 +1188,12 @@ runs gives each run's cost (`t6.py`).
     TEST_DEFS="-DTM_ORDER" bash run2.sh timemeas hw=<ip>     # the palette clock scenes only, a few seconds
     TEST_DEFS="-DTM_CUT" bash run2.sh timemeas hw=<ip>       # the cutting scenes only, a few seconds
     TEST_DEFS="-DTM_SPAN2" bash run2.sh timemeas hw=<ip>     # T7: planes and share2, about 2 minutes with the pages
+    TEST_DEFS="-DTM_T7B" bash run2.sh timemeas hw=<ip>       # T7b: planes2 and trk, about 80 seconds with the pages
     TEST_DEFS="-DTM_SETUPK2" bash run2.sh timemeas+030=0 hw=<ip>   # T6 sort off (never 0x100 / 0x10001: they hang)
     TEST_DEFS="-DTM_SETUPK2" bash run2.sh timemeas hw=<ip>         # T6 as it is
     python3 pvr-tests/timemeas/span2.py fit/timemeas_logs/timemeas_run44_span2.log
     python3 pvr-tests/timemeas/t6.py --table <sort 0 log> <0x101 log>
+    python3 pvr-tests/timemeas/t7b.py fit/timemeas_logs/timemeas_run47_t7b.log
     python3 pvr-tests/timemeas/order.py --fit fit/timemeas_logs/timemeas_run39_order.log
 
 Earlier logs are kept in `fit/timemeas_logs/before_flat_bg` (Gouraud background, twins by compare NEVER),
