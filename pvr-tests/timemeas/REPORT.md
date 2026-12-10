@@ -1010,12 +1010,115 @@ The part inside is a triangle of its own to the TSP and costs a whole setup with
 costs, not the second set: cheap shadow, where both parts have the same parameters, pays the same. A triangle with
 both parts seen costs 131 here (against its twin), a triangle on one side of the volume what it costs without one.
 
+## The setup unit and the store (T7, T6; 2026-12-10)
+
+Two probes for polly2-rtl's MT4 (its PLAN D16 (b)): what the TSP's per-triangle cost is made of, and how the store of
+set-up primitives keeps, replaces and issues. Logs `fit/timemeas_logs/timemeas_run44_span2.log` (`-DTM_SPAN2`, 1 min
+40 s with the pages), `timemeas_run45_setupk2_sort0.log` (`-DTM_SETUPK2` with SPAN_SORT_CFG 0, `run2.sh
+timemeas+030=0`) and `timemeas_run46_setupk2_sort101.log` (the same scenes as they are, 0x101); tables in
+[tables_t6t7.txt](tables_t6t7.txt) (`span2.py`, `t6.py --table`). Every scene was first run through refsw3-offline
+(`make emit`: every render ended; an own-colour build checked T6's geometry against `t6.py`'s tags).
+
+### T7: one-pixel triangles by format and list (scenes `planes`)
+
+1024 quads of 1x1 (one seen triangle each) or 1024 sprites of 1x1, against the twin; clocks a seen triangle, DCalcCtrl
+0 / 1 (passes within 0.06, 0.25 for translucent sprites):
+
+| | opaque | translucent | punch through |
+|---|---|---|---|
+| untextured | 39.0 / 44.0 | 40.0 / 40.0 | 45.0 / 49.7 |
+| 565 modulate, decal, decal alpha, modulate alpha | 48.1 / 53.1 | 40.1 / 40.1 | 58.0 / 63.3 |
+| 565 offset (modulate, decal, vertex fog alike) | 64.1 / 69.1 | 40.4 / 42.6 | 74.2 / 79.3 |
+| bump | 49.1 / 54.1 | 40.1 / 40.1 | 59.4 / 64.3 |
+| 565 mipmapped bilinear | 48.1 / 53.1 | 40.1 / 40.1 | 59.5 / 64.4 |
+| 565 offset mipmapped | 64.1 / 69.1 | 40.4 / 42.6 | 74.2 / 79.3 |
+| 565 16-bit UV / with offset | 48.1 / 53.1, 64.1 / 69.1 | 40.1 / 40.1, 40.1 / 40.9 | 58.0 / 63.0, 73.9 / 79.3 |
+| 565 SupSample | 48.1 / 53.1 | 40.1 / 40.1 | 59.4 / 64.2 |
+| palette 8 bpp decal (the palette clock's format) | 48.1 / 53.1 | 40.1 / 40.1 | 58.0 / 63.3 |
+| 565 with the offset bit and offset colours 0 | 48.1 / 53.1 | 40.1 / 40.1 | 58.5 / 63.4 |
+| sprites: untextured / 565 / 565 offset / mipmapped | 39.0, 48.1, 64.1, 48.1 | 39.6, 46.4, 55.7, 46.5 | 42.4, 53.7, 69.8, 54.5 |
+
+- **The shading instruction drops no plane**: decal (no base colour in the pixel) costs what modulate costs, in every
+  list. Vertex fog, 16-bit UV and SupSample add nothing in the opaque list; mipmaps nothing in opaque and translucent.
+- **Opaque: sprites and quads cost the same** (39 / 48 / 64, +5 for DCalcCtrl 1 on every class), as before.
+- **Translucent quads cost 40.0-40.4 whatever the class**, and DCalcCtrl 1 adds nothing there except with an offset
+  colour (+2.2; +0.8 with 16-bit UV). Translucent sprites cost 39.6 / 46.4 / 55.7 (DCalcCtrl +0.9 / +4.0 / +1.5). So a
+  textured triangle's TSP work fits in 40 clocks (and an offset one in ~42.6 with DCalcCtrl) when it is translucent:
+  **the opaque 48 / 64 are not the length of one setup sequence that every primitive runs**; what the opaque (and
+  punch-through) list adds per class is on another part of the path.
+- **Punch through costs more per class**: +6 untextured, +10 textured and offset; there (only) mipmapping costs +1.5,
+  SupSample +1.3, bump +10.3; sprites 2.6-4.4 less than quads.
+
+### T7: a setup's part on the run-start arithmetic (scenes `share2`)
+
+As `share` (64 tiles, a pacing triangle cut into one-pixel runs by cheap-shadow sheets), with the pacing triangle
+untextured, 565 or 565 with an offset colour and the injected 1x1 sprite (one a line) in seven formats, DCalcCtrl 0 and 1.
+Clocks a setup takes out of a line paced by run starts (v 2 - v 5: a setup a line on top of the triangle changes):
+
+| injected | pacing untextured | pacing 565 | pacing 565 offset |
+|---|---|---|---|
+| untextured | 12.9 (+1.0) | 10.3 (+2.2) | 5.3 (+1.2) |
+| 565 (modulate = decal) | 14.3 (+1.4) | 13.6 (+1.9) | 7.8 (+1.0) |
+| 565 offset | 23.1 (+4.8) | 24.0 (+2.5) | 21.8 (-4.4) |
+| bump | 14.5 (+1.5) | 16.9 (+2.0) | 16.8 (+1.0) |
+| 565 mipmapped bilinear | 14.3 (+1.4) | 13.6 (+2.1) | 7.9 (+1.0) |
+| 565 offset mipmapped | 23.0 (+4.8) | 24.0 (+2.6) | 22.4 (-4.7) |
+
+(in brackets: what DCalcCtrl 1 on the injected sprite adds). The pacing lines alone: 110.7 / 121.2 / 186.7 clocks for
+32 runs.
+- **Mipmapping takes nothing from the run starts**: MipSelect's part runs beside the shared arithmetic.
+- **DCalcCtrl 1 takes 1-2.5 of its 5 clocks from the run starts**, not 5: most of it is elsewhere (a step before or
+  after the shared part).
+- **The offset colour's four planes take ~8-14 clocks more than a textured setup**, whatever the pacing (~2.5-3.5 a
+  plane); U and V take 1.4-3.3 more than untextured (~0.7-1.6 a plane); the untextured part shrinks from 12.9 to 5.3
+  as the run starts get heavier. Not "~2 a plane" uniformly.
+- **Bump shares like an offset setup only on offset-paced lines** (16.8 against 7.8 for 565).
+
+### T6: the store, with the palette clock (scenes 3 .. 128, `TM_SETUPK2`)
+
+All 8 bpp palette decal sprites; with SPAN_SORT_CFG 0 a line's runs are shaded in raster order, so the clock between
+runs gives each run's cost (`t6.py`).
+
+- **Size 16, all or nothing.** q + 1 primitives on every line (columns of 1x32 and one sprite over the rest): up to 16 a
+  line every run after line 0 is a hit; with 17, 18, 19, 21, 25 every run is a miss (816.7 clocks a line for 17 against
+  193.0 for 16: 624.7 for the 17th column). No entry is lost to pinning, the background or anything else; no policy
+  that keeps some of 17 (most-recently-filled and the like are refuted; LRU, FIFO and CLOCK all give this).
+- **A miss costs the class's opaque number**: 48.0 clocks a primitive on a line of 32 new ones (scene 7), 64.0 with an
+  offset colour, 53.0 with DCalcCtrl 1, 48.0 for quads; a re-miss (17 .. 25 a line) 48.8-49.0 a column; a new
+  primitive in the hot / cold scenes ~49. **There is no "+19 the first time"**: the README's 19 (spansortcfg) is the
+  time before the tile's first pixel (19,954 clocks for 1024 sprites, 35,316 for 1024 quads: the ISP's time for the
+  objects), spread over the primitives.
+- **A hit is not free and depends on how many primitives the line has**: a one-pixel run of a primitive in the store
+  costs ~7 with up to ~7 primitives a line, ~11.5-14 with 9 to 16 (all hits, sort off). The crowded-lines cost
+  (section "Per run") is therefore not the store thrashing; [I] a per-line structure of about 11 entries (the
+  look-ahead's ~11.2, lineshare) is the next suspect.
+- **Hits overtake misses** (the sort-off "early" runs and the sorter's early drains): with H (a column at x 0) and W
+  (a sprite over the right) coming back on every line and k new one-pixel sprites between them, W(y) and H(y + 1) are
+  shaded before the last min(k, 15) new sprites of line y (exactly k up to k 13; 14 / 14.1 / 14.1 / 14.4 / 14.6 for H
+  and 15 for W from k 14 on). So a run whose primitive is set up starts ahead of up to **15** runs waiting for
+  setups: 16 entries, one per waiting miss and the hit's own. Because of it H and W never miss, even with 24 new
+  primitives a line (each new one ~49, the line 24 x 48 + 0): LRU, FIFO and CLOCK without the overtaking would make
+  them miss from k 15 (17 and 26 misses a line at k 15 / 24 against the console's 15 / 24).
+- **Kept across region array entries** [consistent]: two tiles one above the other (two entries) with the same 4 / 8 /
+  12 columns and a sprite: the second tile's first line costs what a steady line costs (12 columns: 170.5 against
+  158), not 12 setups. The keys are the same, so a set-up done ahead across the boundary would look the same.
+- **Punch through in halves**: with the sorter off the punch-through pass shades x 0-15 of every line, then x 16-31,
+  so 32 columns of 1x32 are 16 a half-line and all hit (20,145 clocks against 52,714 opaque). 1024 punch-through
+  sprites: 91,747 against 70,558 opaque (~+20 a primitive; sorted the same).
+- **Pinning not told**: W reading texels 8 apart did not slow the lines (90-93 = 52 / 55 / 57 / 59 within 1%), so
+  the deeper queue the scenes meant to make did not happen.
+- Every fourth line of the sort-off scenes shows pairs of runs one write (12 clocks) slower and faster in turn, in
+  every scene (also all-miss ones); not understood (the palette clock's own writes or refresh?).
+- Sorted (0x101): the period scenes cost 3-6 a column and line up to 18 primitives a line, 9.2 / 7.3 at 20 / 24; the
+  hot / cold scenes cost what they cost with the sorter off (every new one is a miss either way).
+
 ## Not known
 
-- What makes runs cost more when more than about 12 different triangles are on a line.
+- What makes runs cost more when more than about 12 different triangles are on a line (not the store: T6).
+- What the opaque and punch-through lists add per class to a triangle that translucent ones do not (T7).
 - How the cutting of a tile into runs overlaps the ISP's work on the next tile ("How fast the ISP's side cuts").
 - Why some drains of the span sorter are shaded before the drains in front of them ("In what order the
-  TSP shades a tile").
+  TSP shades a tile"): T6 shows set-up hits overtaking up to 15 waiting misses; the exact issue rule is open.
 - What the per-primitive resource is that the ISP and the TSP share when 32 rows of 32x1 make a tile cost 1736
   (rows: not a run stage, not a shared setup unit; pfetch: not a parameter fetch or VRAM traffic. In untextured
   rows the ISP keeps pace with the TSP instead of running ahead).
@@ -1035,6 +1138,11 @@ both parts seen costs 131 here (against its twin), a triangle on one side of the
     python3 pvr-tests/timemeas/analyze.py > pvr-tests/timemeas/tables.txt
     TEST_DEFS="-DTM_ORDER" bash run2.sh timemeas hw=<ip>     # the palette clock scenes only, a few seconds
     TEST_DEFS="-DTM_CUT" bash run2.sh timemeas hw=<ip>       # the cutting scenes only, a few seconds
+    TEST_DEFS="-DTM_SPAN2" bash run2.sh timemeas hw=<ip>     # T7: planes and share2, about 2 minutes with the pages
+    TEST_DEFS="-DTM_SETUPK2" bash run2.sh timemeas+030=0 hw=<ip>   # T6 sort off (never 0x100 / 0x10001: they hang)
+    TEST_DEFS="-DTM_SETUPK2" bash run2.sh timemeas hw=<ip>         # T6 as it is
+    python3 pvr-tests/timemeas/span2.py fit/timemeas_logs/timemeas_run44_span2.log
+    python3 pvr-tests/timemeas/t6.py --table <sort 0 log> <0x101 log>
     python3 pvr-tests/timemeas/order.py --fit fit/timemeas_logs/timemeas_run39_order.log
 
 Earlier logs are kept in `fit/timemeas_logs/before_flat_bg` (Gouraud background, twins by compare NEVER),

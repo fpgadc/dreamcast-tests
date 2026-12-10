@@ -11,8 +11,10 @@
 #         order     -DTM_ORDER   the palette clock scenes (order 0-24)
 #         setupk    -DTM_ORDER -DTM_SETUPK     order scenes 25-31
 #         sortoff   -DTM_ORDER -DTM_SORTOFF    order scenes 32-42
+#         setupk2   -DTM_SETUPK2               T6's palette clock scenes (3 .. 128, main.c TM_SETUPK2)
+#         span2     -DTM_SPAN2                 T7's planes and share2 scenes
 #       and, for the console logs taken with SPAN_SORT_CFG overridden (run2.sh timemeas+030=<v>):
-#         <variant>-sort<v>  for order, setupk and sortoff and v in SORTCFGS (0 1 100 101 10101)
+#         <variant>-sort<v>  for order, setupk, sortoff and setupk2 and v in SORTCFGS (0 1 100 101 10101)
 #   ./tm-<variant> <folder> | refsw3-offline -      (<folder>: where the order variants' readbacks go)
 #   make -C pvr-tests/timemeas emit-clean
 #
@@ -30,8 +32,10 @@ DEF_cut     = -DTM_CUT
 DEF_order   = -DTM_ORDER
 DEF_setupk  = -DTM_ORDER -DTM_SETUPK
 DEF_sortoff = -DTM_ORDER -DTM_SORTOFF
-BASE      = all cut order setupk sortoff
-OVR       = $(foreach v,order setupk sortoff,$(foreach c,$(SORTCFGS),$(v)-sort$(c)))
+DEF_setupk2 = -DTM_SETUPK2
+DEF_span2   = -DTM_SPAN2
+BASE      = all cut order setupk sortoff setupk2 span2
+OVR       = $(foreach v,order setupk sortoff setupk2,$(foreach c,$(SORTCFGS),$(v)-sort$(c)))
 
 .PHONY: emit emit-clean
 emit: $(addprefix $(EMIT)/tm-,$(BASE) $(OVR))
@@ -47,7 +51,7 @@ $(EMIT)/tm-$(1)-sort$(2): $(DEPS)
 	$(CC) $(CFLAGS_E) $(DEF_$(1)) "-DREG_OVERRIDE={0x030,0x$(2)}" -o $$@ main.c
 endef
 $(foreach v,$(BASE),$(eval $(call base_rule,$(v))))
-$(foreach v,order setupk sortoff,$(foreach c,$(SORTCFGS),$(eval $(call ovr_rule,$(v),$(c)))))
+$(foreach v,order setupk sortoff setupk2,$(foreach c,$(SORTCFGS),$(eval $(call ovr_rule,$(v),$(c)))))
 
 emit-clean:
 	rm -f $(addprefix $(EMIT)/tm-,$(BASE) $(OVR))

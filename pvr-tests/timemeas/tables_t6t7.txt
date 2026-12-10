@@ -1,0 +1,141 @@
+T7 and T6 (2026-12-10): made by
+  python3 pvr-tests/timemeas/span2.py fit/timemeas_logs/timemeas_run44_span2.log
+  python3 pvr-tests/timemeas/t6.py --table fit/timemeas_logs/timemeas_run45_setupk2_sort0.log fit/timemeas_logs/timemeas_run46_setupk2_sort101.log
+Clocks of the core (10 ns). REPORT.md "The setup unit and the store (T7, T6; 2026-12-10)".
+
+27. T7 (TM_SPAN2, log run44)
+planes: clocks a seen triangle, 1024 quads of 1x1 (one seen triangle each); DCalcCtrl 0 / 1 and what 1 adds; passes within (worst)
+   variant                                                 opaque               translucent             punch through
+  0 untextured gouraud                   39.04    44.03  +5.00     40.03    40.03  +0.01     44.98    49.66  +4.68    (0.02)
+  1 565 gouraud modulate                 48.07    53.07  +5.00     40.09    40.08  -0.00     58.00    63.31  +5.31    (0.06)
+  2 565 gouraud decal                    48.08    53.08  +5.00     40.07    40.08  +0.01     58.02    63.31  +5.29    (0.02)
+  3 565 gouraud decal alpha              48.07    53.07  +5.00     40.08    40.08  +0.01     58.02    63.29  +5.27    (0.04)
+  4 565 gouraud modulate alpha           48.07    53.07  +5.00     40.07    40.09  +0.01     58.01    63.33  +5.32    (0.06)
+  5 565 gouraud offset modulate          64.07    69.09  +5.01     40.37    42.68  +2.31     74.17    79.34  +5.17    (0.05)
+  6 565 gouraud offset decal             64.07    69.08  +5.01     40.39    42.56  +2.17     74.16    79.32  +5.16    (0.02)
+  7 565 gouraud offset, vertex fog       64.08    69.08  +5.01     40.39    42.56  +2.17     74.16    79.33  +5.17    (0.24)
+  8 bump gouraud offset                  49.08    54.09  +5.00     40.08    40.08  +0.00     59.41    64.32  +4.91    (0.03)
+  9 565 gouraud mipmapped bilinear       48.08    53.10  +5.02     40.09    40.09  +0.00     59.54    64.39  +4.85    (0.01)
+ 10 565 gouraud offset mipmapped         64.08    69.06  +4.99     40.38    42.55  +2.17     74.16    79.32  +5.16    (0.02)
+ 11 565 gouraud 16-bit UV                48.08    53.07  +4.99     40.08    40.08  +0.00     57.95    63.01  +5.07    (0.04)
+ 12 565 gouraud offset 16-bit UV         64.08    69.08  +5.00     40.12    40.94  +0.82     73.93    79.25  +5.33    (0.03)
+ 13 565 gouraud SupSample                48.08    53.09  +5.00     40.08    40.09  +0.01     59.37    64.18  +4.81    (0.07)
+ 14 palette 8 bpp gouraud decal          48.07    53.08  +5.01     40.07    40.09  +0.01     58.01    63.33  +5.32    (0.03)
+ 15 565 gouraud offset 0                 48.08    53.08  +5.00     40.07    40.09  +0.02     58.50    63.40  +4.90    (0.02)
+
+planes: clocks a seen triangle, 1024 sprites of 1x1; DCalcCtrl 0 / 1 and what 1 adds; passes within (worst)
+   variant                                                 opaque               translucent             punch through
+  0 untextured gouraud                   39.04    44.03  +4.99     39.56    40.44  +0.87     42.41    47.13  +4.72    (0.08)
+  1 565 gouraud modulate                 48.07    53.08  +5.01     46.47    50.49  +4.02     53.74    58.73  +4.99    (0.22)
+  2 565 gouraud decal                    48.08    53.07  +5.00     46.38    50.43  +4.05     53.74    58.73  +4.99    (0.12)
+  5 565 gouraud offset modulate          64.07    69.08  +5.00     55.73    57.18  +1.45     69.75    74.76  +5.01    (0.25)
+  9 565 gouraud mipmapped bilinear       48.08    53.09  +5.01     46.54    50.62  +4.07     54.51    59.48  +4.98    (0.18)
+
+share2: clocks a tile line (slope over L), pacing triangle p, injected sprite variant i (+100: DCalcCtrl 1)
+   v 2 - v 1: a setup a line taken out of a line paced by run starts; v 5 - v 1: the triangle changes alone;
+   v 2 - v 5: the setup a line on top of the changes
+ pacing untextured: v 1 (32 runs of the triangle) 110.68 a line
+   untextured gouraud                           v2 119.76  v5 106.84   v2-v1   9.08  v5-v1  -3.84  v2-v5  12.92
+   565 gouraud modulate                         v2 121.95  v5 107.63   v2-v1  11.27  v5-v1  -3.05  v2-v5  14.32
+   565 gouraud decal                            v2 121.91  v5 107.63   v2-v1  11.23  v5-v1  -3.04  v2-v5  14.28
+   565 gouraud offset modulate                  v2 131.14  v5 108.03   v2-v1  20.46  v5-v1  -2.65  v2-v5  23.11
+   bump gouraud offset                          v2 122.54  v5 108.05   v2-v1  11.86  v5-v1  -2.63  v2-v5  14.49
+   565 gouraud mipmapped bilinear               v2 121.94  v5 107.64   v2-v1  11.26  v5-v1  -3.04  v2-v5  14.30
+   565 gouraud offset mipmapped                 v2 131.07  v5 108.03   v2-v1  20.39  v5-v1  -2.64  v2-v5  23.04
+   untextured gouraud, DCalcCtrl 1              v2 120.79  v5 106.85   v2-v1  10.12  v5-v1  -3.83  v2-v5  13.95
+   565 gouraud modulate, DCalcCtrl 1            v2 123.37  v5 107.63   v2-v1  12.69  v5-v1  -3.04  v2-v5  15.74
+   565 gouraud decal, DCalcCtrl 1               v2 123.37  v5 107.64   v2-v1  12.69  v5-v1  -3.04  v2-v5  15.73
+   565 gouraud offset modulate, DCalcCtrl 1     v2 135.91  v5 108.03   v2-v1  25.23  v5-v1  -2.65  v2-v5  27.88
+   bump gouraud offset, DCalcCtrl 1             v2 123.99  v5 108.04   v2-v1  13.31  v5-v1  -2.64  v2-v5  15.95
+   565 gouraud mipmapped bilinear, DCalcCtrl 1  v2 123.36  v5 107.63   v2-v1  12.69  v5-v1  -3.05  v2-v5  15.73
+   565 gouraud offset mipmapped, DCalcCtrl 1    v2 135.90  v5 108.05   v2-v1  25.23  v5-v1  -2.62  v2-v5  27.85
+ pacing 565: v 1 (32 runs of the triangle) 121.19 a line
+   untextured gouraud                           v2 131.61  v5 121.28   v2-v1  10.42  v5-v1   0.09  v2-v5  10.33
+   565 gouraud modulate                         v2 136.59  v5 122.95   v2-v1  15.41  v5-v1   1.76  v2-v5  13.65
+   565 gouraud decal                            v2 136.56  v5 122.98   v2-v1  15.37  v5-v1   1.79  v2-v5  13.58
+   565 gouraud offset modulate                  v2 148.90  v5 124.91   v2-v1  27.71  v5-v1   3.72  v2-v5  23.99
+   bump gouraud offset                          v2 140.55  v5 123.64   v2-v1  19.36  v5-v1   2.45  v2-v5  16.91
+   565 gouraud mipmapped bilinear               v2 136.57  v5 122.94   v2-v1  15.38  v5-v1   1.75  v2-v5  13.63
+   565 gouraud offset mipmapped                 v2 148.85  v5 124.88   v2-v1  27.66  v5-v1   3.69  v2-v5  23.97
+   untextured gouraud, DCalcCtrl 1              v2 133.76  v5 121.28   v2-v1  12.57  v5-v1   0.09  v2-v5  12.48
+   565 gouraud modulate, DCalcCtrl 1            v2 138.53  v5 122.96   v2-v1  17.34  v5-v1   1.78  v2-v5  15.56
+   565 gouraud decal, DCalcCtrl 1               v2 138.56  v5 122.86   v2-v1  17.37  v5-v1   1.67  v2-v5  15.70
+   565 gouraud offset modulate, DCalcCtrl 1     v2 151.35  v5 124.89   v2-v1  30.16  v5-v1   3.71  v2-v5  26.45
+   bump gouraud offset, DCalcCtrl 1             v2 142.61  v5 123.70   v2-v1  21.42  v5-v1   2.51  v2-v5  18.91
+   565 gouraud mipmapped bilinear, DCalcCtrl 1  v2 138.67  v5 122.91   v2-v1  17.48  v5-v1   1.73  v2-v5  15.76
+   565 gouraud offset mipmapped, DCalcCtrl 1    v2 151.48  v5 124.94   v2-v1  30.29  v5-v1   3.75  v2-v5  26.54
+ pacing 565 offset: v 1 (32 runs of the triangle) 186.70 a line
+   untextured gouraud                           v2 190.45  v5 185.19   v2-v1   3.75  v5-v1  -1.51  v2-v5   5.26
+   565 gouraud modulate                         v2 194.64  v5 186.83   v2-v1   7.94  v5-v1   0.13  v2-v5   7.81
+   565 gouraud decal                            v2 194.57  v5 186.84   v2-v1   7.87  v5-v1   0.14  v2-v5   7.73
+   565 gouraud offset modulate                  v2 210.58  v5 188.82   v2-v1  23.88  v5-v1   2.11  v2-v5  21.76
+   bump gouraud offset                          v2 204.44  v5 187.65   v2-v1  17.74  v5-v1   0.94  v2-v5  16.79
+   565 gouraud mipmapped bilinear               v2 194.69  v5 186.82   v2-v1   7.99  v5-v1   0.11  v2-v5   7.87
+   565 gouraud offset mipmapped                 v2 211.28  v5 188.84   v2-v1  24.58  v5-v1   2.14  v2-v5  22.44
+   untextured gouraud, DCalcCtrl 1              v2 191.69  v5 185.19   v2-v1   4.99  v5-v1  -1.52  v2-v5   6.50
+   565 gouraud modulate, DCalcCtrl 1            v2 195.69  v5 186.83   v2-v1   8.99  v5-v1   0.13  v2-v5   8.86
+   565 gouraud decal, DCalcCtrl 1               v2 195.71  v5 186.81   v2-v1   9.00  v5-v1   0.11  v2-v5   8.90
+   565 gouraud offset modulate, DCalcCtrl 1     v2 206.18  v5 188.83   v2-v1  19.48  v5-v1   2.12  v2-v5  17.36
+   bump gouraud offset, DCalcCtrl 1             v2 205.45  v5 187.63   v2-v1  18.75  v5-v1   0.92  v2-v5  17.82
+   565 gouraud mipmapped bilinear, DCalcCtrl 1  v2 195.74  v5 186.87   v2-v1   9.04  v5-v1   0.17  v2-v5   8.87
+   565 gouraud offset mipmapped, DCalcCtrl 1    v2 206.59  v5 188.85   v2-v1  19.89  v5-v1   2.14  v2-v5  17.74
+
+28. T6 (TM_SETUPK2, palette clock; logs run45 SPAN_SORT_CFG 0, run46 as it is (0x101))
+28a. Period scenes 50-63 (q columns 1x32 and one sprite over the rest: q + 1 primitives a line, the same each line).
+     Sort off: clocks a line (raster order), and a column more costs (line - previous) / columns added + 1 (the
+     sprite's pixel it replaces). Sorted: the render's clocks, per column added and line.
+     q  4 ( 5 a line): off    6404 clk,    71.1 a line, a column      -    sorted   6818, a column a line     -
+     q  6 ( 7 a line): off    6892 clk,    83.8 a line, a column    7.3    sorted   7024, a column a line   3.2
+     q  8 ( 9 a line): off    7672 clk,   106.5 a line, a column   12.4    sorted   7232, a column a line   3.2
+     q 10 (11 a line): off    8419 clk,   132.7 a line, a column   14.1    sorted   7510, a column a line   4.3
+     q 11 (12 a line): off    8861 clk,   145.4 a line, a column   13.7    sorted   7598, a column a line   2.8
+     q 12 (13 a line): off    9254 clk,   155.8 a line, a column   11.4    sorted   7700, a column a line   3.2
+     q 13 (14 a line): off    9539 clk,   167.9 a line, a column   13.1    sorted   7804, a column a line   3.2
+     q 14 (15 a line): off    9939 clk,   180.3 a line, a column   13.4    sorted   7996, a column a line   6.0
+     q 15 (16 a line): off   10369 clk,   193.0 a line, a column   13.7    sorted   8154, a column a line   4.9
+     q 16 (17 a line): off   29555 clk,   816.7 a line, a column  624.7    sorted   8170, a column a line   0.5
+     q 17 (18 a line): off   31028 clk,   864.5 a line, a column   48.8    sorted   8290, a column a line   3.8
+     q 18 (19 a line): off   32592 clk,   912.5 a line, a column   49.0    sorted   8496, a column a line   6.4
+     q 20 (21 a line): off   35717 clk,  1008.5 a line, a column   49.0    sorted   9086, a column a line   9.2
+     q 24 (25 a line): off   41899 clk,  1200.4 a line, a column   49.0    sorted  10018, a column a line   7.3
+28b. Hot and cold 70-83 (H 1x32 at x 0, k new sprites 1x1 a line, W over the rest), sort off: clocks a line, a new
+     primitive (line - previous) / k added, and how many of line y's new primitives are shaded after H(y + 1) and W(y)
+     k  1: off    6996 clk,    71.6 a line, a new one      -; after H(y+1)   1.0, after W(y)   1.0    sorted   7808
+     k  2: off    7656 clk,    86.2 a line, a new one   15.6; after H(y+1)   2.0, after W(y)   2.0    sorted   9270
+     k  4: off   10723 clk,   172.0 a line, a new one   43.9; after H(y+1)   4.0, after W(y)   4.0    sorted  11922
+     k  6: off   14986 clk,   269.2 a line, a new one   49.6; after H(y+1)   6.0, after W(y)   6.0    sorted  16048
+     k  8: off   19268 clk,   373.7 a line, a new one   53.2; after H(y+1)   8.0, after W(y)   8.0    sorted  19768
+     k 10: off   23484 clk,   470.4 a line, a new one   49.4; after H(y+1)  10.0, after W(y)  10.0    sorted  23882
+     k 11: off   25661 clk,   522.2 a line, a new one   52.7; after H(y+1)  11.0, after W(y)  11.0    sorted  25758
+     k 12: off   27779 clk,   568.5 a line, a new one   47.4; after H(y+1)  12.0, after W(y)  12.0    sorted  27892
+     k 13: off   29941 clk,   616.7 a line, a new one   49.1; after H(y+1)  13.0, after W(y)  13.0    sorted  29952
+     k 14: off   32095 clk,   669.7 a line, a new one   54.0; after H(y+1)  13.9, after W(y)  14.0    sorted  32126
+     k 15: off   34249 clk,   719.1 a line, a new one   50.4; after H(y+1)  14.1, after W(y)  15.0    sorted  34238
+     k 16: off   36423 clk,   768.0 a line, a new one   49.9; after H(y+1)  14.1, after W(y)  15.0    sorted  36428
+     k 20: off   45057 clk,   960.3 a line, a new one   49.1; after H(y+1)  14.4, after W(y)  15.0    sorted  45024
+     k 24: off   53577 clk,  1152.3 a line, a new one   49.0; after H(y+1)  14.6, after W(y)  15.0    sorted  53592
+28c. One new primitive a pixel (scene 7 and 125-128), sort off / sorted: clocks a line, and the clocks before the
+     tile's first pixel is shaded (first pixel's clock)
+     sprites, decal                          1536.6 a line (48.02 a primitive), start  19954; render  70558 /  70582
+     sprites, modulate                       1536.3 a line (48.01 a primitive), start  16824; render  70544 /  70578
+     sprites, offset colour (alpha only)     2047.7 a line (63.99 a primitive), start  20014; render  86935 /  86944
+     sprites, DCalcCtrl 1                    1695.9 a line (53.00 a primitive), start  19985; render  75637 /  75694
+     quads (strips of two triangles)         1537.0 a line (48.03 a primitive), start  35316; render  85894 /  85984
+28d. Other scenes, render clocks sort off / sorted:
+       3 32 columns 1x32                              52714 /   12910
+      13 16 columns and a sprite                      29546 /    8146
+     100 punch through: 32 columns 1x32               20145 /   13596
+     101 punch through: 1024 sprites 1x1              91747 /   91756
+     102 punch through: 16 columns and a sprite       14195 /   11034
+     110 two tiles, 4 columns 1x64 and a sprite        8762 /    9466
+     111 two tiles, 8 columns                         11203 /   10348
+     112 two tiles, 12 columns                        14433 /   11428
+      90 52 with W 8 texels a pixel                    7687 /    8104
+      91 55 with W 8 texels a pixel                    9248 /    8298
+      92 57 with W 8 texels a pixel                   10035 /    8654
+      93 59 with W 8 texels a pixel                   29556 /    8680
+     120 74 modulate                                  19266 /   19782
+     121 74 offset colour                             23378 /   23914
+     122 74 as quads                                  23202 /   23888
+     123 74 DCalcCtrl 1                               20522 /   21046
+     124 74 quads with offset colour                  27307 /   28114

@@ -2028,7 +2028,10 @@ open (TODO A1). Each setting against the console's own 0x101 run of the same ses
 - **Time: the sorter saves up to 4.6 times.** Without it, a run whose primitive is not among the 16 the TSP keeps set
   up costs a setup of 44 clocks, 19 more the first time (a fetch of the parameters); one of those 16 about 12
   (TM_SETUPK scenes: 10 to 16 primitives a line, about 12 clocks a line more for each; 17 (scene 13), most runs a
-  setup; setupfit.py with any K from 9 to 16 fits the order scenes to 2,500 clocks). Which of 17 stay is not least
+  setup; setupfit.py with any K from 9 to 16 fits the order scenes to 2,500 clocks). (2026-12-10, T6 with the palette
+  clock run by run, timemeas REPORT.md "The setup unit and the store": 16 primitives a line all hit, 17 all miss; a
+  miss costs ~48 like a first one: the "19 more" is the time before the tile's first pixel, the ISP's, spread over
+  the primitives; hits overtake up to 15 waiting misses.) Which of 17 stay is not least
   recently used (scene 13 keeps 5 of 17 from line to line, scene 11 a 32nd column over 16 setups). One tile of 32 one-pixel
   columns: 12,800 clocks sorted, 52,700 not; 16 blocks of 8x8: 6,500 and 8,200; one primitive a pixel the same both
   ways (70,500). A primitive's first setup costs about 64 clocks either way; a later one 44 without the sorter and 32

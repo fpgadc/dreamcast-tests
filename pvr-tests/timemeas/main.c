@@ -47,6 +47,17 @@
 /* #define TM_SPANTEX */               /* only the spantex scenes: a few seconds */
 /* #define TM_SPANTEX3 */              /* only the spantex3 scenes: about 20 seconds */
 /* #define TM_ALLF */                  /* only the allf scenes (every feature, two volumes): a few seconds */
+/* #define TM_SPAN2 */                 /* only the T7 scenes (2026-12-10): planes (the setup of 1024 one-pixel triangles by
+                                          shading instruction, offset, bump, mip, 16-bit UV, SupSample, vertex fog, list
+                                          and DCalcCtrl) and share2 (a setup's part on the arithmetic that run starts use,
+                                          by the injected primitive's format): about a minute */
+/* #define TM_SETUPK2 */               /* only the T6 scenes (2026-12-10): palette clock scenes 3 .. 123 against the store
+                                          of set-up primitives (period, hot and cold, pinning, punch through, two tiles,
+                                          formats); run with SPAN_SORT_CFG 0 (run2.sh timemeas+030=0) and as it is, never
+                                          0x100 / 0x10001 (they hang): a few seconds */
+#ifdef TM_SETUPK2
+#define TM_ORDER
+#endif
 #define NUM_LAYOUTS 17
 #define NUM_PAGES NUM_LAYOUTS
 #define TEST_MODIFIERS              /* the two modifier volume lists exist */
@@ -214,6 +225,10 @@ static const uint32_t vol_tint[3] = { 0x00404040u, 0x00406080u, 0x00804020u };
 static f32b sheet_z;                /* depth of the modifier sheet; 0: 2.0, in front of everything */
 static int presort = -1;            /* one_tile_region: the entry's pre-sort bit; -1: the configuration's */
 static uint32_t vol_a = 0xff000000u; /* its alpha: half in the translucent list, so that what is under it shows */
+static int shad_over = -1;          /* T7: textured polygons' ShadInstr instead of the format's (-1: the format's) */
+static int sup_on;                  /* T7: SupSample */
+static int fog_vtx;                 /* T7: FogCtrl vertex (the offset colour's alpha is the fog density) */
+static int uv16_on;                 /* T7: polygons with 16-bit UV (TA vertex type 4) */
 
 typedef struct {                    /* vertex, textured, packed colour, 32 bit UV, with two volumes (64 bytes) */
     PCW pcw;
@@ -246,7 +261,9 @@ static void header(const format_t *f, int DepthMode, PCW *pcw, ISP_TSP *isp, TSP
         tsp->UseAlpha = f->list == ListType_Punch_Through;
     }
     if(f->textured) {
-        tsp->ShadInstr = shad_decal ? ShadInstr_Decal : ShadInstr_Modulate;
+        tsp->ShadInstr = shad_over >= 0 ? shad_over : shad_decal ? ShadInstr_Decal : ShadInstr_Modulate;
+        tsp->SupSample = sup_on;
+        if(fog_vtx) tsp->FogCtrl = FogCtrl_Vertex;
         tsp->FilterMode = f->filter;
         tsp->MipMapD = 4;
         tsp->TexU = 5;                          /* 256 texels */
@@ -354,11 +371,14 @@ static void rect(const format_t *f, int sprite, int DepthMode, int x, int y, int
         }
         return;
     }
+    if(f->textured && uv16_on) pcw.UV_16bit = 1;
     ta_polygon(pcw, isp, tsp, tcw);
     for(k = 0; k < 4; k++) {
         int vx = x + (k & 1) * w, vy = y + (k >> 1) * h;
         uint32_t c = vol_flat ? (vol_tint[vol_m] | vol_a) : own ? own_colour(2 * n + (k == 3)) : corner[k];
-        if(f->textured)
+        if(f->textured && uv16_on)
+            ta_vertex4(f32b_int(vx), f32b_int(vy), z, f32b_scaled(vx * f->scale, -8), f32b_scaled(vy * f->scale, -8), c, offs_col(k, 0x00101010u * (uint32_t)k), k == 3);
+        else if(f->textured)
             ta_vertex3(f32b_int(vx), f32b_int(vy), z, f32b_scaled(vx * f->scale, -8), f32b_scaled(vy * f->scale, -8), c, offs_col(k, 0x00101010u * (uint32_t)k), k == 3);
         else
             ta_vertex0(f32b_int(vx), f32b_int(vy), z, c, k == 3);
@@ -837,6 +857,132 @@ static void run_all(void) {
     for(f = 0; f < NUM_FORMATS; f++) printf("F %d %s\n", f, formats[f].name);
     for(L = 0; L < NUM_LAYOUTS; L++) printf("L %d %s\n", L, layout_names[L]);
 
+#ifdef TM_SPAN2
+    /* ---- T7 (TM_SPAN2, 2026-12-10): the setup unit's structure (polly2-rtl docs/PLAN.md D16 (b)).
+       planes v list d L twin*2+pass: the TSP's time for 1024 one-pixel triangles (layout 5: quads of 1x1, one seen
+       triangle each; layout 8: sprites of 1x1) against their twin behind the background, so per seen triangle
+       (difference + B) / 1024. v: the variant (t7v below: the setup's planes changed one thing at a time: shading
+       instruction (decal drops the base colour from the pixel), offset colour, bump, mipmaps, 16-bit UV,
+       SupSample, vertex fog, the clock's own palette format); list 0 opaque, 2 translucent, 4 punch through;
+       d DCalcCtrl. pvr-tests/timemeas/span2.py makes the tables. */
+    {
+        static const struct { const char *name; int fmt, shad, offs, uv16, sup, fogv; } t7v[] = {
+            { "untextured gouraud",               1, -1, -1, 0, 0, 0 },
+            { "565 gouraud modulate",             3, -1, -1, 0, 0, 0 },
+            { "565 gouraud decal",                3, ShadInstr_Decal, -1, 0, 0, 0 },
+            { "565 gouraud decal alpha",          3, ShadInstr_DecalAlpha, -1, 0, 0, 0 },
+            { "565 gouraud modulate alpha",       3, ShadInstr_ModulateAlpha, -1, 0, 0, 0 },
+            { "565 gouraud offset modulate",      5, -1, -1, 0, 0, 0 },
+            { "565 gouraud offset decal",         5, ShadInstr_Decal, -1, 0, 0, 0 },
+            { "565 gouraud offset, vertex fog",   5, -1, -1, 0, 0, 1 },
+            { "bump gouraud offset",             14, -1, -1, 0, 0, 0 },
+            { "565 gouraud mipmapped bilinear",   8, -1, -1, 0, 0, 0 },
+            { "565 gouraud offset mipmapped",    48, -1, -1, 0, 0, 0 },
+            { "565 gouraud 16-bit UV",            3, -1, -1, 1, 0, 0 },
+            { "565 gouraud offset 16-bit UV",     5, -1, -1, 1, 0, 0 },
+            { "565 gouraud SupSample",            3, -1, -1, 0, 1, 0 },
+            { "palette 8 bpp gouraud decal",     16, ShadInstr_Decal, -1, 0, 0, 0 },
+            { "565 gouraud offset 0",             5, -1,  0, 0, 0, 0 },
+        };
+        static const int nv = (int)(sizeof(t7v) / sizeof(t7v[0]));
+        static const int sprv[5] = { 0, 1, 2, 5, 9 };          /* the variants sent as sprites too */
+        static const int lists[3] = { ListType_Opaque, ListType_Translucent, ListType_Punch_Through };
+        format_t fm;
+        int pass, vi, li, d, tw, sp;
+        for(vi = 0; vi < nv; vi++) printf("V %d %s\n", vi, t7v[vi].name);
+        for(pass = 0; pass < 2; pass++)
+            for(sp = 0; sp < 2; sp++)
+                for(vi = 0; vi < nv; vi++) {
+                    if(sp && vi != sprv[0] && vi != sprv[1] && vi != sprv[2] && vi != sprv[3] && vi != sprv[4]) continue;
+                    for(li = 0; li < 3; li++)
+                        for(d = 0; d < 2; d++)
+                            for(tw = 0; tw < 2; tw++) {
+                                fm = formats[t7v[vi].fmt];
+                                fm.list = lists[li];
+                                cur = &fm; cur_own = 0;
+                                shad_over = t7v[vi].shad; offs_mode = t7v[vi].offs; uv16_on = t7v[vi].uv16;
+                                sup_on = t7v[vi].sup; fog_vtx = t7v[vi].fogv; dcalc_ctrl = d;
+                                vis = tw ? DepthMode_Greater : DepthMode_Always; bg_depth = tw ? f32b_int(2) : 0;
+                                begin(lists[li]);
+                                layout(sp ? 8 : 5);
+                                measure("planes", vi, lists[li], d, (sp ? 8 : 5) * 100 + tw * 2 + pass);
+                            }
+                }
+        shad_over = -1; offs_mode = -1; uv16_on = 0; sup_on = 0; fog_vtx = 0; dcalc_ctrl = 0;
+        vis = DepthMode_Always; bg_depth = 0; cur = &formats[0];
+
+        /* share2 p i v L pass: share (below) with the pacing triangle in format p (0 untextured flat, 2 565 flat, 4 565
+           flat offset) and the injected sprites in variant i of t7v (i + 100: with DCalcCtrl 1; the pacing triangle
+           keeps 0). 64 tiles, a pacing triangle over each with the shadow bit, cheap shadow; on lines 0 .. L - 1:
+           v 1: 16 one-pixel sheets at columns 1, 3, .. 31 (32 runs a line, all of the triangle; i 0);
+           v 2: 15 sheets (columns 1 .. 29) and a sprite of 1x1 at column 31 on each line (a setup a line);
+           v 5: 15 sheets and one sprite of 1 x L at column 31 (the triangle changes of v 2, one setup a tile).
+           A line of v 2 less one of v 1 is what a setup takes out of a line paced by run starts. */
+        {
+            const uint32_t fbw = TM_REG_RD(FB_W_CTRL_addr);
+            static const int pf[3] = { 0, 2, 4 }, iv[7] = { 0, 1, 2, 5, 8, 9, 10 }, sL[4] = { 8, 16, 24, 32 };
+            int pi, ii, vv, lj, t, y, n, idc;
+            TM_REG_WR(FB_W_CTRL_addr, (fbw & ~15u) | 1u);
+            shadow_bit = 1; shad_scale = 0x180;
+            for(pass = 0; pass < 2; pass++)
+                for(pi = 0; pi < 3; pi++)
+                    for(ii = 0; ii < 7; ii++)
+                        for(idc = 0; idc < 2; idc++)
+                            for(vv = 1; vv <= 5; vv++) {
+                                if(vv == 3 || vv == 4) continue;
+                                if(vv == 1 && (ii || idc)) continue;
+                                for(lj = 0; lj < 4; lj++) {
+                                    const format_t *pm = &formats[pf[pi]];
+                                    const int L = sL[lj], v = iv[ii];
+                                    fm = formats[t7v[v].fmt];
+                                    tiles_region(64);
+                                    region_addr = MANY_TILES;
+                                    ta_list_begin(ListType_Opaque);
+                                    for(t = 0; t < 64; t++) {
+                                        const int x0 = (t / SETUP_TILES_Y) * 32, y0 = (t % SETUP_TILES_Y) * 32;
+                                        static const int cx[3] = { 0, 64, 0 }, cy[3] = { 0, 0, 64 };
+                                        PCW pcw; ISP_TSP isp; TSP tsp; TCW tcw;
+                                        dcalc_ctrl = 0;
+                                        header(pm, DepthMode_Always, &pcw, &isp, &tsp, &tcw);
+                                        pcw.ParaType = ParamType_Polygon_or_Modifier_Volume;
+                                        pcw.Group_En = 1;
+                                        pcw.Strip_Len = 1;
+                                        ta_polygon(pcw, isp, tsp, tcw);
+                                        for(n = 0; n < 3; n++) {
+                                            const int vx = x0 + cx[n], vy = y0 + cy[n];
+                                            if(pm->textured)
+                                                ta_vertex3(f32b_int(vx), f32b_int(vy), front, f32b_scaled(vx, -8), f32b_scaled(vy, -8),
+                                                           0xffc0c0c0u, 0x00202020u * (uint32_t)(n + 1), n == 2);
+                                            else
+                                                ta_vertex0(f32b_int(vx), f32b_int(vy), front, 0xffc0c0c0u, n == 2);
+                                        }
+                                        shad_over = t7v[v].shad; offs_mode = t7v[v].offs; dcalc_ctrl = idc;
+                                        if(vv == 2)
+                                            for(y = 0; y < L; y++)
+                                                rect(&fm, 1, DepthMode_Always, x0 + 31, y0 + y, 1, 1, front, 0, 0);
+                                        if(vv == 5)
+                                            rect(&fm, 1, DepthMode_Always, x0 + 31, y0, 1, L, front, 0, 0);
+                                        shad_over = -1; offs_mode = -1; dcalc_ctrl = 0;
+                                    }
+                                    ta_list_begin(ListType_Opaque_Modifier_Volume);
+                                    for(t = 0; t < 64; t++) {
+                                        const int x0 = (t / SETUP_TILES_Y) * 32, y0 = (t % SETUP_TILES_Y) * 32;
+                                        for(n = 0; n < (vv == 1 ? 16 : 15); n++)
+                                            sheet(VolumeMode_Inside_Last, x0 + 2 * n + 1, y0, 1, L);
+                                    }
+                                    measure("share2", pf[pi], v + 100 * idc, vv, L * 10 + pass);
+                                }
+                            }
+            shadow_bit = 0; shad_scale = 1;
+            TM_REG_WR(FB_W_CTRL_addr, fbw);
+            region_addr = ONE_TILE;
+        }
+    }
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
+    printf("T end\n");
+    return;
+#endif
+
     /* ---- order k: the order in which the TSP shades a tile's pixels, read with the palette clock (order_go).
        One tile, opaque list, sprites of the palette format over a background of it, all at one depth with
        compare ALWAYS (the one sent last is seen). k 0 the background alone; 1 one sprite 32x32; 2 32 rows 32x1;
@@ -850,6 +996,7 @@ static void run_all(void) {
        each of two tiles; 20 = 11 again; 21 = 11 with lines 16-31 one sprite 32x16; 22 = 3 again. Two tiles,
        one above the other, with primitives in both: 23 32 columns 1x64; 24 T 32x64, columns 1x32 at x 8 and 16
        in the first tile only. */
+#ifndef TM_SETUPK2                  /* T6 runs its own scenes only */
     /* ---- allf c L v pass: the TSP's setup of a triangle with every feature, and with two volumes (2026-11-18). One
        tile, opaque list, polygons seen (v 0) and their twin behind the background (v 1); layouts 2 (1 quad over the
        tile), 11 (256 quads 2x2: 512 seen triangles of 2 pixels) and 5 (1024 quads 1x1: 1024 seen triangles of one
@@ -917,6 +1064,7 @@ static void run_all(void) {
         offs_mode = -1; dcalc_ctrl = 0; two_volumes = 0; shadow_bit = 0; shad_scale = 1;
         vis = DepthMode_Always; bg_depth = 0; cur = &formats[0];
     }
+#endif
 #ifdef TM_ALLF
     TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");
@@ -931,14 +1079,23 @@ static void run_all(void) {
         static uint16_t perm[1024];
         const uint32_t tex_keep = tex;
         uint32_t r = 2463534242u;
-        int ok, j, t, q;
+        int ok, j, t, q = 0;
 
         tex = pvr_tex_alloc(sizeof(zeros));
         pvr_tex_load(tex, zeros, sizeof(zeros));
         shad_decal = 1;
         bg_fmt = &pal_fmt;
         region_addr = ONE_TILE;
-#ifdef TM_SETUPK
+#ifdef TM_SETUPK2
+        static const int k2ids[] = { 3, 7, 11, 13, 18, 21, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63,
+                                     70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 90, 91, 92, 93, 100, 101, 102,
+                                     110, 111, 112, 120, 121, 122, 123, 124, 125, 126, 127, 128 };
+        static const format_t pal_far = { "palette 8 bpp decal, 8 texels a pixel", OP, 1, 0, 0, PixelFmt_Pal8, 0, 0, 0, P0, 8, 0 };
+        static const format_t pal_pt = { "palette 8 bpp decal, punch through", PT, 1, 0, 0, PixelFmt_Pal8, 0, 0, 0, P0, 1, 0 };
+        int ki;
+        for(ki = 0; ki < (int)(sizeof(k2ids) / sizeof(k2ids[0])); ki++) {
+            ok = k2ids[ki];
+#elif defined(TM_SETUPK)
         for(ok = 25; ok < 32; ok++) {
 #elif defined(TM_SORTOFF)
         for(ok = 32; ok < 43; ok++) {
@@ -946,6 +1103,70 @@ static void run_all(void) {
         for(ok = 0; ok < 25; ok++) {
 #endif
             ta_list_begin(ListType_Opaque);
+#ifdef TM_SETUPK2
+            /* ---- T6 (TM_SETUPK2, 2026-12-10): the store of set-up primitives (polly2-rtl docs/PLAN.md D16 (b)), read
+               with the palette clock; meant for SPAN_SORT_CFG 0 (raster order: a line's runs one after the other, so
+               the clock between two runs is the second's setup or its hit) and run as it is too. All 8 bpp palette
+               decal sprites (the background too). Scenes 3, 7, 11, 13, 18, 21 as in TM_ORDER, and:
+               50-63  period: q columns of 1x32 at x 0 .. q - 1 and one sprite over the rest (q + 1 primitives a
+                      line, each line the same sequence), q 4 6 8 10 11 12 13 14 15 16 17 18 20 24;
+               70-83  hot and cold: a column H of 1x32 at x 0, k sprites of 1x1 at x 1 .. k on every line (new
+                      primitives, each seen once), one sprite W over the rest: H and W come back every line after k
+                      new ones (LRU keeps them while k + 2 fit, FIFO drops them every few lines), k 1 2 4 6 8 10
+                      11 12 13 14 15 16 20 24;
+               90-93  pinning: scenes 52 / 55 / 57 / 59 (q 8 12 14 16) with W reading texels 8 apart (slow
+                      pixels: more runs queued after run start);
+               100-102 punch through: 32 columns 1x32 / 1024 sprites 1x1 / 16 columns and a sprite (as 3, 7, 13);
+               110-112 two tiles, one above the other (two region array entries): q columns 1x64 and a sprite
+                      over the rest of both, q 4 8 12 (does the store keep them across entries);
+               120-124 scene 74 (k 8) with modulate (white base), with an offset colour (alpha only), as quads
+                      (strips of two triangles), with DCalcCtrl 1, as quads with an offset colour (alpha only);
+               125-128 scene 7 (every run a new primitive) with modulate, an offset colour, DCalcCtrl 1, as quads.
+               pvr-tests/timemeas/t6.py reads them. */
+            if(ok >= 50) {
+                static const int per[14] = { 4, 6, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 24 };
+                static const int hc[14] = { 1, 2, 4, 6, 8, 10, 11, 12, 13, 14, 15, 16, 20, 24 };
+                static const int pin[4] = { 8, 12, 14, 16 }, two[3] = { 4, 8, 12 };
+                const uint32_t so_keep = sprite_offs;
+                const format_t *pf = &pal_fmt;
+                int sprite = 1, kk = 0, mode = 0;       /* mode 1 period, 2 hot and cold, 3 one primitive a pixel */
+                if(ok < 64) { q = per[ok - 50]; mode = 1; }
+                else if(ok < 84) { kk = hc[ok - 70]; mode = 2; }
+                else if(ok < 94) { q = pin[ok - 90]; mode = 1; }
+                else if(ok >= 110 && ok < 113) { q = two[ok - 110]; mode = 4; }
+                else if(ok >= 120 && ok < 125) { kk = 8; mode = 2; }
+                else if(ok >= 125) mode = 3;
+                if(ok == 120 || ok == 125) shad_over = ShadInstr_Modulate;
+                if(ok == 121 || ok == 126 || ok == 124) { pf = &pal_ofs; sprite_offs = 0xff000000u; offs_mode = 3; }
+                if(ok == 123 || ok == 127) dcalc_ctrl = 1;
+                if(ok == 122 || ok == 124 || ok == 128) sprite = 0;
+                if(ok >= 100 && ok < 103) {
+                    ta_list_begin(ListType_Punch_Through);
+                    if(ok == 100) for(j = 0; j < 32; j++) rect(&pal_pt, 1, DepthMode_Always, j, 0, 1, 32, front, j, 0);
+                    if(ok == 101) for(j = 0; j < 1024; j++) rect(&pal_pt, 1, DepthMode_Always, j & 31, j >> 5, 1, 1, front, j, 0);
+                    if(ok == 102) {
+                        for(j = 0; j < 16; j++) rect(&pal_pt, 1, DepthMode_Always, j, 0, 1, 32, front, j, 0);
+                        rect(&pal_pt, 1, DepthMode_Always, 16, 0, 16, 32, front, 16, 0);
+                    }
+                }
+                if(mode == 1) {
+                    for(j = 0; j < q; j++) rect(pf, 1, DepthMode_Always, j, 0, 1, 32, front, j, 0);
+                    rect(ok >= 90 ? &pal_far : pf, 1, DepthMode_Always, q, 0, 32 - q, 32, front, q, 0);
+                }
+                if(mode == 4) {
+                    for(j = 0; j < q; j++) rect(pf, 1, DepthMode_Always, j, 0, 1, 64, front, j, 0);
+                    rect(pf, 1, DepthMode_Always, q, 0, 32 - q, 64, front, q, 0);
+                }
+                if(mode == 2) {
+                    rect(pf, sprite, DepthMode_Always, 0, 0, 1, 32, front, 0, 0);
+                    if(kk < 31) rect(pf, sprite, DepthMode_Always, kk + 1, 0, 31 - kk, 32, front, 1, 0);
+                    for(j = 0; j < 32 * kk; j++) rect(pf, sprite, DepthMode_Always, 1 + j % kk, j / kk, 1, 1, front, 2 + j, 0);
+                }
+                if(mode == 3)
+                    for(j = 0; j < 1024; j++) rect(pf, sprite, DepthMode_Always, j & 31, j >> 5, 1, 1, front, j, 0);
+                sprite_offs = so_keep; shad_over = -1; offs_mode = -1; dcalc_ctrl = 0;
+            } else
+#endif
             if(ok >= 32) {              /* TM_SORTOFF */
                 const int cols = ok == 35 ? 16 : ok == 41 ? 8 : 32, w = 32 / cols;
                 if(ok == 36 || ok == 37)        /* 16 or 64 quads that never pass, before the columns */
@@ -1030,11 +1251,11 @@ static void run_all(void) {
                 }
                 break;
             }
-            if(ok == 19 || ok == 23 || ok == 24) {
+            if(ok == 19 || ok == 23 || ok == 24 || (ok >= 110 && ok < 113)) {
                 tiles_region(2);
                 region_addr = MANY_TILES;
             }
-            order_go("order", ok, ok == 19 || ok == 23 || ok == 24 ? 2 : 1);
+            order_go("order", ok, ok == 19 || ok == 23 || ok == 24 || (ok >= 110 && ok < 113) ? 2 : 1);
             region_addr = ONE_TILE;
         }
         shad_decal = 0;
