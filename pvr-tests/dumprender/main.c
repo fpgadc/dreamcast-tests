@@ -20,6 +20,8 @@
      SETREGS   optional: { offset, value, ... }: registers written after the dump's (e.g. SCALER_CTL 0x400, so that
                the framebuffer is the tiles as they were shaded, without the vertical filter)
      ZEXFIL    optional: the depth buffer read out instead (common/zexfil.h; below), of every tile or of TILES
+     T17       optional, console only: the frame and each of its tiles timed instead of dumped (t17_run, below;
+               ../../t17.sh)
    Output: frame.off.raw (PC) / frame.hw.raw (console): the framebuffer FB_W_SOF1 .. FB_Y_CLIP's last line.
 
    On a console (pvr-renderer's rules, polly2-rtl): the core is reset before video memory is written (a render
@@ -542,6 +544,183 @@ static void display_restore(void) {
 }
 #endif
 
+#if defined(T17) && defined(_arch_dreamcast)
+/* ---- T17: the frame timed (polly2-rtl docs/timing.md T17; t17.sh) ----
+
+   As timemeas: interrupts off, SB_ISTNRM's end-of-render bits polled (bit 0 video, 1 ISP, 2 TSP), the CPU's cycle
+   counter (PRFC0, KallistiOS's elapsed-time mode: CPU clocks, 5 ns counts; the core's 100 MHz clock is 2 counts)
+   read when each appears, from just before the STARTRENDER write. The whole frame T17_REPS times with the display off
+   (FB_R_CTRL bit 0 clear: no framebuffer reads stealing video memory cycles), then T17_REPS times with the dump's
+   own FB_R_CTRL (the display on, in the game's video mode, as pvr-renderer's rendertimes.txt), then each tile of the
+   region array alone (its entries only, in array order: keep_tiles' partial render) T17_TILE_REPS times, display
+   off. A render whose ISP and TSP bits do not both come within 2 s is a timeout: the core is reset (SOFTRESET bits
+   1:0), which does not stop the render, and nothing more of the dump is rendered or written to video memory. Output lines (counts):
+     T17 info <entries> <entry words> <tiles> <FB_R_CTRL>
+     T17 F off|on <rep> <isp> <tsp> <video>      (0: that bit did not come)
+     T17 P <x> <y> <entries> <isp> <tsp> <video> <tsp max>   (the least of the repeats; tsp max: the most)
+     T17 timeout F|P ...
+     T17 end */
+#include <arch/irq.h>
+#include <dc/perfctr.h>
+#ifndef T17_REPS
+#define T17_REPS 5
+#endif
+#ifndef T17_TILE_REPS
+#define T17_TILE_REPS 3
+#endif
+#define T17_FRAME_LIMIT 400000000ull        /* 2 s */
+#define T17_TILE_LIMIT  400000000ull        /* 2 s */
+#define T17_VIDEO_WAIT  20000ull            /* 100 us after the ISP and TSP bits for the video bit */
+
+static char t17_buf[16384];
+static int t17_len;
+static void t17_flush(void) {
+    if(t17_len) {
+        fwrite(t17_buf, 1, (size_t)t17_len, stdout);
+        fflush(stdout);
+    }
+    t17_len = 0;
+}
+static void t17_say(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
+#include <stdarg.h>
+static void t17_say(const char *fmt, ...) {
+    va_list ap;
+    if(t17_len > (int)sizeof(t17_buf) - 256)
+        t17_flush();
+    va_start(ap, fmt);
+    t17_len += vsnprintf(t17_buf + t17_len, sizeof(t17_buf) - (size_t)t17_len, fmt, ap);
+    va_end(ap);
+}
+
+static void t17_reset(void) {
+    *(volatile uint32_t *)0xa05f8008 = 3;           /* core and TA: never bit 2 */
+    *(volatile uint32_t *)0xa05f8008 = 0;
+}
+
+/* one render: counts to each bit (c[0] video, c[1] ISP, c[2] TSP; 0 if it did not come). 1: the ISP and TSP bits came */
+static int t17_go(uint64_t limit, uint32_t c[3]) {
+    volatile uint32_t *status = (volatile uint32_t *)0xa05f6900;
+    volatile uint32_t *start = (volatile uint32_t *)(0xa05f8000 + STARTRENDER_addr);
+    uint32_t seen = 0, now;
+    uint64_t t0, t, done = 0;
+    int old = irq_disable(), k;
+
+    c[0] = c[1] = c[2] = 0;
+    *status = 7;
+    t0 = perf_cntr_count(PRFC0);
+    *start = 0xffffffff;
+    for(;;) {
+        now = *status & 7 & ~seen;
+        t = perf_cntr_count(PRFC0) - t0;
+        if(now) {
+            for(k = 0; k < 3; k++)
+                if((now >> k) & 1)
+                    c[k] = (uint32_t)t;
+            seen |= now;
+            if(seen == 7)
+                break;
+        }
+        if((seen & 6) == 6) {
+            if(!done)
+                done = t;
+            else if(t - done > T17_VIDEO_WAIT)
+                break;
+        } else if(t > limit)
+            break;
+    }
+    *status = 7;
+    if((seen & 6) != 6)
+        t17_reset();
+    irq_restore(old);
+    return (seen & 6) == 6;
+}
+
+static void t17_run(void) {
+    static uint32_t in[6 * 4096], out[6 * 512];
+    static int tx[4096], ty[4096];
+    const uint32_t base = regs[REGION_BASE_addr / 4] & 0xfffffcu, fb_r = regs[FB_R_CTRL_addr / 4];
+    const int size = (regs[FPU_PARAM_CFG_addr / 4] >> 21) & 1 ? 6 : 5;
+    volatile uint32_t *fbr = (volatile uint32_t *)(0xa05f8000 + FB_R_CTRL_addr);
+    volatile uint32_t *ra = (volatile uint32_t *)(0xa5000000 + base);
+    uint32_t c[3];
+    int n_in, n_tiles = 0, i, k, r, mode;
+
+    for(n_in = 0; n_in < 4096; ) {                  /* the dump's region array, as loaded */
+        memcpy(&in[size * n_in], dr_vram + base / 4 + size * n_in, 4 * (size_t)size);
+        if(in[size * n_in++] >> 31)
+            break;
+    }
+    for(i = 0; i < n_in; i++) {
+        const int x = (int)((in[size * i] >> 2) & 63), y = (int)((in[size * i] >> 8) & 63);
+        for(k = 0; k < n_tiles && (tx[k] != x || ty[k] != y); k++) ;
+        if(k == n_tiles) {
+            tx[n_tiles] = x;
+            ty[n_tiles++] = y;
+        }
+    }
+    t17_say("T17 info %d %d %d %08lx\n", n_in, size, n_tiles, (unsigned long)fb_r);
+    t17_flush();
+
+    for(mode = 0; mode < 2; mode++) {
+        *fbr = mode ? fb_r : fb_r & ~1u;
+        thd_sleep(40);                              /* a couple of fields in the new state */
+        for(r = 0; r < T17_REPS; r++) {
+            if(!t17_go(T17_FRAME_LIMIT, c)) {
+                t17_say("T17 timeout F %s %d %lu %lu %lu\n", mode ? "on" : "off", r, (unsigned long)c[1], (unsigned long)c[2], (unsigned long)c[0]);
+                t17_say("T17 end\n");
+                t17_flush();
+                return;
+            }
+            t17_say("T17 F %s %d %lu %lu %lu\n", mode ? "on" : "off", r, (unsigned long)c[1], (unsigned long)c[2], (unsigned long)c[0]);
+        }
+        t17_flush();
+    }
+
+#ifndef T17_NO_TILES
+    *fbr = fb_r & ~1u;
+    thd_sleep(40);
+    for(k = 0; k < n_tiles; k++) {
+        uint32_t best[3] = { ~0u, ~0u, ~0u }, worst = 0;
+        int n_out = 0;
+        for(i = 0; i < n_in && n_out < 512; i++) {
+            const uint32_t w = in[size * i];
+            if((int)((w >> 2) & 63) == tx[k] && (int)((w >> 8) & 63) == ty[k]) {
+                memcpy(&out[size * n_out], &in[size * i], 4 * (size_t)size);
+                out[size * n_out++] &= 0x7fffffffu;
+            }
+        }
+        out[size * (n_out - 1)] |= 0x80000000u;
+        t17_reset();                                /* before writing video memory */
+        for(i = 0; i < size * n_out; i++)
+            ra[i] = out[i];
+        for(r = 0; r < T17_TILE_REPS; r++) {
+            if(!t17_go(T17_TILE_LIMIT, c)) {
+                /* the core reset does not stop that render: video memory stays starved until it ends (minutes,
+                   garou_title), so nothing more touches it, not even the region array put back */
+                t17_say("T17 timeout P %d %d %d %lu %lu %lu\n", tx[k], ty[k], n_out, (unsigned long)c[1], (unsigned long)c[2], (unsigned long)c[0]);
+                t17_say("T17 end\n");
+                t17_flush();
+                return;
+            }
+            for(i = 0; i < 3; i++)
+                if(c[i] < best[i])
+                    best[i] = c[i];
+            if(c[2] > worst)
+                worst = c[2];
+        }
+        t17_say("T17 P %d %d %d %lu %lu %lu %lu\n", tx[k], ty[k], n_out, (unsigned long)best[1], (unsigned long)best[2],
+                    (unsigned long)best[0], (unsigned long)worst);
+        t17_flush();                                /* a line a tile: a run cut short still says how far it got */
+    }
+    t17_reset();
+    for(i = 0; i < size * n_in; i++)                /* the dump's region array back */
+        ra[i] = in[i];
+#endif
+    t17_say("T17 end\n");
+    t17_flush();
+}
+#endif
+
 int main(int argc, char **argv) {
 #ifndef _arch_dreamcast
     if(argc > 1 && !strcmp(argv[1], "--labels"))
@@ -554,6 +733,10 @@ int main(int argc, char **argv) {
     pvrio_open();
 #ifdef _arch_dreamcast
     display_save();
+#endif
+#if defined(T17) && defined(_arch_dreamcast)
+    printf("T17 start\n");
+    fflush(stdout);
 #endif
     if(load()) {
 #ifdef SETREGS
@@ -576,6 +759,10 @@ int main(int argc, char **argv) {
 #endif
 #ifdef ZEXFIL
         dz_run();
+#elif defined(T17) && defined(_arch_dreamcast)
+        printf("T17 loaded\n");
+        fflush(stdout);
+        t17_run();
 #else
 #ifdef TILES
         keep_tiles();

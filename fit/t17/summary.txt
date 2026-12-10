@@ -1,0 +1,62 @@
+636 dumps with a log: 636 timed with the display off, 0 timed out, 0 unfinished
+display off: median 8.038 ms, least 1.892, most 151.125
+spread of the repeats, display off (most - least, counts of 5 ns): median 1282.0, 90th percentile 3082, most 9370 (monaco_start)
+display on / off (this run, the dump's own video mode): median 1.0118, least 0.9973, most 1.0390 over 636 dumps
+spread of the repeats, display on: median 6531.0, most 31596
+
+slowest frames, display off (ms; display on ms; tiles):
+  omikron_kayl2                 151.125   151.460  600
+  omikron_kayl                  144.430   145.024  600
+  omikron_orb                    87.013    87.201  600
+  ecw_menu                       42.276    42.503  600
+  monaco_grid                    31.563    32.427  300
+  makenx_earth                   29.852    30.402  300
+  monaco_race                    29.694    30.511  300
+  nhl2k_arena                    26.802    26.955  300
+  monaco_start                   26.142    26.936  300
+  monaco_race2                   25.848    26.491  300
+  ecw_title                      24.887    25.075  600
+  sof_title                      24.682    25.247  300
+  makenx_warp                    24.380    25.331  300
+  bluestinger_explosion          24.202    24.848  300
+  dinocrisis_shelves             20.876    21.199  300
+  grinch_menu                    20.518    20.539  300
+  shenmue2_ship                  20.238    20.622  300
+  aitd_pause                     19.768    19.784  300
+  d2_menu                        19.479    20.019  300
+  ecw_fight                      19.425    19.810  600
+
+slowest tiles alone, display off (TSP bit, us; entries of the tile; the frame display off, ms):
+  omikron_orb                  (21, 6)    3696.7 us  entries 1  frame 87.013
+  omikron_kayl                 (25, 5)    3652.3 us  entries 1  frame 144.430
+  omikron_orb                  (20, 6)    3515.5 us  entries 1  frame 87.013
+  omikron_orb                  (22, 6)    3482.4 us  entries 1  frame 87.013
+  omikron_kayl                 (25, 4)    3181.2 us  entries 1  frame 144.430
+  omikron_kayl                 (24, 4)    2994.9 us  entries 1  frame 144.430
+  omikron_kayl                 (24, 5)    2871.1 us  entries 1  frame 144.430
+  omikron_kayl                 (23, 4)    2663.4 us  entries 1  frame 144.430
+  omikron_kayl2                (24, 3)    2500.2 us  entries 1  frame 151.125
+  omikron_kayl                 (26, 4)    2354.4 us  entries 1  frame 144.430
+  pso_menu                     (10, 7)    2335.6 us  entries 1  frame 16.484
+  carrier_ingame               ( 5, 6)    2288.0 us  entries 1  frame 11.856
+  pso_title                    (10, 7)    2260.7 us  entries 1  frame 17.482
+  omikron_orb                  (21, 5)    2244.8 us  entries 1  frame 87.013
+  omikron_kayl2                (25, 3)    2105.3 us  entries 1  frame 151.125
+  omikron_kayl2                (25, 4)    2086.2 us  entries 1  frame 151.125
+  omikron_orb                  (22, 5)    2085.1 us  entries 1  frame 87.013
+  omikron_kayl2                (23, 3)    2068.3 us  entries 1  frame 151.125
+  omikron_kayl                 (23, 5)    2002.7 us  entries 1  frame 144.430
+  omikron_kayl                 (26, 5)    1996.5 us  entries 1  frame 144.430
+  omikron_orb                  (21, 7)    1847.3 us  entries 1  frame 87.013
+  omikron_kayl2                (22, 3)    1805.7 us  entries 1  frame 151.125
+  omikron_kayl2                (24, 4)    1798.9 us  entries 1  frame 151.125
+  omikron_kayl                 (25, 3)    1788.1 us  entries 1  frame 144.430
+  omikron_kayl                 (24, 3)    1763.4 us  entries 1  frame 144.430
+  omikron_orb                  (22, 7)    1742.6 us  entries 1  frame 87.013
+  omikron_orb                  (20, 5)    1730.6 us  entries 1  frame 87.013
+  pso_menu                     ( 9, 7)    1624.9 us  entries 1  frame 16.484
+  godzilla_ingame3             (10, 7)    1622.5 us  entries 1  frame 12.573
+  omikron_kayl2                (23, 4)    1600.4 us  entries 1  frame 151.125
+
+the frame against its tiles alone (sum of the tiles alone / frame, display off): tiles overlap in the pipeline, and each alone pays the start and the write-out; median over the dumps:
+  1.640 (least 1.092, most 2.711)

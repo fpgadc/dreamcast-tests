@@ -3599,6 +3599,58 @@ the float code had decided something no test had measured, a test went to the co
   The mip level and the colour quotients at such a pixel, and a mipmapped texture declared taller than wide, are
   measured since (tsp2_*, the r8 round-1 bullet below).
 
+## t17: whole frames and their tiles timed, the display off (2026-12-10, partial)
+
+polly2-rtl docs/timing.md T17 (TODO C11, D6): every polly2-data dump replayed on the console and timed, as timemeas
+times its scenes. `t17.sh` builds pvr-tests/dumprender with `-DT17` (t17_run in its main.c) for one dump at a time and
+runs it through run2.sh (the console lock is taken per dump). On the console the dump is loaded as dumprender loads
+it (the core reset before video memory is written, the register file written twice), then:
+
+- interrupts off, SB_ISTNRM's end-of-render bits polled (bit 0 video, 1 ISP, 2 TSP), the CPU's cycle counter read
+  when each appears: PRFC0 in KallistiOS's elapsed-time mode, CPU clocks, **5 ns counts; core clocks = counts / 2**;
+  a reading is late by up to one poll turn (about 140 ns);
+- the whole frame 5 times with the display off (FB_R_CTRL bit 0 clear), then 5 times with the dump's own FB_R_CTRL
+  (the display on, in the game's video mode, as pvr-renderer's rendertimes.txt was measured); the least is the
+  frame's time, the most minus the least its spread;
+- then each tile alone (the region array cut to that tile's entries, in array order, as dumprender's TILES), 3 times,
+  display off; the least kept (and the TSP bit's most);
+- a render whose ISP and TSP bits do not both come within 2 s is a timeout: the core is reset (SOFTRESET bits 1:0)
+  and nothing more of that dump is rendered or written to video memory.
+
+`t17_table.py <logs> <out> [rendertimes.txt] [csv]` makes the tables. Archived in fit/t17: frames.tsv (a line a dump:
+display off TSP bit in counts, core clocks, ms, the ISP and video bits, spread; display on; on / off; rendertimes.txt
+where it has the scene), tiles.tsv.gz (a line a tile: x, y, entries, ISP / TSP / video bits, the TSP's most),
+summary.txt, logs.tar.gz (the console's T17 lines of every dump).
+
+    bash t17.sh [scene ...] hw=<ip>         # every dump, or these; ~10 s a dump; logs in /tmp/pvr_tests/t17/logs
+    python3 t17_table.py /tmp/pvr_tests/t17/logs fit/t17 ../dreamster/polly2-rtl/polly2-data/dumps/rendertimes.txt
+
+**Run of 2026-12-10: 636 of the 855 dumps** (790 .pvrdmp and 65 old-format vram_/pvr_regs_ dumps; the spec counted
+786 .pvrdmp). None of the 636 timed out.
+
+| | display off | display on (this run) |
+|---|---|---|
+| frame, median | 8.04 ms | |
+| frame, least / most | 1.89 ms / 151.1 ms (omikron_kayl2, 600 tiles) | |
+| spread of the 5 repeats, median (90th percentile, most) | 1282 counts, 6.4 us (3082; 9370 monaco_start) | 6531 counts, 33 us (most 31596) |
+| on / off | | median 1.012 (10th percentile 1.003, 90th 1.026; 0.997-1.039) |
+
+The display costs about 1 % of a frame here, not 3 us a line throughout (that would be ~10 %), and makes the
+repeats jitter five times as much. Slowest frames, display off: omikron_kayl2 151.1 ms, omikron_kayl 144.4,
+omikron_orb 87.0, ecw_menu 42.3, monaco_grid 31.6, makenx_earth 29.9, monaco_race 29.7, nhl2k_arena 26.8. Slowest
+tiles alone: omikron_orb (21, 6) 3.70 ms, omikron_kayl (25, 5) 3.65 ms, pso_menu (10, 7) 2.34 ms, carrier_ingame
+(5, 6) 2.29 ms, godzilla_ingame3 (10, 7) 1.62 ms (summary.txt has 30). The tiles alone add up to 1.64 times the
+frame (median; 1.09-2.71): tiles overlap in the pipeline, and a tile alone pays the start and the write-out.
+
+**surfrocket_cliff starved the console**: the frame (13.3 ms) and 139 tiles alone were timed, then the program never
+finished. A render that does not end is not stopped by the core reset, and every video memory access waits for it,
+dcload's own screen included: garou_title (the first try of this run, before t17_run flushed a line a tile and
+before a timeout left video memory alone) kept the console busy for about 5 minutes and it came back by itself;
+after surfrocket_cliff the next upload (surfrocket_race) got no answer to its execute 9 minutes later, and the sweep
+stopped there. Not run (219): surfrocket_race to zombierev_title in name order (149), the 65 old-format dumps
+(so no comparison with rendertimes.txt yet), and surfrocket_cliff, garou_intro, garou_title, gunbird2_title, td6_menu
+(the busy dumps, meant to go last with t17.sh's T17_COOL pause after a timeout); mipmap and mvsc2_ingame (never finish).
+
 ## Still not covered
 
 Translucent modifier volumes and two-volume textured polygons; render-to-texture and its 1555 /
