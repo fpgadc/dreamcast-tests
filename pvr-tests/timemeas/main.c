@@ -59,7 +59,16 @@
                                           of set-up primitives (period, hot and cold, pinning, punch through, two tiles,
                                           formats); run with SPAN_SORT_CFG 0 (run2.sh timemeas+030=0) and as it is, never
                                           0x100 / 0x10001 (they hang): a few seconds */
-#ifdef TM_SETUPK2
+/* #define TM_D19 */                   /* only the D19 (c) probe (2026-12-11, polly2-rtl docs/PLAN.md D19): the look-ahead's
+                                          ~11 (ahead scenes with the TSP cache bypassed, with blocks of several primitives
+                                          and run-start-paced blocks, bursts split or with background runs between), the
+                                          sprite table and dcalcs cells by SPAN_SORT_CFG and with cut runs, and palette clock
+                                          scenes (T6's hot / cold with H and W at other places, several hot ones, the
+                                          survival of a primitive over n setups, and pixels read through offsKept and
+                                          tspAlphaStuck); SPAN_SORT_CFG is set by the program to 0x101, 0x10101 or 0 only
+                                          (never 0x100 / 0x10001: they hang). TM_D19_PART 1: the measured scenes only, 2:
+                                          the palette clock scenes only. pvr-tests/timemeas/d19.py reads them */
+#if defined(TM_SETUPK2) || defined(TM_D19)
 #define TM_ORDER
 #endif
 #define NUM_LAYOUTS 17
@@ -234,6 +243,14 @@ static int sup_on;                  /* T7: SupSample */
 static int fog_vtx;                 /* T7: FogCtrl vertex (the offset colour's alpha is the fog density) */
 static int uv16_on;                 /* T7: polygons with 16-bit UV (TA vertex type 4) */
 static int cbp_on;                  /* T7b: the polygons' CacheBypass bit (ISP/TSP word bit 21) */
+static int fog_vtx_any;             /* D19: FogCtrl vertex on untextured polygons too (with the offset bit: the kept offset
+                                       colour's alpha is the fog density, refsw3 PixelFlush_tsp) */
+static int stick_blend;             /* D19: SrcSelect = DstSelect = 1, ONE, ZERO (writes nothing; tspAlphaStuck) */
+static int alpha_on;                /* D19: UseAlpha in the opaque list */
+static uint32_t sprite_base;        /* D19: a sprite's base colour (0: the default white) */
+static int rect_dy4;                 /* D19: quarter pixels added to a sprite's bottom edge (its bounding box reaches into the
+                                       next line, its pixels do not: pixel centres are sampled) */
+static uint32_t order_mask __attribute__((unused)) = 0xffffffu;     /* order_go's readback: the colour (0xffffffff: with the alpha, 8888) */
 
 typedef struct {                    /* vertex, textured, packed colour, 32 bit UV, with two volumes (64 bytes) */
     PCW pcw;
@@ -257,6 +274,7 @@ static void header(const format_t *f, int DepthMode, PCW *pcw, ISP_TSP *isp, TSP
     isp->DCalcCtrl = dcalc_ctrl;
     isp->CacheBypass = cbp_on;
     tsp->FogCtrl = f->fog ? FogCtrl_Table : FogCtrl_None;
+    if(fog_vtx_any) tsp->FogCtrl = FogCtrl_Vertex;
     if(f->list == ListType_Translucent) {
         tsp->SrcInstr = BlendInstr_SrcAlpha;
         tsp->DstInstr = BlendInstr_InvSrcAlpha;
@@ -264,7 +282,12 @@ static void header(const format_t *f, int DepthMode, PCW *pcw, ISP_TSP *isp, TSP
     } else {
         tsp->SrcInstr = BlendInstr_One;
         tsp->DstInstr = BlendInstr_Zero;
-        tsp->UseAlpha = f->list == ListType_Punch_Through;
+        tsp->UseAlpha = f->list == ListType_Punch_Through || alpha_on;
+    }
+    if(stick_blend) {
+        tsp->SrcSelect = tsp->DstSelect = 1;
+        tsp->SrcInstr = BlendInstr_One;
+        tsp->DstInstr = BlendInstr_Zero;
     }
     if(f->textured) {
         tsp->ShadInstr = shad_over >= 0 ? shad_over : shad_decal ? ShadInstr_Decal : ShadInstr_Modulate;
@@ -309,6 +332,8 @@ static void rect(const format_t *f, int sprite, int DepthMode, int x, int y, int
         TA_SpriteParam s;
         f32b xs[4] = { f32b_int(x), f32b_int(x + w), f32b_int(x + w), f32b_int(x) };
         f32b ys[4] = { f32b_int(y), f32b_int(y), f32b_int(y + h), f32b_int(y + h) };
+        if(rect_dy4)
+            ys[2] = ys[3] = f32b_scaled(4 * (y + h) + rect_dy4, -2);
         memset(&s, 0, sizeof(s));
         pcw.ParaType = ParamType_Sprite;
         pcw.Gouraud = 0;
@@ -316,7 +341,7 @@ static void rect(const format_t *f, int sprite, int DepthMode, int x, int y, int
         isp.Texture = f->textured;
         isp.Offset = f->offset;
         s.pcw = pcw; s.isp = isp; s.tsp = tsp; s.tcw = tcw;
-        s.BaseCol = own ? own_colour(2 * n) : corner[3];
+        s.BaseCol = own ? own_colour(2 * n) : sprite_base ? sprite_base : corner[3];
         s.OffsCol = sprite_offs;
         ta_send(&s, sizeof(s));
         if(f->textured) {
@@ -793,7 +818,7 @@ static void order_go(const char *what, int k, int ntiles) {
             pvrio_read32(SETUP_FB + (uint32_t)(((ty * 32 + y) * 640 + tx * 32) * 4), 32, line);
             printf("R %d %d", n, y);
             for(x = 0; x < 32; x++)
-                printf(" %lx", (unsigned long)(line[x] & 0xffffff));
+                printf(" %lx", (unsigned long)(line[x] & order_mask));
             printf("\n");
         }
     }
@@ -836,11 +861,39 @@ static void order_go(const char *what, int k, int ntiles) {
         for(y = 0; y < 32; y++) {
             printf("R %d %d", n, y);
             for(x = 0; x < 32; x++)
-                printf(" %lx", (unsigned long)(fb[(ty * 32 + y) * 640 + tx * 32 + x] & 0xffffff));
+                printf(" %lx", (unsigned long)(fb[(ty * 32 + y) * 640 + tx * 32 + x] & order_mask));
             printf("\n");
         }
     }
     pvr_frame_begin();
+}
+#endif
+
+#ifdef TM_D19
+#ifndef D19_F6_REPS
+#define D19_F6_REPS 4                   /* renders of each family 6 scene, sort off (review 3, P2: the repeat spread) */
+#endif
+/* D19's readers of the kept offset colour (refsw3 PixelFlush_tsp offsKept), a sprite over (x, y, w, h): fog 0, a bump
+   map WITHOUT the offset bit over texels 0 (R 0, S 0), lit by the kept colour: with K2 = K3 = 0 (the setters' offset
+   colours are alpha only) its intensity, written as the pixel's alpha (8888), is K1, the kept alpha itself
+   (pvr-tests/offspersist, bumpfn); fog 1, an untextured sprite with the offset bit and vertex fog, black, FOG_COL_VERT
+   0xff: blue = 255 a >> 8 of the kept alpha a (refsw3's rule, not measured on a console). Its own offset colour
+   0xff000000 (a reader that read its own would show 255). */
+static void d19_reader(int fog, int x, int y, int w, int h) {
+    static const format_t bump = { "bump map decal", OP, 1, 0, 0, PixelFmt_BumpMap, 0, 0, 0, P0, 1, 0 };
+    static const format_t unt_ofs = { "untextured offset", OP, 0, 0, 1, 0, 0, 0, 0, P0, 1, 0 };
+    const uint32_t so = sprite_offs;
+    sprite_offs = 0xff000000u;
+    if(fog) {
+        fog_vtx_any = 1; sprite_base = 0xff000000u;
+        rect(&unt_ofs, 1, DepthMode_Always, x, y, w, h, F32B_ONE, 1, 0);
+        fog_vtx_any = 0; sprite_base = 0;
+    } else {
+        alpha_on = 1;
+        rect(&bump, 1, DepthMode_Always, x, y, w, h, F32B_ONE, 1, 0);
+        alpha_on = 0;
+    }
+    sprite_offs = so;
 }
 #endif
 
@@ -1070,6 +1123,366 @@ static void run_all(void) {
                                 }
         presort = -1; one_tile_region(0); region_addr = ONE_TILE;
         dcalc_ctrl = 0; vis = DepthMode_Always; bg_depth = 0; cur = &formats[0];
+    }
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
+    printf("T end\n");
+    return;
+#endif
+
+#ifdef TM_D19
+    /* ---- D19 (TM_D19, 2026-12-11): the console probe of polly2-rtl docs/PLAN.md D19 (c), before MT4 is taken up again:
+       where the look-ahead's ~11 primitives are held, the store's replacement among unpinned entries and the issue rule
+       (overtaking), the sprite table's and the dcalcs bursts' dependence on run start, and pixels that depend on the
+       order through the kept offset colour (offsKept) and the stuck alpha (tspAlphaStuck). SPAN_SORT_CFG is written by
+       the program, 0x101, 0x10101 or 0 only (0x100 / 0x10001 hang). pvr-tests/timemeas/d19.py reads the log. */
+    {
+        const uint32_t fbw = TM_REG_RD(FB_W_CTRL_addr);
+        int ci, k;
+#if !defined(TM_D19_PART) || TM_D19_PART == 1
+        static const uint32_t cfgs[3] = { 0x101u, 0x10101u, 0x0u };
+        int t;
+        /* d19a cfg (10 b + u) N d: ahead2 (the first 64 tiles, 16 bit framebuffer; table 23's 11.2) with a block over
+           lines 16-23 of each tile, then N untextured sprites of one pixel that need their setups at once, DCalcCtrl d
+           on those only: (N - added / 5) were set up ahead. cfg 0 0x101, 1 0x10101 (the TSP cache bypassed), 2 0
+           (sort off; b 0 u 0 only). b, the block: 0 one 565 sprite 32x8, texels 8 apart (as ahead2 a 1); 1 the same as
+           4 sprites 8x8 and 2 as 8 sprites 4x8 (B primitives in use on line 23, the same pixels); 3 one untextured
+           sprite 32x8 cut into 31 runs a line by 15 cheap-shadow sheets (paced by run starts, about as long). u, the
+           burst: 0 at x 0 .. N - 1 of line 24 (as ahead2); 1 at the even x of lines 24 and 25 (a background run
+           between two; the first 16 on line 24, the rest on line 25); 2 N / 2 at x 0 .. on line 24 and N / 2 on line
+           25; 3 the hand-over to the next tile: the block over lines 24-31 and the burst at x 0 .. N - 1 of line 0, so
+           that tile t's block is followed by tile t + 1's burst (b 0 and 3; with cfg 2 b 0 too; tile 0's burst has no
+           block before it); 4 N sprites of 1x2 at x 0 .. N - 1 of lines 24-25 (each on two lines; b 0 only); 6 (review 2,
+           P4: a second multi-line burst whose store knee is at N 32, not 16) N / 2 sprites of 1x2 at x 0 .. on lines
+           24-25 and N / 2 at x 0 .. on lines 26-27 (b 0 only). u 5 is not sent. */
+        {
+            static const int Ns[9] = { 8, 10, 12, 14, 16, 20, 24, 28, 32 };
+            int b, u, ni, p, n;
+            TM_REG_WR(FB_W_CTRL_addr, (fbw & ~15u) | 1u);
+            for(ci = 0; ci < 3; ci++) {
+                TM_REG_WR(SPAN_SORT_CFG_addr, cfgs[ci]);
+                for(b = 0; b < 4; b++)
+                    for(u = 0; u < 7; u++)
+                        for(ni = 0; ni < 9; ni++)
+                            for(p = 0; p < 2; p++) {
+                                const int nn = Ns[ni];
+                                if(ci == 2 && (b || u == 1 || u == 2)) continue;
+                                if(u == 3 && b && b != 3) continue;
+                                if(u == 5 || (u >= 4 && b)) continue;
+                                tiles_region(64);
+                                region_addr = MANY_TILES;
+                                ta_list_begin(ListType_Opaque);
+                                for(t = 0; t < 64; t++) {
+                                    const int x0 = (t / SETUP_TILES_Y) * 32, y0 = (t % SETUP_TILES_Y) * 32;
+                                    const int nb = b == 1 ? 4 : b == 2 ? 8 : 1, yb = u == 3 ? 24 : 16;
+                                    dcalc_ctrl = 0;
+                                    shadow_bit = b == 3;
+                                    for(n = 0; n < nb; n++)
+                                        rect(&formats[b == 3 ? 0 : 23], 1, DepthMode_Always, x0 + n * (32 / nb), y0 + yb, 32 / nb, 8, front, n, 0);
+                                    shadow_bit = 0;
+                                    dcalc_ctrl = p;
+                                    for(k = 0; k < nn; k++) {
+                                        const int bx = u == 1 ? 2 * (k & 15) : (u == 2 || u == 6) && k >= nn / 2 ? k - nn / 2 : k;
+                                        const int by = u == 3 ? 0 : u == 1 ? 24 + k / 16 : u == 2 && k >= nn / 2 ? 25 :
+                                                       u == 6 && k >= nn / 2 ? 26 : 24;
+                                        rect(&formats[0], 1, DepthMode_Always, x0 + bx, y0 + by, 1, u >= 4 ? 2 : 1, front, k + 1, 0);
+                                    }
+                                    dcalc_ctrl = 0;
+                                }
+                                if(b == 3) {
+                                    ta_list_begin(ListType_Opaque_Modifier_Volume);
+                                    for(t = 0; t < 64; t++) {
+                                        const int x0 = (t / SETUP_TILES_Y) * 32, y0 = (t % SETUP_TILES_Y) * 32;
+                                        for(n = 0; n < 15; n++)
+                                            sheet(VolumeMode_Inside_Last, x0 + 2 * n + 1, y0 + (u == 3 ? 24 : 16), 1, 8);
+                                    }
+                                }
+                                shad_scale = b == 3 ? 0x180 : 1;
+                                measure("d19a", ci, 10 * b + u, nn, p);
+                                shad_scale = 1;
+                            }
+            }
+            TM_REG_WR(FB_W_CTRL_addr, fbw);
+            region_addr = ONE_TILE;
+        }
+        /* d19s m f (100 w + h) (10 d + twin): the sprite table / dcalcs cells (tables 7 and 21: one tile covered by
+           sprites of w x h, untextured f 0 or 565 f 2, DCalcCtrl d, against the twin behind the background) under m 0
+           0x101 (as tables 7 / 21), 1 0x10101, 2 0 (sort off), 3 0x101 with the tile cut by 8 cheap-shadow sheets of
+           1x32 at x 1, 5, .. 29 (the sprites and the background with the shadow bit: runs split, the setups the same). */
+        {
+            static const int sh[6][2] = { { 1, 1 }, { 1, 4 }, { 4, 4 }, { 2, 8 }, { 4, 8 }, { 1, 8 } };
+            static const int sf[2] = { 0, 2 };
+            int m, i, p, c, j;
+            for(m = 0; m < 4; m++) {
+                TM_REG_WR(SPAN_SORT_CFG_addr, cfgs[m == 3 ? 0 : m]);
+                for(i = 0; i < 2; i++)
+                    for(k = 0; k < 6; k++)
+                        for(p = 0; p < 2; p++)
+                            for(c = 0; c < 2; c++) {
+                                dcalc_ctrl = p;
+                                vis = c ? DepthMode_Greater : DepthMode_Always; bg_depth = c ? f32b_int(2) : 0;
+                                cur = &formats[sf[i]]; cur_own = 0;
+                                shadow_bit = bg_shadow = m == 3;
+                                begin(ListType_Opaque);
+                                tiles(1, sh[k][0], sh[k][1]);
+                                shadow_bit = 0;
+                                if(m == 3) {
+                                    sheet_z = f32b_int(3);
+                                    ta_list_begin(ListType_Opaque_Modifier_Volume);
+                                    for(j = 0; j < 8; j++)
+                                        sheet(VolumeMode_Inside_Last, 4 * j + 1, 0, 1, 32);
+                                    sheet_z = 0;
+                                }
+                                shad_scale = m == 3 ? 0x180 : 1;
+                                measure("d19s", m, sf[i], sh[k][0] * 100 + sh[k][1], 10 * p + c);
+                                shad_scale = 1; bg_shadow = 0;
+                            }
+            }
+            dcalc_ctrl = 0; vis = DepthMode_Always; bg_depth = 0; cur = &formats[0];
+        }
+#endif
+#if !defined(TM_D19_PART) || TM_D19_PART == 2
+        /* Palette clock scenes (order_go, as T6): "D id family a b c" then "O d19 id 1 ...", id = 1000 cfg + scene, cfg
+           0 SPAN_SORT_CFG 0 (raster order), 1 0x101, 2 0x10101 (the TSP cache bypassed). One tile, 8 bpp palette decal
+           sprites (the clock) unless said; all at one depth with compare ALWAYS (the one sent last is seen). H, W (hot)
+           are sent first, then the new ones line by line:
+           family 1 (pos, k, per), hot / cold with H and W elsewhere: pos 0 H x 0, k new x 1 .. k, W x k + 1 .. 31 (T6);
+             1 H in the middle (x k / 2, new on both sides), W x k + 1 ..; 2 W x 0 .. 30 - k, new, H x 31; 3 H x 0, W
+             x 1 .. 31 - k, the new ones last. per: H only on every per-th line (a new one in its place on the others).
+           family 2 (h, k, 0): h hot columns x 0 .. h - 1, k new, W over the rest.
+           family 3 (f, g, 0): survival. M a column at x 31, W x 7 .. 30, 7 new a line at x 0 .. 6; on lines f .. f + g - 1
+             a new one over M at x 31 (8 new a line): M comes back on line f + g after 8 g + 7 setups.
+           family 5 (v, k, 0), the store and a primitive's extent in lines (as family 1 pos 0 unless said): v 0 the new
+             ones 1x2 sprites (lines y, y + 1 for even y: each used on two lines); v 1 the new ones 1x1 sprites whose
+             bottom edge is at y + 1.25 (the bounding box reaches into line y + 1, the pixels do not); v 2 k columns 1x16
+             at x 0 .. k - 1 on lines 0-15, k others there on lines 16-31, W over x k .. 31 (columns that end mid-tile);
+             v 3 k columns 1x4 at x 0 .. k - 1 (a new set every 4 lines), W over x k .. 30, H at x 31: a control (at k 8 /
+             12 the live entries fit and the look-ahead pins H and W: no hypothesis misses; review P2).
+           family 6 (a = 1000 o + 100 hh + s, k, c), the replacement among unpinned entries (review P2): k new ones of
+             1 x hh (multi-line: store entries under NA), s fillers of 1x1 a line (one-line: side buffer), H a hot column
+             (on every c-th line; a 1x1 over it on the others), W the rest; o 3: along the line new ones, W, H, then the
+             s fillers (17 or more fillers at a line's end hold the next line's look-ups back until H and W are issued, so
+             both are unpinned when the next new ones need entries: LRU keeps them, FIFO evicts them, the oldest filled);
+             o 4: the same with the new ones in two staggered sets (k / 2 starting on lines 0, hh, .., k / 2 on lines
+             hh / 2, ..: entries filled and not yet hit, which SLRU evicts first); o 5 / 6 (review 2, P2) the ZERO
+             CONTROLS of o 3 / 4: the same kinds of primitive with W and H FIRST on the line (W, H, new ones, fillers),
+             so the next line's H and W are looked up (pinned) before its new ones need entries. Review 3: they are
+             k-CALIBRATION SERIES, not zero controls: each probe structure (s, c, stagger) has W-H-first layouts of the
+             same s, c and stagger at k 2, 4 (and 6) and at the probe's own k (its matched layout), which differ from
+             the probe only in k or only in the order, so the reading's slope in
+             k / 2 (1x2 first-uses a line) gives d, what a 1x2 first-use costs above T6's 48 (pinned only for 1x1), and
+             d19.py table F fits d and each structure's bias jointly with every store hypothesis's own predictions of
+             all of them (non-staggered series read 0 under every hypothesis; staggered s >= 17 ones do not). Each
+             family 6 scene is rendered D19_F6_REPS times sort off (the repeat spread). d19.py scene() is the reference.
+           family 4 (v, k, 0), pixels by the order (8888 framebuffer, the readback with the alpha): the setters are 8 bpp
+             palette decal with an offset colour of alpha only, "fine" 32 (y & 7) + i + 2 (i the new one's place on
+             line y) or "coarse" 8 y + 2; the reader W (d19_reader) shows the kept alpha. v 0 hot / cold (pos 0, H not
+             a setter) fine, v 7 the same coarse; v 1 H a setter too (alpha 63), fine; v 2 calibration: on line y a
+             setter at x 0 (8 y + 2) and a reader over x 1 .. 31; v 3 the stuck alpha: hot / cold k 8, H and W
+             untextured with alpha 0x80 (UseAlpha), the last new one of line 16 SrcSelect = DstSelect, ONE, ZERO
+             (tspAlphaStuck); v 4 the same without the stuck one; v 9 = v 3 with the stuck one UNTEXTURED (the
+             trigger measured to work on a console; v 3's textured trigger never was: README, TODO C8); v 5 (fine), v 8 (coarse), v 6 (calibration) with the
+             untextured vertex fog reader (blue = 255 a >> 8, refsw3's rule: a setter's alpha a >= 2 shows as a - 1,
+             blue 0 = nothing kept). The bump map readers are twiddled and point sampled: bumphang (non-twiddled bilinear
+             bump maps) cannot trigger.
+           TM_D19_OWN (emission only): families 1, 2, 3 and 5 untextured in colours of their own (main.c own_colour of the
+           primitive's place in the order sent), cfg 0 only: d19.py --check compares them with its geometry. */
+        {
+            static const format_t pal_fmt = { "palette 8 bpp decal", OP, 1, 0, 0, PixelFmt_Pal8, 0, 0, 0, P0, 1, 0 };
+            static const format_t pal_ofs = { "palette 8 bpp decal offset", OP, 1, 0, 1, PixelFmt_Pal8, 0, 0, 0, P0, 1, 0 };
+            static const format_t unt = { "untextured", OP, 0, 0, 0, 0, 0, 0, 0, P0, 1, 0 };
+            static const short scn[][4] = {       /* family, a, b, c */
+                { 1, 0, 8, 1 }, { 1, 0, 15, 1 }, { 1, 0, 24, 1 },
+                { 1, 1, 8, 1 }, { 1, 1, 12, 1 }, { 1, 1, 15, 1 }, { 1, 1, 18, 1 }, { 1, 1, 24, 1 },
+                { 1, 2, 8, 1 }, { 1, 2, 12, 1 }, { 1, 2, 15, 1 }, { 1, 2, 18, 1 }, { 1, 2, 24, 1 },
+                { 1, 3, 8, 1 }, { 1, 3, 12, 1 }, { 1, 3, 15, 1 }, { 1, 3, 18, 1 }, { 1, 3, 24, 1 },
+                { 1, 0, 8, 2 }, { 1, 0, 12, 2 }, { 1, 0, 15, 2 }, { 1, 0, 18, 2 }, { 1, 0, 24, 2 },
+                { 1, 0, 8, 4 }, { 1, 0, 15, 4 }, { 1, 0, 24, 4 },
+                { 2, 4, 8, 0 }, { 2, 4, 11, 0 }, { 2, 4, 12, 0 }, { 2, 4, 16, 0 }, { 2, 4, 20, 0 },
+                { 2, 8, 4, 0 }, { 2, 8, 7, 0 }, { 2, 8, 8, 0 }, { 2, 8, 12, 0 }, { 2, 8, 16, 0 },
+                { 3, 1, 0, 0 }, { 3, 1, 1, 0 }, { 3, 1, 2, 0 }, { 3, 1, 3, 0 }, { 3, 1, 4, 0 }, { 3, 1, 6, 0 },
+                { 3, 4, 0, 0 }, { 3, 4, 1, 0 }, { 3, 4, 2, 0 }, { 3, 4, 3, 0 }, { 3, 4, 4, 0 }, { 3, 4, 6, 0 },
+                { 3, 16, 0, 0 }, { 3, 16, 1, 0 }, { 3, 16, 2, 0 }, { 3, 16, 3, 0 }, { 3, 16, 4, 0 }, { 3, 16, 6, 0 },
+                { 4, 0, 4, 0 }, { 4, 0, 8, 0 }, { 4, 0, 14, 0 }, { 4, 0, 20, 0 },
+                { 4, 1, 4, 0 }, { 4, 1, 8, 0 }, { 4, 1, 14, 0 }, { 4, 1, 20, 0 },
+                { 4, 2, 0, 0 }, { 4, 3, 8, 0 }, { 4, 4, 8, 0 }, { 4, 5, 8, 0 }, { 4, 6, 0, 0 },
+                { 5, 0, 8, 0 }, { 5, 0, 12, 0 }, { 5, 0, 15, 0 }, { 5, 0, 18, 0 }, { 5, 0, 24, 0 },
+                { 5, 1, 15, 0 }, { 5, 1, 24, 0 }, { 5, 2, 14, 0 }, { 5, 2, 15, 0 },
+                { 4, 7, 4, 0 }, { 4, 7, 8, 0 }, { 4, 7, 14, 0 }, { 4, 7, 20, 0 }, { 4, 8, 8, 0 },
+                { 5, 3, 8, 0 }, { 5, 3, 12, 0 },
+                { 4, 9, 8, 0 },
+                { 6, 3218, 8, 1 }, { 6, 4224, 6, 2 }, { 6, 4217, 12, 1 }, { 6, 4217, 12, 2 }, { 6, 3218, 12, 1 },
+                { 6, 5218, 6, 1 }, { 6, 5224, 4, 2 }, { 6, 6216, 6, 1 }, { 6, 5217, 6, 2 },     /* their zero controls */
+                /* review 3: the k-calibration series (W H first, the same s, c and stagger as their probes, only k
+                   differs: a 1x2 first-use's clocks above 48) and two more probe structures (ids 93 .. 108) */
+                { 6, 5218, 2, 1 }, { 6, 5218, 4, 1 }, { 6, 5217, 2, 2 }, { 6, 5217, 4, 2 },
+                { 6, 3217, 8, 2 }, { 6, 3217, 12, 2 }, { 6, 6216, 2, 1 }, { 6, 6216, 4, 1 },
+                { 6, 4216, 8, 1 }, { 6, 4216, 10, 1 }, { 6, 6224, 2, 2 }, { 6, 6224, 4, 2 },
+                { 6, 6217, 2, 1 }, { 6, 6217, 4, 1 }, { 6, 6217, 2, 2 }, { 6, 6217, 4, 2 },
+                /* the probes' matched layouts (W H first, the same k, s, c and stagger; ids 109 .. 117) */
+                { 6, 5218, 8, 1 }, { 6, 5218, 12, 1 }, { 6, 5217, 8, 2 }, { 6, 5217, 12, 2 },
+                { 6, 6216, 8, 1 }, { 6, 6216, 10, 1 }, { 6, 6224, 6, 2 }, { 6, 6217, 12, 1 }, { 6, 6217, 12, 2 },
+            };
+            static uint8_t zeros[65536];
+            const uint32_t tex_keep = tex, so_keep = sprite_offs;
+            int si, y, rep, d19_n = 0, d19_own_on = 0;
+#ifdef TM_D19_OWN
+            const int ncfg = 1;
+#else
+            const int ncfg = 3;
+#endif
+#define D19R(fmt, x, y_, w, h) rect(d19_own_on ? &unt : (fmt), 1, DepthMode_Always, x, y_, w, h, front, d19_n++, d19_own_on)
+            tex = pvr_tex_alloc(sizeof(zeros));
+            pvr_tex_load(tex, zeros, sizeof(zeros));
+            shad_decal = 1;
+            bg_fmt = &pal_fmt;
+            region_addr = ONE_TILE;
+            TM_REG_WR(FOG_COL_VERT_addr, 0x000000ffu);
+            for(ci = 0; ci < ncfg; ci++) {
+                TM_REG_WR(SPAN_SORT_CFG_addr, ci == 2 ? 0x10101u : ci ? 0x101u : 0u);
+                for(si = 0; si < (int)(sizeof(scn) / sizeof(scn[0])); si++) {
+                    const int fam = scn[si][0], a = scn[si][1], kk = scn[si][2], c = scn[si][3];
+                    const int id = 1000 * ci + si;
+                    const int coarse = fam == 4 && (a == 7 || a == 8);
+#ifdef TM_D19_OWN
+                    if(fam == 4) continue;
+                    d19_own_on = 1;
+#endif
+                    /* review 3, P2: family 6 sort off is rendered D19_F6_REPS times (the same id; d19.py reads the median
+                       and the repeat spread, median - min, of each scene) */
+                    for(rep = 0; rep < (fam == 6 && ci == 0 && !d19_own_on ? D19_F6_REPS : 1); rep++) {
+                    d19_n = 0;
+                    printf("D %d %d %d %d %d\n", id, fam, a, kk, c);
+                    ta_list_begin(ListType_Opaque);
+                    sprite_offs = 0;
+                    if(fam == 1) {                      /* a = pos, kk = k, c = per */
+                        const int hx = a == 0 || a == 3 ? 0 : a == 1 ? kk / 2 : 31;
+                        const int wx = a == 2 ? 0 : a == 3 ? 1 : kk + 1, ww = 31 - kk;
+                        const int nx = a == 2 ? 31 - kk : a == 3 ? 32 - kk : a == 1 ? 0 : 1;
+                        D19R(&pal_fmt, hx, 0, 1, 32);
+                        D19R(&pal_fmt, wx, 0, ww, 32);
+                        for(y = 0; y < 32; y++) {
+                            for(k = 0; k < kk; k++)
+                                D19R(&pal_fmt, nx + k + (a == 1 && k >= kk / 2), y, 1, 1);
+                            if(y % c)                   /* a line without H: a new one in its place */
+                                D19R(&pal_fmt, hx, y, 1, 1);
+                        }
+                    }
+                    if(fam == 2) {                      /* a = h, kk = k */
+                        for(k = 0; k < a; k++)
+                            D19R(&pal_fmt, k, 0, 1, 32);
+                        D19R(&pal_fmt, a + kk, 0, 32 - a - kk, 32);
+                        for(y = 0; y < 32; y++)
+                            for(k = 0; k < kk; k++)
+                                D19R(&pal_fmt, a + k, y, 1, 1);
+                    }
+                    if(fam == 3) {                      /* a = f, kk = g */
+                        D19R(&pal_fmt, 31, 0, 1, 32);
+                        D19R(&pal_fmt, 7, 0, 24, 32);
+                        for(y = 0; y < 32; y++) {
+                            for(k = 0; k < 7; k++)
+                                D19R(&pal_fmt, k, y, 1, 1);
+                            if(y >= a && y < a + kk)
+                                D19R(&pal_fmt, 31, y, 1, 1);
+                        }
+                    }
+                    if(fam == 5 && a <= 1) {            /* hot / cold, the new ones 1x2 (v 0) or reaching into the next line (v 1) */
+                        D19R(&pal_fmt, 0, 0, 1, 32);
+                        D19R(&pal_fmt, kk + 1, 0, 31 - kk, 32);
+                        for(y = 0; y < 32; y += a == 0 ? 2 : 1) {
+                            rect_dy4 = a == 1;
+                            for(k = 0; k < kk; k++)
+                                D19R(&pal_fmt, 1 + k, y, 1, a == 0 ? 2 : 1);
+                            rect_dy4 = 0;
+                        }
+                    }
+                    if(fam == 5 && a == 3) {            /* columns of 1x4 first on the line, W and H last */
+                        D19R(&pal_fmt, 31, 0, 1, 32);
+                        D19R(&pal_fmt, kk, 0, 31 - kk, 32);
+                        for(y = 0; y < 32; y += 4)
+                            for(k = 0; k < kk; k++)
+                                D19R(&pal_fmt, k, y, 1, 4);
+                    }
+                    if(fam == 5 && a == 2) {            /* columns that end mid-tile */
+                        for(k = 0; k < kk; k++)
+                            D19R(&pal_fmt, k, 0, 1, 16);
+                        for(k = 0; k < kk; k++)
+                            D19R(&pal_fmt, k, 16, 1, 16);
+                        D19R(&pal_fmt, kk, 0, 32 - kk, 32);
+                    }
+                    if(fam == 4 && (a <= 1 || a == 5 || a == 7 || a == 8)) {    /* hot / cold, setters and a reader */
+                        if(a == 1) { sprite_offs = 63u << 24; rect(&pal_ofs, 1, DepthMode_Always, 0, 0, 1, 32, front, 0, 0); }
+                        else rect(&pal_fmt, 1, DepthMode_Always, 0, 0, 1, 32, front, 0, 0);
+                        d19_reader(a == 5 || a == 8, kk + 1, 0, 31 - kk, 32);
+                        for(y = 0; y < 32; y++)
+                            for(k = 0; k < kk; k++) {
+                                sprite_offs = (uint32_t)(coarse ? 8 * y + 2 : 32 * (y & 7) + k + 2) << 24;
+                                rect(&pal_ofs, 1, DepthMode_Always, 1 + k, y, 1, 1, front, 2, 0);
+                            }
+                    }
+                    if(fam == 4 && (a == 2 || a == 6)) {    /* calibration */
+                        for(y = 0; y < 32; y++) {
+                            sprite_offs = (uint32_t)(8 * y + 2) << 24;
+                            rect(&pal_ofs, 1, DepthMode_Always, 0, y, 1, 1, front, 0, 0);
+                            d19_reader(a == 6, 1, y, 31, 1);
+                        }
+                    }
+                    if(fam == 6) {                      /* a = 1000 o + 100 hh + s, kk = k, c = per (d19.py scene()) */
+                        const int o = a / 1000, hh = (a / 100) % 10, s = a % 100, ww = 32 - 1 - s - kk;
+                        /* o 3 / 4: new ones, W, H, fillers; o 5 / 6 (the controls): W, H, new ones, fillers */
+                        const int ctl = o >= 5, stag = o == 4 || o == 6;
+                        const int xw = ctl ? 0 : kk, xh = xw + ww, xn = ctl ? ww + 1 : 0, xf = kk + ww + 1;
+                        D19R(&pal_fmt, xh, 0, 1, 32);
+                        D19R(&pal_fmt, xw, 0, ww, 32);
+                        for(y = 0; y < 32; y++) {
+                            if(stag) {
+                                for(k = 0; k < kk; k++) {
+                                    const int y0 = k < kk / 2 ? 0 : hh / 2;
+                                    if(y >= y0 && (y - y0) % hh == 0)
+                                        D19R(&pal_fmt, xn + k, y, 1, 32 - y < hh ? 32 - y : hh);
+                                    else if(y == 0 && y0)
+                                        D19R(&pal_fmt, xn + k, 0, 1, y0);
+                                }
+                            } else if(y % hh == 0)
+                                for(k = 0; k < kk; k++)
+                                    D19R(&pal_fmt, xn + k, y, 1, 32 - y < hh ? 32 - y : hh);
+                            for(k = 0; k < s; k++)
+                                D19R(&pal_fmt, xf + k, y, 1, 1);
+                            if(y % c)
+                                D19R(&pal_fmt, xh, y, 1, 1);
+                        }
+                    }
+                    if(fam == 4 && (a == 3 || a == 4 || a == 9)) {    /* the stuck alpha */
+                        alpha_on = 1; sprite_base = 0x80404040u;
+                        rect(&unt, 1, DepthMode_Always, 0, 0, 1, 32, front, 0, 0);
+                        rect(&unt, 1, DepthMode_Always, kk + 1, 0, 31 - kk, 32, front, 1, 0);
+                        alpha_on = 0; sprite_base = 0;
+                        for(y = 0; y < 32; y++)
+                            for(k = 0; k < kk; k++) {
+                                stick_blend = (a == 3 || a == 9) && y == 16 && k == kk - 1;
+                                rect(a == 9 && stick_blend ? &unt : &pal_fmt, 1, DepthMode_Always, 1 + k, y, 1, 1, front, 2, 0);
+                                stick_blend = 0;
+                            }
+                    }
+                    if(fam == 4) {                      /* the alpha read back: 8888 */
+                        TM_REG_WR(FB_W_CTRL_addr, (fbw & ~7u) | 6u);
+                        order_mask = 0xffffffffu;
+                    }
+                    order_go("d19", id, 1);
+                    TM_REG_WR(FB_W_CTRL_addr, fbw);
+                    order_mask = 0xffffffu;
+                    }
+                }
+            }
+#undef D19R
+            (void)d19_n; (void)d19_own_on;
+            TM_REG_WR(FOG_COL_VERT_addr, 0x007f7f7fu);
+            sprite_offs = so_keep;
+            shad_decal = 0;
+            bg_fmt = NULL;
+            tex = tex_keep;
+        }
+#endif
+        TM_REG_WR(SPAN_SORT_CFG_addr, 0x101u);
     }
     TM_REG_WR(FB_R_CTRL_addr, fb_r);
     printf("T end\n");

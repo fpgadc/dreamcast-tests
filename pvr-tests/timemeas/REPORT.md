@@ -1160,6 +1160,66 @@ Clocks a seen triangle (or sprite), DCalcCtrl 0 / 1:
   with DCalcCtrl) a sprite, which are more than the 40 / 49 / 65 a primitive costs when the TSP runs alone [I: the
   per-primitive hand-over of the pre-sorted path].
 
+### D19 (c): the look-ahead, the sprite cells and hot / cold elsewhere (`TM_D19`, 2026-12-11; part 2 cut off)
+
+For polly2-rtl's PLAN D19 (c), before MT4 is taken up again: where the ~11 primitives set up ahead live, what the
+sprite table and the DCalcCtrl bursts are made of, and the store's replacement. Both parts were checked first through
+refsw3-offline (`make emit`: 840 T + 456 O renders, every one ending, empty stderr; `d19.py --check` on tm-d19c 99
+scenes, 0 bad; SPAN_SORT_CFG written only as 0, 0x101 and 0x10101). Tables in [tables_d19.txt](tables_d19.txt)
+(`d19.py`; logs 2 / 3 there are polly2-rtl's MT4 RTL on the same emission).
+
+- **Part 1** (`-DTM_D19 -DTM_D19_PART=1`, log `fit/timemeas_logs/timemeas_run48_d19_part1.log`): 840 renders, 54 s with
+  the upload, complete.
+- **Part 2** (`-DTM_D19 -DTM_D19_PART=2`, log `timemeas_run49_d19_part2_incomplete.log`): **the console stopped two
+  seconds in**, printing the readback rows of scene 24 (family 1 pos 0 k 15 per 4, sort off; its render had ended: the
+  O line was printed, rows 0-17 came) and then nothing until dc-tool-ip's 300 s timeout. It still answered ping; no
+  further upload was made (the console is left for a power cycle). Read: family 1 ids 0-23, sort off. Not read:
+  families 2-6, the sorted palette rows, family 4's pixels.
+
+Look-ahead (table A; sprites set up ahead = N - (DCalcCtrl 1 - 0) / 5, mean over N >= 16; block b, burst u as main.c):
+
+| cell | 0x101 | 0x10101 (cache bypassed) | sort off | predicted (NA + B / NA + BS, SRQ <= 32) | MT4 RTL (0x101) |
+|---|---|---|---|---|---|
+| b0 u0 (1x1 burst) | 11.2 | 10.4 | 13.3 | 11 | 13.8 |
+| b1 u0 / b0 u1 / b0 u2 | 10.3 / 11.2 / 11.3 | 8.9 / 10.5 / 11.5 | | 11 / 12 / 11 | 15.7 / 15.3 / 9.7 |
+| b2 u0 (64 block runs) | 6.6 (sd over N 5.1) | 3.6 | | 3.6 (SRQ 32), 11 (48-64) | 12.9 |
+| b3 u0 / u1 / u2 / u3 (248 runs) | 0.6 / 2.2 / 4.9 / 8.9 | 0.05 / 1.0 / 0.1 / 0.03 | | 0 | 23.9 / 23.6 / 21.7 / 20.2 |
+| b0 u4 (1x2 burst) | 9.6 | 9.4 | **-13.1** | -8 / -13 | 15.1 |
+| b0 u6 (1x2, two line pairs) | 9.4 (N 20: 8.3) | 8.6 (N 20: 7.3) | **-12.4** | 10.0 / 5.6 (N 20: 20 / 11) | (15.2) |
+
+- About 11 single-line primitives are set up ahead in every sorted configuration, cache or not (b0 / b1, u0-u2:
+  8.9-11.5); sort off 13.3.
+- With the TSP cache bypassed the run window is the SRQ <= 32 one exactly (b2 3.6, b3 0); with the cache on, b2 and
+  the cut block's later bursts read higher (6.6, and 2.2 / 4.9 / 8.9 on b3 u1-u3): the limit is not storage alone, the
+  "no change with the cache bypassed" prediction fails on b2 / b3.
+- Multi-line (1x2) bursts: **sorted, no thrash at all** (9.4-9.6, N 32 still 8-9: the store knee at N 16 / 32 that
+  every store hypothesis predicted is not there); **sort off they thrash from N 10-12 in u4 and u6 alike** (N 16..32:
+  u4 -5.7 .. -20.1, u6 -5.5 .. -21.7), so the knee does not move to N 32 with two line pairs either. Neither NA + B nor
+  NA + BS fits u6 (sorted N 20 7-8 against 20 / 11).
+
+Sprite cells (table S, clocks a sprite against the twin; 'cut' = what 8 cheap-shadow cuts add, less 1x1's):
+
+| untextured / 565 | m0 0x101 | m1 0x10101 | m2 sort off | cut | DCalcCtrl add, cut | SP-pitch cut | MT4 RTL m0 / cut |
+|---|---|---|---|---|---|---|---|
+| 4x4 | 39.8 / 49.6 | 38.5 / 48.4 | 132.0 / 162.7 | +22.1 / +31.0 | +9.9 / +9.8 | +27.6 / +35.9 | 42.2 / +40.4 |
+| 2x8 | 44.7 / 55.8 | 43.5 / 54.1 | 246.7 / 303.6 | +31.8 / +42.2 | +11.8 / +12.2 | +22.2 / +28.0 | 54.3 / +44.8 |
+| 4x8 | 44.3 / 56.5 | 41.6 / 53.5 | 234.4 / 289.1 | +57.5 / +78.0 | +6.0 / +5.3 | +88.8 / +112 | 56.6 / +50.1 |
+| 1x4 / 1x8 | 39.2 / 74.7 untextured | 38.9 / 74.1 | 153.0 / 305.9 | -3.3 / -7.9 | | 0 | 40.5 / 81.1 |
+
+- SP-burst (cuts add nothing) is refuted: every cut cell adds 22-78 clocks. SP-pitch (the cell becomes run start's
+  pace) is not exact either (2x8 higher, 4x8 much lower), and its "DCalcCtrl's +5 hides behind the runs" is refuted:
+  under cuts the addition grows to +10-12 on 4x4 / 2x8 (as the MT4 RTL's +8.8 / +10.0).
+- 0x10101 is within 1-3 clocks of 0x101 (the cache is not the cell's cost). Sort off every multi-line sprite thrashes
+  (1x4 153, 1x8 306, as the MT4 RTL's 156 / 312, but also 4x4 132, 2x8 247, 4x8 234 where the RTL reads 42 / 73 / 64).
+
+Family 1, hot / cold with H and W elsewhere (table H, ids 0-23, sort off, k 8-24, per 1 / 2 / 4): **no re-use misses**
+(-0.10 .. +0.08 a line; H first-left-and-last pos 3: 0.16-0.23), and H and W shaded before **14-15 waiting first-use
+runs at every k up to 24**, as the live store hypotheses predicted (0, ~15). The MT4 RTL reads 1.1-2.1 misses a line and
+passes 0-6 on the same scenes (its every-primitive store and ~k / 2 overtaking, already off on T6).
+
+Family 6 (the replacement among live entries) and every other part 2 family were not measured: every replacement
+hypothesis is still open.
+
 ## Not known
 
 - What makes runs cost more when more than about 12 different triangles are on a line (not the store: T6).
@@ -1191,6 +1251,10 @@ Clocks a seen triangle (or sprite), DCalcCtrl 0 / 1:
     TEST_DEFS="-DTM_T7B" bash run2.sh timemeas hw=<ip>       # T7b: planes2 and trk, about 80 seconds with the pages
     TEST_DEFS="-DTM_SETUPK2" bash run2.sh timemeas+030=0 hw=<ip>   # T6 sort off (never 0x100 / 0x10001: they hang)
     TEST_DEFS="-DTM_SETUPK2" bash run2.sh timemeas hw=<ip>         # T6 as it is
+    TEST_DEFS="-DTM_D19 -DTM_D19_PART=1" bash run2.sh timemeas hw=<ip>   # D19 (c): d19a, d19s (SPAN_SORT_CFG set by the program)
+    TEST_DEFS="-DTM_D19 -DTM_D19_PART=2" bash run2.sh timemeas hw=<ip>   # D19 (c): the palette clock scenes (0, 0x101, 0x10101)
+    python3 pvr-tests/timemeas/d19.py <console log> [<refsw3-offline log> <p2-offline log> ...]
+    python3 pvr-tests/timemeas/d19.py --t6 fit/timemeas_logs/timemeas_run45_setupk2_sort0.log
     python3 pvr-tests/timemeas/span2.py fit/timemeas_logs/timemeas_run44_span2.log
     python3 pvr-tests/timemeas/t6.py --table <sort 0 log> <0x101 log>
     python3 pvr-tests/timemeas/t7b.py fit/timemeas_logs/timemeas_run47_t7b.log

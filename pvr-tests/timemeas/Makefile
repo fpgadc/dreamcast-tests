@@ -14,6 +14,10 @@
 #         setupk2   -DTM_SETUPK2               T6's palette clock scenes (3 .. 128, main.c TM_SETUPK2)
 #         span2     -DTM_SPAN2                 T7's planes and share2 scenes
 #         t7b       -DTM_T7B                   T7b's planes2 and trk scenes
+#         d19       -DTM_D19                   the D19 (c) probe, all of it (SPAN_SORT_CFG set by the program)
+#         d19t      -DTM_D19 -DTM_D19_PART=1   its measured scenes (d19a, d19s)
+#         d19o      -DTM_D19 -DTM_D19_PART=2   its palette clock scenes (D / O lines)
+#         d19c      ... -DTM_D19_OWN            those scenes in colours of their own (d19.py --check; not for a console)
 #       and, for the console logs taken with SPAN_SORT_CFG overridden (run2.sh timemeas+030=<v>):
 #         <variant>-sort<v>  for order, setupk, sortoff and setupk2 and v in SORTCFGS (0 1 100 101 10101)
 #   ./tm-<variant> <folder> | refsw3-offline -      (<folder>: where the order variants' readbacks go)
@@ -36,7 +40,11 @@ DEF_sortoff = -DTM_ORDER -DTM_SORTOFF
 DEF_setupk2 = -DTM_SETUPK2
 DEF_span2   = -DTM_SPAN2
 DEF_t7b     = -DTM_T7B
-BASE      = all cut order setupk sortoff setupk2 span2 t7b
+DEF_d19     = -DTM_D19
+DEF_d19t    = -DTM_D19 -DTM_D19_PART=1
+DEF_d19o    = -DTM_D19 -DTM_D19_PART=2
+DEF_d19c    = -DTM_D19 -DTM_D19_PART=2 -DTM_D19_OWN
+BASE      = all cut order setupk sortoff setupk2 span2 t7b d19 d19t d19o d19c
 OVR       = $(foreach v,order setupk sortoff setupk2,$(foreach c,$(SORTCFGS),$(v)-sort$(c)))
 
 .PHONY: emit emit-clean
