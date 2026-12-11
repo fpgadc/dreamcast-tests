@@ -1,12 +1,14 @@
-D19 (c) probe on the console, 2026-12-11: python3 pvr-tests/timemeas/d19.py <the logs below> (log 1 is part 2 run in
-slices, read as one log). Logs 2-4 are the MT4 RTL (polly2-rtl, uncommitted working tree) clocking the same emission
-(tm-d19t / tm-d19o through p2-offline; log 4 the family 6 scenes of the fifth design revision).
+D19 (c) probe on the console, 2026-12-11: python3 pvr-tests/timemeas/d19.py <the logs below> (log 1 is part 2 and part 3
+run in slices, read as one log). Logs 2-4 are the MT4 RTL (polly2-rtl, uncommitted working tree) clocking the same
+emission (tm-d19t / tm-d19o through p2-offline; log 4 the family 6 scenes of the fifth design revision).
 Part 2: run49 (kept as the incomplete record) was cut off by a console restart the owner made by mistake; part 2 was run
-again in slices: run50-53 = all of SPAN_SORT_CFG 0 (complete), run54 = 0x101 ids 1000-1016, where the console stopped
-printing in scene 1016's rows (the 0x101 rows from 1016 on and all of 0x10101 are not measured); run55 (0x101 ids
-1084-1117) was uploaded and never started. Part 3 (table E, family 2 h 12-28) is not measured.
+again in slices: run50-53 = all of SPAN_SORT_CFG 0 (complete), run54 = 0x101 ids 1000-1016 (stopped printing scene
+1016's rows; its ids 1000-1015 are read, the cut-off render of 1016 is dropped by load()), run55 uploaded and never
+started. After the owner's power cycle: run56 (liveness, cfg 0 ids 0-5 again, not read here), run57 = part 3 (ids
+118-150, sort off), run58-65 = 0x101 ids 1016-1117, run66-74 = 0x10101 ids 2000-2117, 10-14 ids a run, all complete.
+Every measured id of part 2 and part 3 is now read.
 log 0: fit/timemeas_logs/timemeas_run48_d19_part1.log
-log 1: fit/timemeas_logs/timemeas_run50_d19_part2_s0.log+fit/timemeas_logs/timemeas_run51_d19_part2_s1.log+fit/timemeas_logs/timemeas_run52_d19_part2_s2.log+fit/timemeas_logs/timemeas_run53_d19_part2_s3.log+fit/timemeas_logs/timemeas_run54_d19_part2_s4_stopped.log
+log 1: fit/timemeas_logs/timemeas_run50_d19_part2_s0.log+fit/timemeas_logs/timemeas_run51_d19_part2_s1.log+fit/timemeas_logs/timemeas_run52_d19_part2_s2.log+fit/timemeas_logs/timemeas_run53_d19_part2_s3.log+fit/timemeas_logs/timemeas_run57_d19_part3.log+fit/timemeas_logs/timemeas_run54_d19_part2_s4_stopped.log+fit/timemeas_logs/timemeas_run58_d19_101_s16.log+fit/timemeas_logs/timemeas_run59_d19_101_s29.log+fit/timemeas_logs/timemeas_run60_d19_101_s42.log+fit/timemeas_logs/timemeas_run61_d19_101_s54.log+fit/timemeas_logs/timemeas_run62_d19_101_s67.log+fit/timemeas_logs/timemeas_run63_d19_101_s80.log+fit/timemeas_logs/timemeas_run64_d19_101_s93.log+fit/timemeas_logs/timemeas_run65_d19_101_s106.log+fit/timemeas_logs/timemeas_run66_d19_10101_s0.log+fit/timemeas_logs/timemeas_run67_d19_10101_s13.log+fit/timemeas_logs/timemeas_run68_d19_10101_s26.log+fit/timemeas_logs/timemeas_run69_d19_10101_s39.log+fit/timemeas_logs/timemeas_run70_d19_10101_s52.log+fit/timemeas_logs/timemeas_run71_d19_10101_s65.log+fit/timemeas_logs/timemeas_run72_d19_10101_s78.log+fit/timemeas_logs/timemeas_run73_d19_10101_s91.log+fit/timemeas_logs/timemeas_run74_d19_10101_s104.log
 log 2: <polly2-rtl agents/mt4/d19>/rtl/d19t.log
 log 3: <polly2-rtl agents/mt4/d19>/rtl/d19o.log
 log 4: <polly2-rtl agents/mt4/d19>/rtl3/f6.log
@@ -407,6 +409,24 @@ H. Palette clock, families 1, 2, 3, 5, lines 2-30: line = clocks a line; first =
     115 0       replacement          WHnf-stag 1x2 s 24 k  6 per 2 -  ||  line 1469.5 first 27.5 reuse-miss 3.11 passed 14.9 14.9  0.0  0.0  ||  -  ||  -  ||  line 1542.0 first 27.5 reuse-miss 4.63 passed  0.0  0.0  0.0  0.0
     116 0       replacement          WHnf-stag 1x2 s 17 k 12 per 1 -  ||  line 1400.1 first 23.0 reuse-miss 6.17 passed 14.8 14.8  0.0  0.0  ||  -  ||  -  ||  line 1494.1 first 23.0 reuse-miss 8.13 passed  0.0  0.0  0.0  0.0
     117 0       replacement          WHnf-stag 1x2 s 17 k 12 per 2 -  ||  line 1421.2 first 23.5 reuse-miss 6.11 passed 14.7 14.9  0.0  0.0  ||  -  ||  -  ||  line 1494.0 first 23.5 reuse-miss 7.62 passed  0.0  0.0  0.0  0.0
+    133 0       several hot ones     h 12 k  0          -  ||  line  156.2 first  0.0 reuse-miss 0.00 passed 13.0 13.0 13.0 13.0  ||  -  ||  -  ||  -
+    134 0       several hot ones     h 14 k  0          -  ||  line  180.3 first  0.0 reuse-miss 0.00 passed 12.0 12.0 12.0 12.0  ||  -  ||  -  ||  -
+    135 0       several hot ones     h 15 k  0          -  ||  line  192.2 first  0.0 reuse-miss 0.00 passed 13.0 13.0 13.0 13.0  ||  -  ||  -  ||  -
+    136 0       several hot ones     h 16 k  0          -  ||  line  816.3 first  0.0 reuse-miss 17.01 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  -
+    137 0       several hot ones     h 17 k  0          -  ||  line  860.9 first  0.0 reuse-miss 17.94 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  -
+    138 0       several hot ones     h 18 k  0          -  ||  line  909.5 first  0.0 reuse-miss 18.95 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  -
+    139 0       several hot ones     h 20 k  0          -  ||  line 1008.0 first  0.0 reuse-miss 21.00 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  -
+    140 0       several hot ones     h 24 k  0          -  ||  line 1200.9 first  0.0 reuse-miss 25.02 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  -
+    141 0       several hot ones     h 28 k  0          -  ||  line 1391.8 first  0.0 reuse-miss 29.00 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  -
+    142 0       several hot ones     h 12 k  2          -  ||  line  160.2 first  2.0 reuse-miss 0.00 passed 15.7 15.7 15.7 15.7  ||  -  ||  -  ||  -
+    143 0       several hot ones     h 14 k  2          -  ||  line  180.3 first  2.0 reuse-miss 0.00 passed 15.5 15.5 15.5 15.5  ||  -  ||  -  ||  -
+    144 0       several hot ones     h 15 k  2          -  ||  line  189.8 first  2.0 reuse-miss 0.00 passed 15.7 15.7 15.7 15.7  ||  -  ||  -  ||  -
+    145 0       several hot ones     h 16 k  2          -  ||  line  912.7 first  2.0 reuse-miss 17.02 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  -
+    146 0       several hot ones     h 17 k  2          -  ||  line  961.6 first  2.0 reuse-miss 18.03 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  -
+    147 0       several hot ones     h 18 k  2          -  ||  line 1009.0 first  2.0 reuse-miss 19.02 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  -
+    148 0       several hot ones     h 20 k  2          -  ||  line 1104.5 first  2.0 reuse-miss 21.01 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  -
+    149 0       several hot ones     h 24 k  2          -  ||  line 1297.0 first  2.0 reuse-miss 25.02 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  -
+    150 0       several hot ones     h 28 k  2          -  ||  line 1488.6 first  2.0 reuse-miss 29.01 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  -
    1000 0x101   hot / cold elsewhere pos 0 k  8 per 1   -  ||  line  394.8 first  8.0 reuse-miss 0.23 passed 10.3  9.8  ||  -  ||  line  400.0 first  8.0 reuse-miss 0.33 passed  0.0  0.0  ||  - [sorted: no prediction]
    1001 0x101   hot / cold elsewhere pos 0 k 15 per 1   -  ||  line  720.7 first 15.0 reuse-miss 0.01 passed 12.6 12.4  ||  -  ||  line  743.1 first 15.0 reuse-miss 0.48 passed  0.0  0.0  ||  - [sorted: no prediction]
    1002 0x101   hot / cold elsewhere pos 0 k 24 per 1   -  ||  line 1152.7 first 24.0 reuse-miss 0.01 passed 13.5 14.0  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  ||  - [sorted: no prediction]
@@ -423,193 +443,208 @@ H. Palette clock, families 1, 2, 3, 5, lines 2-30: line = clocks a line; first =
    1013 0x101   hot / cold elsewhere pos 3 k  8 per 1   -  ||  line  398.5 first  8.0 reuse-miss 0.30 passed  6.7  7.4  ||  -  ||  line  400.0 first  8.0 reuse-miss 0.33 passed  0.0  0.0  ||  - [sorted: no prediction]
    1014 0x101   hot / cold elsewhere pos 3 k 12 per 1   -  ||  line  581.9 first 12.0 reuse-miss 0.12 passed  8.8  8.8  ||  -  ||  line  596.0 first 12.0 reuse-miss 0.42 passed  0.0  0.0  ||  - [sorted: no prediction]
    1015 0x101   hot / cold elsewhere pos 3 k 15 per 1   -  ||  line  721.0 first 15.0 reuse-miss 0.02 passed 10.5 10.0  ||  -  ||  line  743.1 first 15.0 reuse-miss 0.48 passed  0.0  0.0  ||  - [sorted: no prediction]
-   1016 0x101   hot / cold elsewhere pos 3 k 18 per 1   -  ||  -  ||  -  ||  line  889.8 first 18.0 reuse-miss 0.54 passed  0.0  0.0  ||  - [sorted: no prediction]
-   1017 0x101   hot / cold elsewhere pos 3 k 24 per 1   -  ||  -  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  ||  - [sorted: no prediction]
-   1018 0x101   hot / cold elsewhere pos 0 k  8 per 2   -  ||  -  ||  -  ||  line  422.8 first  8.5 reuse-miss 0.31 passed  0.0  0.0  ||  - [sorted: no prediction]
-   1019 0x101   hot / cold elsewhere pos 0 k 12 per 2   -  ||  -  ||  -  ||  line  618.1 first 12.5 reuse-miss 0.38 passed  0.0  0.0  ||  - [sorted: no prediction]
-   1020 0x101   hot / cold elsewhere pos 0 k 15 per 2   -  ||  -  ||  -  ||  line  765.0 first 15.5 reuse-miss 0.44 passed  0.0  0.0  ||  - [sorted: no prediction]
-   1021 0x101   hot / cold elsewhere pos 0 k 18 per 2   -  ||  -  ||  -  ||  line  910.3 first 18.5 reuse-miss 0.46 passed  0.0  0.0  ||  - [sorted: no prediction]
-   1022 0x101   hot / cold elsewhere pos 0 k 24 per 2   -  ||  -  ||  -  ||  line 1206.3 first 24.5 reuse-miss 0.63 passed  0.0  0.0  ||  - [sorted: no prediction]
-   1023 0x101   hot / cold elsewhere pos 0 k  8 per 4   -  ||  -  ||  -  ||  line  434.1 first  8.8 reuse-miss 0.29 passed  0.0  0.0  ||  - [sorted: no prediction]
-   1024 0x101   hot / cold elsewhere pos 0 k 15 per 4   -  ||  -  ||  -  ||  line  775.4 first 15.8 reuse-miss 0.40 passed  0.0  0.0  ||  - [sorted: no prediction]
-   1025 0x101   hot / cold elsewhere pos 0 k 24 per 4   -  ||  -  ||  -  ||  line 1218.7 first 24.8 reuse-miss 0.64 passed  0.0  0.0  ||  - [sorted: no prediction]
-   1026 0x101   several hot ones     h 4 k  8           -  ||  -  ||  -  ||  line  423.2 first  8.0 reuse-miss 0.82 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1027 0x101   several hot ones     h 4 k 11           -  ||  -  ||  -  ||  line  572.7 first 11.0 reuse-miss 0.93 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1028 0x101   several hot ones     h 4 k 12           -  ||  -  ||  -  ||  line  623.0 first 12.0 reuse-miss 0.98 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1029 0x101   several hot ones     h 4 k 16           -  ||  -  ||  -  ||  line  823.1 first 16.0 reuse-miss 1.15 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1030 0x101   several hot ones     h 4 k 20           -  ||  -  ||  -  ||  line 1022.6 first 20.0 reuse-miss 1.30 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1031 0x101   several hot ones     h 8 k  4           -  ||  -  ||  -  ||  line  245.6 first  4.0 reuse-miss 1.12 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1032 0x101   several hot ones     h 8 k  7           -  ||  -  ||  -  ||  line  404.5 first  7.0 reuse-miss 1.43 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1033 0x101   several hot ones     h 8 k  8           -  ||  -  ||  -  ||  line  457.4 first  8.0 reuse-miss 1.53 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1034 0x101   several hot ones     h 8 k 12           -  ||  -  ||  -  ||  line  666.2 first 12.0 reuse-miss 1.88 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1035 0x101   several hot ones     h 8 k 16           -  ||  -  ||  -  ||  line  874.2 first 16.0 reuse-miss 2.21 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1036 0x101   survival             f  1 g 0           -  ||  -  ||  -  ||  line  351.7 first  7.0 reuse-miss 0.33 passed  0.0  0.0 | M y1: passed 0, lines 1-2 -2.34 - g0 -2.34 = +0.00 ?  ||  - [sorted: no prediction]
-   1037 0x101   survival             f  1 g 1           -  ||  -  ||  -  ||  line  351.7 first  7.0 reuse-miss 0.33 passed  0.0  0.0 | M y2: passed 0, lines 2-3 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   1038 0x101   survival             f  1 g 2           -  ||  -  ||  -  ||  line  353.0 first  7.0 reuse-miss 0.32 passed  0.0  0.0 | M y3: passed 0, lines 3-4 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   1039 0x101   survival             f  1 g 3           -  ||  -  ||  -  ||  line  354.8 first  7.1 reuse-miss 0.32 passed  0.0  0.0 | M y4: passed 0, lines 4-5 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   1040 0x101   survival             f  1 g 4           -  ||  -  ||  -  ||  line  357.1 first  7.1 reuse-miss 0.33 passed  0.0  0.0 | M y5: passed 0, lines 5-6 +0.25 - g0 -0.01 = +0.26 ?  ||  - [sorted: no prediction]
-   1041 0x101   survival             f  1 g 6           -  ||  -  ||  -  ||  line  360.6 first  7.2 reuse-miss 0.33 passed  0.0  0.0 | M y7: passed 0, lines 7-8 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   1042 0x101   survival             f  4 g 0           -  ||  -  ||  -  ||  line  351.7 first  7.0 reuse-miss 0.33 passed  0.0  0.0 | M y4: passed 0, lines 4-5 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   1043 0x101   survival             f  4 g 1           -  ||  -  ||  -  ||  line  353.0 first  7.0 reuse-miss 0.32 passed  0.0  0.0 | M y5: passed 0, lines 5-6 +0.25 - g0 -0.01 = +0.26 ?  ||  - [sorted: no prediction]
-   1044 0x101   survival             f  4 g 2           -  ||  -  ||  -  ||  line  354.8 first  7.1 reuse-miss 0.32 passed  0.0  0.0 | M y6: passed 0, lines 6-7 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   1045 0x101   survival             f  4 g 3           -  ||  -  ||  -  ||  line  356.6 first  7.1 reuse-miss 0.32 passed  0.0  0.0 | M y7: passed 0, lines 7-8 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   1046 0x101   survival             f  4 g 4           -  ||  -  ||  -  ||  line  358.8 first  7.1 reuse-miss 0.33 passed  0.0  0.0 | M y8: passed 0, lines 8-9 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   1047 0x101   survival             f  4 g 6           -  ||  -  ||  -  ||  line  362.4 first  7.2 reuse-miss 0.34 passed  0.0  0.0 | M y10: passed 0, lines 10-11 +0.25 - g0 -0.01 = +0.26 ?  ||  - [sorted: no prediction]
-   1048 0x101   survival             f 16 g 0           -  ||  -  ||  -  ||  line  351.7 first  7.0 reuse-miss 0.33 passed  0.0  0.0 | M y16: passed 0, lines 16-17 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   1049 0x101   survival             f 16 g 1           -  ||  -  ||  -  ||  line  353.0 first  7.0 reuse-miss 0.32 passed  0.0  0.0 | M y17: passed 0, lines 17-18 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   1050 0x101   survival             f 16 g 2           -  ||  -  ||  -  ||  line  354.8 first  7.1 reuse-miss 0.32 passed  0.0  0.0 | M y18: passed 0, lines 18-19 -0.01 - g0 -0.01 = +0.00 ?  ||  - [sorted: no prediction]
-   1051 0x101   survival             f 16 g 3           -  ||  -  ||  -  ||  line  356.2 first  7.1 reuse-miss 0.31 passed  0.0  0.0 | M y19: passed 0, lines 19-20 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   1052 0x101   survival             f 16 g 4           -  ||  -  ||  -  ||  line  357.9 first  7.1 reuse-miss 0.31 passed  0.0  0.0 | M y20: passed 0, lines 20-21 -0.01 - g0 +0.25 = -0.26 ?  ||  - [sorted: no prediction]
-   1053 0x101   survival             f 16 g 6           -  ||  -  ||  -  ||  line  361.1 first  7.2 reuse-miss 0.31 passed  0.0  0.0 | M y22: passed 0, lines 22-23 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   1067 0x101   line extent          1x2 new k  8       -  ||  -  ||  -  ||  line  199.7 first  4.0 reuse-miss 0.16 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1068 0x101   line extent          1x2 new k 12       -  ||  -  ||  -  ||  line  304.0 first  6.0 reuse-miss 0.33 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1069 0x101   line extent          1x2 new k 15       -  ||  -  ||  -  ||  line  379.3 first  7.5 reuse-miss 0.40 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1070 0x101   line extent          1x2 new k 18       -  ||  -  ||  -  ||  line  454.9 first  9.0 reuse-miss 0.48 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1071 0x101   line extent          1x2 new k 24       -  ||  -  ||  -  ||  line  607.4 first 12.0 reuse-miss 0.65 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1072 0x101   line extent          bbox+1 new k 15    -  ||  -  ||  -  ||  line  743.1 first 15.0 reuse-miss 0.48 passed  0.0  0.0  ||  - [sorted: no prediction]
-   1073 0x101   line extent          bbox+1 new k 24    -  ||  -  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  ||  - [sorted: no prediction]
-   1074 0x101   line extent          cols 1x16 k 14     -  ||  -  ||  -  ||  line   83.9 first  0.5 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1075 0x101   line extent          cols 1x16 k 15     -  ||  -  ||  -  ||  line   91.7 first  0.5 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1081 0x101   line extent          cols 1x4, W H last k  8 -  ||  -  ||  -  ||  line  124.8 first  2.0 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1082 0x101   line extent          cols 1x4, W H last k 12 -  ||  -  ||  -  ||  line  177.5 first  3.0 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1084 0x101   replacement          nWHf 1x2 s 18 k  8 per 1 -  ||  -  ||  -  ||  line 1087.7 first 22.0 reuse-miss 0.66 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1085 0x101   replacement          nWHf-stag 1x2 s 24 k  6 per 2 -  ||  -  ||  -  ||  line 1350.8 first 27.5 reuse-miss 0.64 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1086 0x101   replacement          nWHf-stag 1x2 s 17 k 12 per 1 -  ||  -  ||  -  ||  line 1135.3 first 23.0 reuse-miss 0.65 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1087 0x101   replacement          nWHf-stag 1x2 s 17 k 12 per 2 -  ||  -  ||  -  ||  line 1158.7 first 23.5 reuse-miss 0.64 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1088 0x101   replacement          nWHf 1x2 s 18 k 12 per 1 -  ||  -  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   1089 0x101   replacement          WHnf 1x2 s 18 k  6 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1090 0x101   replacement          WHnf 1x2 s 24 k  4 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1091 0x101   replacement          WHnf-stag 1x2 s 16 k  6 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1092 0x101   replacement          WHnf 1x2 s 17 k  6 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1093 0x101   replacement          WHnf 1x2 s 18 k  2 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1094 0x101   replacement          WHnf 1x2 s 18 k  4 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1095 0x101   replacement          WHnf 1x2 s 17 k  2 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1096 0x101   replacement          WHnf 1x2 s 17 k  4 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1097 0x101   replacement          nWHf 1x2 s 17 k  8 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1098 0x101   replacement          nWHf 1x2 s 17 k 12 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1099 0x101   replacement          WHnf-stag 1x2 s 16 k  2 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1100 0x101   replacement          WHnf-stag 1x2 s 16 k  4 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1101 0x101   replacement          nWHf-stag 1x2 s 16 k  8 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1102 0x101   replacement          nWHf-stag 1x2 s 16 k 10 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1103 0x101   replacement          WHnf-stag 1x2 s 24 k  2 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1104 0x101   replacement          WHnf-stag 1x2 s 24 k  4 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1105 0x101   replacement          WHnf-stag 1x2 s 17 k  2 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1106 0x101   replacement          WHnf-stag 1x2 s 17 k  4 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1107 0x101   replacement          WHnf-stag 1x2 s 17 k  2 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1108 0x101   replacement          WHnf-stag 1x2 s 17 k  4 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1109 0x101   replacement          WHnf 1x2 s 18 k  8 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1110 0x101   replacement          WHnf 1x2 s 18 k 12 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1111 0x101   replacement          WHnf 1x2 s 17 k  8 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1112 0x101   replacement          WHnf 1x2 s 17 k 12 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1113 0x101   replacement          WHnf-stag 1x2 s 16 k  8 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1114 0x101   replacement          WHnf-stag 1x2 s 16 k 10 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1115 0x101   replacement          WHnf-stag 1x2 s 24 k  6 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1116 0x101   replacement          WHnf-stag 1x2 s 17 k 12 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   1117 0x101   replacement          WHnf-stag 1x2 s 17 k 12 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2000 0x10101 hot / cold elsewhere pos 0 k  8 per 1   -  ||  -  ||  -  ||  line  400.0 first  8.0 reuse-miss 0.33 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2001 0x10101 hot / cold elsewhere pos 0 k 15 per 1   -  ||  -  ||  -  ||  line  743.1 first 15.0 reuse-miss 0.48 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2002 0x10101 hot / cold elsewhere pos 0 k 24 per 1   -  ||  -  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2003 0x10101 hot / cold elsewhere pos 1 k  8 per 1   -  ||  -  ||  -  ||  line  400.0 first  8.0 reuse-miss 0.33 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2004 0x10101 hot / cold elsewhere pos 1 k 12 per 1   -  ||  -  ||  -  ||  line  596.0 first 12.0 reuse-miss 0.42 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2005 0x10101 hot / cold elsewhere pos 1 k 15 per 1   -  ||  -  ||  -  ||  line  743.1 first 15.0 reuse-miss 0.48 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2006 0x10101 hot / cold elsewhere pos 1 k 18 per 1   -  ||  -  ||  -  ||  line  886.7 first 18.0 reuse-miss 0.47 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2007 0x10101 hot / cold elsewhere pos 1 k 24 per 1   -  ||  -  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2008 0x10101 hot / cold elsewhere pos 2 k  8 per 1   -  ||  -  ||  -  ||  line  400.0 first  8.0 reuse-miss 0.33 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2009 0x10101 hot / cold elsewhere pos 2 k 12 per 1   -  ||  -  ||  -  ||  line  596.0 first 12.0 reuse-miss 0.42 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2010 0x10101 hot / cold elsewhere pos 2 k 15 per 1   -  ||  -  ||  -  ||  line  743.1 first 15.0 reuse-miss 0.48 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2011 0x10101 hot / cold elsewhere pos 2 k 18 per 1   -  ||  -  ||  -  ||  line  888.5 first 18.0 reuse-miss 0.51 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2012 0x10101 hot / cold elsewhere pos 2 k 24 per 1   -  ||  -  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2013 0x10101 hot / cold elsewhere pos 3 k  8 per 1   -  ||  -  ||  -  ||  line  400.0 first  8.0 reuse-miss 0.33 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2014 0x10101 hot / cold elsewhere pos 3 k 12 per 1   -  ||  -  ||  -  ||  line  596.0 first 12.0 reuse-miss 0.42 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2015 0x10101 hot / cold elsewhere pos 3 k 15 per 1   -  ||  -  ||  -  ||  line  743.1 first 15.0 reuse-miss 0.48 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2016 0x10101 hot / cold elsewhere pos 3 k 18 per 1   -  ||  -  ||  -  ||  line  889.8 first 18.0 reuse-miss 0.54 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2017 0x10101 hot / cold elsewhere pos 3 k 24 per 1   -  ||  -  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2018 0x10101 hot / cold elsewhere pos 0 k  8 per 2   -  ||  -  ||  -  ||  line  422.8 first  8.5 reuse-miss 0.31 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2019 0x10101 hot / cold elsewhere pos 0 k 12 per 2   -  ||  -  ||  -  ||  line  618.1 first 12.5 reuse-miss 0.38 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2020 0x10101 hot / cold elsewhere pos 0 k 15 per 2   -  ||  -  ||  -  ||  line  765.0 first 15.5 reuse-miss 0.44 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2021 0x10101 hot / cold elsewhere pos 0 k 18 per 2   -  ||  -  ||  -  ||  line  910.3 first 18.5 reuse-miss 0.46 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2022 0x10101 hot / cold elsewhere pos 0 k 24 per 2   -  ||  -  ||  -  ||  line 1206.3 first 24.5 reuse-miss 0.63 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2023 0x10101 hot / cold elsewhere pos 0 k  8 per 4   -  ||  -  ||  -  ||  line  434.1 first  8.8 reuse-miss 0.29 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2024 0x10101 hot / cold elsewhere pos 0 k 15 per 4   -  ||  -  ||  -  ||  line  775.4 first 15.8 reuse-miss 0.40 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2025 0x10101 hot / cold elsewhere pos 0 k 24 per 4   -  ||  -  ||  -  ||  line 1218.7 first 24.8 reuse-miss 0.64 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2026 0x10101 several hot ones     h 4 k  8           -  ||  -  ||  -  ||  line  423.2 first  8.0 reuse-miss 0.82 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2027 0x10101 several hot ones     h 4 k 11           -  ||  -  ||  -  ||  line  572.7 first 11.0 reuse-miss 0.93 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2028 0x10101 several hot ones     h 4 k 12           -  ||  -  ||  -  ||  line  623.0 first 12.0 reuse-miss 0.98 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2029 0x10101 several hot ones     h 4 k 16           -  ||  -  ||  -  ||  line  823.1 first 16.0 reuse-miss 1.15 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2030 0x10101 several hot ones     h 4 k 20           -  ||  -  ||  -  ||  line 1022.6 first 20.0 reuse-miss 1.30 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2031 0x10101 several hot ones     h 8 k  4           -  ||  -  ||  -  ||  line  245.6 first  4.0 reuse-miss 1.12 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2032 0x10101 several hot ones     h 8 k  7           -  ||  -  ||  -  ||  line  404.5 first  7.0 reuse-miss 1.43 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2033 0x10101 several hot ones     h 8 k  8           -  ||  -  ||  -  ||  line  457.4 first  8.0 reuse-miss 1.53 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2034 0x10101 several hot ones     h 8 k 12           -  ||  -  ||  -  ||  line  666.2 first 12.0 reuse-miss 1.88 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2035 0x10101 several hot ones     h 8 k 16           -  ||  -  ||  -  ||  line  874.2 first 16.0 reuse-miss 2.21 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2036 0x10101 survival             f  1 g 0           -  ||  -  ||  -  ||  line  351.7 first  7.0 reuse-miss 0.33 passed  0.0  0.0 | M y1: passed 0, lines 1-2 -2.34 - g0 -2.34 = +0.00 ?  ||  - [sorted: no prediction]
-   2037 0x10101 survival             f  1 g 1           -  ||  -  ||  -  ||  line  351.7 first  7.0 reuse-miss 0.33 passed  0.0  0.0 | M y2: passed 0, lines 2-3 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   2038 0x10101 survival             f  1 g 2           -  ||  -  ||  -  ||  line  353.0 first  7.0 reuse-miss 0.32 passed  0.0  0.0 | M y3: passed 0, lines 3-4 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   2039 0x10101 survival             f  1 g 3           -  ||  -  ||  -  ||  line  354.8 first  7.1 reuse-miss 0.32 passed  0.0  0.0 | M y4: passed 0, lines 4-5 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   2040 0x10101 survival             f  1 g 4           -  ||  -  ||  -  ||  line  357.1 first  7.1 reuse-miss 0.33 passed  0.0  0.0 | M y5: passed 0, lines 5-6 +0.25 - g0 -0.01 = +0.26 ?  ||  - [sorted: no prediction]
-   2041 0x10101 survival             f  1 g 6           -  ||  -  ||  -  ||  line  360.6 first  7.2 reuse-miss 0.33 passed  0.0  0.0 | M y7: passed 0, lines 7-8 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   2042 0x10101 survival             f  4 g 0           -  ||  -  ||  -  ||  line  351.7 first  7.0 reuse-miss 0.33 passed  0.0  0.0 | M y4: passed 0, lines 4-5 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   2043 0x10101 survival             f  4 g 1           -  ||  -  ||  -  ||  line  353.0 first  7.0 reuse-miss 0.32 passed  0.0  0.0 | M y5: passed 0, lines 5-6 +0.25 - g0 -0.01 = +0.26 ?  ||  - [sorted: no prediction]
-   2044 0x10101 survival             f  4 g 2           -  ||  -  ||  -  ||  line  354.8 first  7.1 reuse-miss 0.32 passed  0.0  0.0 | M y6: passed 0, lines 6-7 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   2045 0x10101 survival             f  4 g 3           -  ||  -  ||  -  ||  line  356.6 first  7.1 reuse-miss 0.32 passed  0.0  0.0 | M y7: passed 0, lines 7-8 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   2046 0x10101 survival             f  4 g 4           -  ||  -  ||  -  ||  line  358.8 first  7.1 reuse-miss 0.33 passed  0.0  0.0 | M y8: passed 0, lines 8-9 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   2047 0x10101 survival             f  4 g 6           -  ||  -  ||  -  ||  line  362.4 first  7.2 reuse-miss 0.34 passed  0.0  0.0 | M y10: passed 0, lines 10-11 +0.25 - g0 -0.01 = +0.26 ?  ||  - [sorted: no prediction]
-   2048 0x10101 survival             f 16 g 0           -  ||  -  ||  -  ||  line  351.7 first  7.0 reuse-miss 0.33 passed  0.0  0.0 | M y16: passed 0, lines 16-17 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   2049 0x10101 survival             f 16 g 1           -  ||  -  ||  -  ||  line  353.0 first  7.0 reuse-miss 0.32 passed  0.0  0.0 | M y17: passed 0, lines 17-18 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   2050 0x10101 survival             f 16 g 2           -  ||  -  ||  -  ||  line  354.8 first  7.1 reuse-miss 0.32 passed  0.0  0.0 | M y18: passed 0, lines 18-19 -0.01 - g0 -0.01 = +0.00 ?  ||  - [sorted: no prediction]
-   2051 0x10101 survival             f 16 g 3           -  ||  -  ||  -  ||  line  356.2 first  7.1 reuse-miss 0.31 passed  0.0  0.0 | M y19: passed 0, lines 19-20 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   2052 0x10101 survival             f 16 g 4           -  ||  -  ||  -  ||  line  357.9 first  7.1 reuse-miss 0.31 passed  0.0  0.0 | M y20: passed 0, lines 20-21 -0.01 - g0 +0.25 = -0.26 ?  ||  - [sorted: no prediction]
-   2053 0x10101 survival             f 16 g 6           -  ||  -  ||  -  ||  line  361.1 first  7.2 reuse-miss 0.31 passed  0.0  0.0 | M y22: passed 0, lines 22-23 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
-   2067 0x10101 line extent          1x2 new k  8       -  ||  -  ||  -  ||  line  199.7 first  4.0 reuse-miss 0.16 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2068 0x10101 line extent          1x2 new k 12       -  ||  -  ||  -  ||  line  304.0 first  6.0 reuse-miss 0.33 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2069 0x10101 line extent          1x2 new k 15       -  ||  -  ||  -  ||  line  379.3 first  7.5 reuse-miss 0.40 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2070 0x10101 line extent          1x2 new k 18       -  ||  -  ||  -  ||  line  454.9 first  9.0 reuse-miss 0.48 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2071 0x10101 line extent          1x2 new k 24       -  ||  -  ||  -  ||  line  607.4 first 12.0 reuse-miss 0.65 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2072 0x10101 line extent          bbox+1 new k 15    -  ||  -  ||  -  ||  line  743.1 first 15.0 reuse-miss 0.48 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2073 0x10101 line extent          bbox+1 new k 24    -  ||  -  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  ||  - [sorted: no prediction]
-   2074 0x10101 line extent          cols 1x16 k 14     -  ||  -  ||  -  ||  line   83.9 first  0.5 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2075 0x10101 line extent          cols 1x16 k 15     -  ||  -  ||  -  ||  line   91.7 first  0.5 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2081 0x10101 line extent          cols 1x4, W H last k  8 -  ||  -  ||  -  ||  line  124.8 first  2.0 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2082 0x10101 line extent          cols 1x4, W H last k 12 -  ||  -  ||  -  ||  line  177.5 first  3.0 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2084 0x10101 replacement          nWHf 1x2 s 18 k  8 per 1 -  ||  -  ||  -  ||  line 1087.7 first 22.0 reuse-miss 0.66 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2085 0x10101 replacement          nWHf-stag 1x2 s 24 k  6 per 2 -  ||  -  ||  -  ||  line 1350.8 first 27.5 reuse-miss 0.64 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2086 0x10101 replacement          nWHf-stag 1x2 s 17 k 12 per 1 -  ||  -  ||  -  ||  line 1135.3 first 23.0 reuse-miss 0.65 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2087 0x10101 replacement          nWHf-stag 1x2 s 17 k 12 per 2 -  ||  -  ||  -  ||  line 1158.7 first 23.5 reuse-miss 0.64 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2088 0x10101 replacement          nWHf 1x2 s 18 k 12 per 1 -  ||  -  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
-   2089 0x10101 replacement          WHnf 1x2 s 18 k  6 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2090 0x10101 replacement          WHnf 1x2 s 24 k  4 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2091 0x10101 replacement          WHnf-stag 1x2 s 16 k  6 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2092 0x10101 replacement          WHnf 1x2 s 17 k  6 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2093 0x10101 replacement          WHnf 1x2 s 18 k  2 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2094 0x10101 replacement          WHnf 1x2 s 18 k  4 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2095 0x10101 replacement          WHnf 1x2 s 17 k  2 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2096 0x10101 replacement          WHnf 1x2 s 17 k  4 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2097 0x10101 replacement          nWHf 1x2 s 17 k  8 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2098 0x10101 replacement          nWHf 1x2 s 17 k 12 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2099 0x10101 replacement          WHnf-stag 1x2 s 16 k  2 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2100 0x10101 replacement          WHnf-stag 1x2 s 16 k  4 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2101 0x10101 replacement          nWHf-stag 1x2 s 16 k  8 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2102 0x10101 replacement          nWHf-stag 1x2 s 16 k 10 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2103 0x10101 replacement          WHnf-stag 1x2 s 24 k  2 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2104 0x10101 replacement          WHnf-stag 1x2 s 24 k  4 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2105 0x10101 replacement          WHnf-stag 1x2 s 17 k  2 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2106 0x10101 replacement          WHnf-stag 1x2 s 17 k  4 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2107 0x10101 replacement          WHnf-stag 1x2 s 17 k  2 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2108 0x10101 replacement          WHnf-stag 1x2 s 17 k  4 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2109 0x10101 replacement          WHnf 1x2 s 18 k  8 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2110 0x10101 replacement          WHnf 1x2 s 18 k 12 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2111 0x10101 replacement          WHnf 1x2 s 17 k  8 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2112 0x10101 replacement          WHnf 1x2 s 17 k 12 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2113 0x10101 replacement          WHnf-stag 1x2 s 16 k  8 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2114 0x10101 replacement          WHnf-stag 1x2 s 16 k 10 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2115 0x10101 replacement          WHnf-stag 1x2 s 24 k  6 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2116 0x10101 replacement          WHnf-stag 1x2 s 17 k 12 per 1 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
-   2117 0x10101 replacement          WHnf-stag 1x2 s 17 k 12 per 2 -  ||  -  ||  -  ||  -  ||  - [sorted: no prediction]
+   1016 0x101   hot / cold elsewhere pos 3 k 18 per 1   -  ||  line  868.3 first 18.0 reuse-miss 0.09 passed 10.5 10.5  ||  -  ||  line  889.8 first 18.0 reuse-miss 0.54 passed  0.0  0.0  ||  - [sorted: no prediction]
+   1017 0x101   hot / cold elsewhere pos 3 k 24 per 1   -  ||  line 1156.2 first 24.0 reuse-miss 0.09 passed 12.7 12.7  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  ||  - [sorted: no prediction]
+   1018 0x101   hot / cold elsewhere pos 0 k  8 per 2   -  ||  line  419.2 first  8.5 reuse-miss 0.23 passed  9.8  9.8  ||  -  ||  line  422.8 first  8.5 reuse-miss 0.31 passed  0.0  0.0  ||  - [sorted: no prediction]
+   1019 0x101   hot / cold elsewhere pos 0 k 12 per 2   -  ||  line  601.6 first 12.5 reuse-miss 0.03 passed 11.8 11.9  ||  -  ||  line  618.1 first 12.5 reuse-miss 0.38 passed  0.0  0.0  ||  - [sorted: no prediction]
+   1020 0x101   hot / cold elsewhere pos 0 k 15 per 2   -  ||  line  744.5 first 15.5 reuse-miss 0.01 passed 12.8 12.4  ||  -  ||  line  765.0 first 15.5 reuse-miss 0.44 passed  0.0  0.0  ||  - [sorted: no prediction]
+   1021 0x101   hot / cold elsewhere pos 0 k 18 per 2   -  ||  line  888.9 first 18.5 reuse-miss 0.02 passed 12.4 12.9  ||  -  ||  line  910.3 first 18.5 reuse-miss 0.46 passed  0.0  0.0  ||  - [sorted: no prediction]
+   1022 0x101   hot / cold elsewhere pos 0 k 24 per 2   -  ||  line 1177.0 first 24.5 reuse-miss 0.02 passed 13.9 14.0  ||  -  ||  line 1206.3 first 24.5 reuse-miss 0.63 passed  0.0  0.0  ||  - [sorted: no prediction]
+   1023 0x101   hot / cold elsewhere pos 0 k  8 per 4   -  ||  line  435.8 first  8.8 reuse-miss 0.33 passed  9.9 10.3  ||  -  ||  line  434.1 first  8.8 reuse-miss 0.29 passed  0.0  0.0  ||  - [sorted: no prediction]
+   1024 0x101   hot / cold elsewhere pos 0 k 15 per 4   -  ||  line  756.9 first 15.8 reuse-miss 0.02 passed 12.3 12.4  ||  -  ||  line  775.4 first 15.8 reuse-miss 0.40 passed  0.0  0.0  ||  - [sorted: no prediction]
+   1025 0x101   hot / cold elsewhere pos 0 k 24 per 4   -  ||  line 1189.0 first 24.8 reuse-miss 0.02 passed 14.6 14.0  ||  -  ||  line 1218.7 first 24.8 reuse-miss 0.64 passed  0.0  0.0  ||  - [sorted: no prediction]
+   1026 0x101   several hot ones     h 4 k  8           -  ||  line  393.4 first  8.0 reuse-miss 0.20 passed 11.7 11.4 10.9 10.9  ||  -  ||  line  423.2 first  8.0 reuse-miss 0.82 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1027 0x101   several hot ones     h 4 k 11           -  ||  line  523.6 first 11.0 reuse-miss -0.09 passed 12.3 12.4 11.9 11.9  ||  -  ||  line  572.7 first 11.0 reuse-miss 0.93 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1028 0x101   several hot ones     h 4 k 12           -  ||  line  576.9 first 12.0 reuse-miss 0.02 passed 12.8 12.4 12.2 11.9  ||  -  ||  line  623.0 first 12.0 reuse-miss 0.98 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1029 0x101   several hot ones     h 4 k 16           -  ||  line  769.2 first 16.0 reuse-miss 0.02 passed 13.4 13.4 12.9 12.7  ||  -  ||  line  823.1 first 16.0 reuse-miss 1.15 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1030 0x101   several hot ones     h 4 k 20           -  ||  line  961.4 first 20.0 reuse-miss 0.03 passed 13.8 13.4 13.4 13.3  ||  -  ||  line 1022.6 first 20.0 reuse-miss 1.30 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1031 0x101   several hot ones     h 8 k  4           -  ||  line  195.6 first  4.0 reuse-miss 0.00 passed 11.7 11.4 10.8 10.9  ||  -  ||  line  245.6 first  4.0 reuse-miss 1.12 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1032 0x101   several hot ones     h 8 k  7           -  ||  line  336.1 first  7.0 reuse-miss 0.00 passed 12.4 12.4 11.8 11.9  ||  -  ||  line  404.5 first  7.0 reuse-miss 1.43 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1033 0x101   several hot ones     h 8 k  8           -  ||  line  386.3 first  8.0 reuse-miss 0.05 passed 12.7 12.4 12.1 11.9  ||  -  ||  line  457.4 first  8.0 reuse-miss 1.53 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1034 0x101   several hot ones     h 8 k 12           -  ||  line  579.2 first 12.0 reuse-miss 0.07 passed 13.4 13.3 12.9 12.8  ||  -  ||  line  666.2 first 12.0 reuse-miss 1.88 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1035 0x101   several hot ones     h 8 k 16           -  ||  line  777.9 first 16.0 reuse-miss 0.21 passed 13.7 13.4 13.4 13.4  ||  -  ||  line  874.2 first 16.0 reuse-miss 2.21 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1036 0x101   survival             f  1 g 0           -  ||  line  346.6 first  7.0 reuse-miss 0.22 passed  8.8  9.8 | M y1: passed 0, lines 1-2 -1.80 - g0 -1.80 = +0.00 ?  ||  -  ||  line  351.7 first  7.0 reuse-miss 0.33 passed  0.0  0.0 | M y1: passed 0, lines 1-2 -2.34 - g0 -2.34 = +0.00 ?  ||  - [sorted: no prediction]
+   1037 0x101   survival             f  1 g 1           -  ||  line  348.9 first  7.0 reuse-miss 0.27 passed  8.8  9.8 | M y2: passed 0, lines 2-3 +0.35 - g0 +2.09 = -1.74 ?  ||  -  ||  line  351.7 first  7.0 reuse-miss 0.33 passed  0.0  0.0 | M y2: passed 0, lines 2-3 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   1038 0x101   survival             f  1 g 2           -  ||  line  351.8 first  7.0 reuse-miss 0.29 passed  9.1  9.8 | M y3: passed 0, lines 3-4 +0.09 - g0 +0.53 = -0.44 ?  ||  -  ||  line  353.0 first  7.0 reuse-miss 0.32 passed  0.0  0.0 | M y3: passed 0, lines 3-4 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   1039 0x101   survival             f  1 g 3           -  ||  line  352.6 first  7.1 reuse-miss 0.28 passed  9.5  9.8 | M y4: passed 0, lines 4-5 +0.03 - g0 -1.02 = +1.05 MISS  ||  -  ||  line  354.8 first  7.1 reuse-miss 0.32 passed  0.0  0.0 | M y4: passed 0, lines 4-5 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   1040 0x101   survival             f  1 g 4           -  ||  line  354.6 first  7.1 reuse-miss 0.28 passed  9.8  9.8 | M y5: passed 0, lines 5-6 +0.08 - g0 +0.53 = -0.45 ?  ||  -  ||  line  357.1 first  7.1 reuse-miss 0.33 passed  0.0  0.0 | M y5: passed 0, lines 5-6 +0.25 - g0 -0.01 = +0.26 ?  ||  - [sorted: no prediction]
+   1041 0x101   survival             f  1 g 6           -  ||  line  357.1 first  7.2 reuse-miss 0.26 passed 10.7  9.8 | M y7: passed 0, lines 7-8 +0.08 - g0 -0.76 = +0.84 MISS  ||  -  ||  line  360.6 first  7.2 reuse-miss 0.33 passed  0.0  0.0 | M y7: passed 0, lines 7-8 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   1042 0x101   survival             f  4 g 0           -  ||  line  345.9 first  7.0 reuse-miss 0.21 passed  8.8  9.8 | M y4: passed 0, lines 4-5 -2.04 - g0 -2.04 = +0.00 ?  ||  -  ||  line  351.7 first  7.0 reuse-miss 0.33 passed  0.0  0.0 | M y4: passed 0, lines 4-5 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   1043 0x101   survival             f  4 g 1           -  ||  line  351.9 first  7.0 reuse-miss 0.30 passed  9.1  9.8 | M y5: passed 0, lines 5-6 +0.08 - g0 -0.48 = +0.56 MISS  ||  -  ||  line  353.0 first  7.0 reuse-miss 0.32 passed  0.0  0.0 | M y5: passed 0, lines 5-6 +0.25 - g0 -0.01 = +0.26 ?  ||  - [sorted: no prediction]
+   1044 0x101   survival             f  4 g 2           -  ||  line  353.3 first  7.1 reuse-miss 0.29 passed  9.4  9.8 | M y6: passed 0, lines 6-7 +0.14 - g0 +0.04 = +0.10 ?  ||  -  ||  line  354.8 first  7.1 reuse-miss 0.32 passed  0.0  0.0 | M y6: passed 0, lines 6-7 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   1045 0x101   survival             f  4 g 3           -  ||  line  353.5 first  7.1 reuse-miss 0.26 passed  9.8  9.8 | M y7: passed 0, lines 7-8 -0.18 - g0 +0.04 = -0.22 ?  ||  -  ||  line  356.6 first  7.1 reuse-miss 0.32 passed  0.0  0.0 | M y7: passed 0, lines 7-8 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   1046 0x101   survival             f  4 g 4           -  ||  line  356.8 first  7.1 reuse-miss 0.29 passed 10.2  9.8 | M y8: passed 0, lines 8-9 -0.43 - g0 +0.04 = -0.47 ?  ||  -  ||  line  358.8 first  7.1 reuse-miss 0.33 passed  0.0  0.0 | M y8: passed 0, lines 8-9 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   1047 0x101   survival             f  4 g 6           -  ||  line  358.9 first  7.2 reuse-miss 0.26 passed 11.1  9.8 | M y10: passed 0, lines 10-11 +8.78 - g0 +7.06 = +1.72 MISS  ||  -  ||  line  362.4 first  7.2 reuse-miss 0.34 passed  0.0  0.0 | M y10: passed 0, lines 10-11 +0.25 - g0 -0.01 = +0.26 ?  ||  - [sorted: no prediction]
+   1048 0x101   survival             f 16 g 0           -  ||  line  348.7 first  7.0 reuse-miss 0.26 passed  8.8  9.8 | M y16: passed 15, lines 16-17 -0.46 - g0 -0.46 = +0.00 HIT  ||  -  ||  line  351.7 first  7.0 reuse-miss 0.33 passed  0.0  0.0 | M y16: passed 0, lines 16-17 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   1049 0x101   survival             f 16 g 1           -  ||  line  350.5 first  7.0 reuse-miss 0.27 passed  8.5  9.8 | M y17: passed 15, lines 17-18 -0.17 - g0 +0.04 = -0.21 HIT  ||  -  ||  line  353.0 first  7.0 reuse-miss 0.32 passed  0.0  0.0 | M y17: passed 0, lines 17-18 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   1050 0x101   survival             f 16 g 2           -  ||  line  354.5 first  7.1 reuse-miss 0.31 passed  8.3  9.8 | M y18: passed 15, lines 18-19 +0.64 - g0 +0.29 = +0.35 HIT  ||  -  ||  line  354.8 first  7.1 reuse-miss 0.32 passed  0.0  0.0 | M y18: passed 0, lines 18-19 -0.01 - g0 -0.01 = +0.00 ?  ||  - [sorted: no prediction]
+   1051 0x101   survival             f 16 g 3           -  ||  line  354.0 first  7.1 reuse-miss 0.27 passed  8.1  9.8 | M y19: passed 15, lines 19-20 +0.09 - g0 +0.04 = +0.05 HIT  ||  -  ||  line  356.2 first  7.1 reuse-miss 0.31 passed  0.0  0.0 | M y19: passed 0, lines 19-20 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   1052 0x101   survival             f 16 g 4           -  ||  line  355.8 first  7.1 reuse-miss 0.27 passed  7.8  9.8 | M y20: passed 15, lines 20-21 -0.20 - g0 -0.21 = +0.01 HIT  ||  -  ||  line  357.9 first  7.1 reuse-miss 0.31 passed  0.0  0.0 | M y20: passed 0, lines 20-21 -0.01 - g0 +0.25 = -0.26 ?  ||  - [sorted: no prediction]
+   1053 0x101   survival             f 16 g 6           -  ||  line  358.6 first  7.2 reuse-miss 0.26 passed  7.2  9.8 | M y22: passed 15, lines 22-23 +5.97 - g0 +6.06 = -0.09 HIT  ||  -  ||  line  361.1 first  7.2 reuse-miss 0.31 passed  0.0  0.0 | M y22: passed 0, lines 22-23 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   1067 0x101   line extent          1x2 new k  8       -  ||  line  199.0 first  4.0 reuse-miss 0.15 passed  9.6  8.7  0.0  0.0  ||  -  ||  line  199.7 first  4.0 reuse-miss 0.16 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1068 0x101   line extent          1x2 new k 12       -  ||  line  285.2 first  6.0 reuse-miss -0.06 passed 10.9 10.6  0.0  0.0  ||  -  ||  line  304.0 first  6.0 reuse-miss 0.33 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1069 0x101   line extent          1x2 new k 15       -  ||  line  355.5 first  7.5 reuse-miss -0.09 passed 11.9 11.1  0.0  0.0  ||  -  ||  line  379.3 first  7.5 reuse-miss 0.40 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1070 0x101   line extent          1x2 new k 18       -  ||  line  425.3 first  9.0 reuse-miss -0.14 passed 12.1 11.6  0.0  0.0  ||  -  ||  line  454.9 first  9.0 reuse-miss 0.48 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1071 0x101   line extent          1x2 new k 24       -  ||  line  573.0 first 12.0 reuse-miss -0.06 passed 13.0 12.6  0.0  0.0  ||  -  ||  line  607.4 first 12.0 reuse-miss 0.65 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1072 0x101   line extent          bbox+1 new k 15    -  ||  line  680.6 first 15.0 reuse-miss -0.82 passed 12.6 12.4  ||  -  ||  line  743.1 first 15.0 reuse-miss 0.48 passed  0.0  0.0  ||  - [sorted: no prediction]
+   1073 0x101   line extent          bbox+1 new k 24    -  ||  line 1152.4 first 24.0 reuse-miss 0.01 passed 13.5 14.0  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  ||  - [sorted: no prediction]
+   1074 0x101   line extent          cols 1x16 k 14     -  ||  line  101.1 first  0.5 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  -  ||  line   83.9 first  0.5 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1075 0x101   line extent          cols 1x16 k 15     -  ||  line  108.0 first  0.5 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  -  ||  line   91.7 first  0.5 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1081 0x101   line extent          cols 1x4, W H last k  8 -  ||  line  125.5 first  2.0 reuse-miss 0.00 passed  3.8  4.1  0.0  0.0  ||  -  ||  line  124.8 first  2.0 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1082 0x101   line extent          cols 1x4, W H last k 12 -  ||  line  160.5 first  3.0 reuse-miss 0.00 passed  4.4  4.8  0.0  0.0  ||  -  ||  line  177.5 first  3.0 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1084 0x101   replacement          nWHf 1x2 s 18 k  8 per 1 -  ||  line 1060.7 first 22.0 reuse-miss 0.10 passed 11.9 12.7  0.0  0.0  ||  -  ||  line 1087.7 first 22.0 reuse-miss 0.66 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1085 0x101   replacement          nWHf-stag 1x2 s 24 k  6 per 2 -  ||  line 1323.9 first 27.5 reuse-miss 0.08 passed 12.8 12.7  0.0  0.0  ||  -  ||  line 1350.8 first 27.5 reuse-miss 0.64 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1086 0x101   replacement          nWHf-stag 1x2 s 17 k 12 per 1 -  ||  line 1108.3 first 23.0 reuse-miss 0.09 passed 12.3 12.7  0.0  0.0  ||  -  ||  line 1135.3 first 23.0 reuse-miss 0.65 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1087 0x101   replacement          nWHf-stag 1x2 s 17 k 12 per 2 -  ||  line 1132.4 first 23.5 reuse-miss 0.09 passed 12.3 12.6  0.0  0.0  ||  -  ||  line 1158.7 first 23.5 reuse-miss 0.64 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1088 0x101   replacement          nWHf 1x2 s 18 k 12 per 1 -  ||  line 1156.8 first 24.0 reuse-miss 0.10 passed 12.7 12.7  0.0  0.0  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   1089 0x101   replacement          WHnf 1x2 s 18 k  6 per 1 -  ||  line 1012.7 first 21.0 reuse-miss 0.10 passed 12.1 12.7  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1090 0x101   replacement          WHnf 1x2 s 24 k  4 per 2 -  ||  line 1276.7 first 26.5 reuse-miss 0.10 passed 12.8 12.7  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1091 0x101   replacement          WHnf-stag 1x2 s 16 k  6 per 1 -  ||  line  914.8 first 19.0 reuse-miss 0.06 passed 10.3 11.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1092 0x101   replacement          WHnf 1x2 s 17 k  6 per 2 -  ||  line  987.9 first 20.5 reuse-miss 0.08 passed 11.4 12.1  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1093 0x101   replacement          WHnf 1x2 s 18 k  2 per 1 -  ||  line  919.5 first 19.0 reuse-miss 0.16 passed 10.8 11.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1094 0x101   replacement          WHnf 1x2 s 18 k  4 per 1 -  ||  line  968.0 first 20.0 reuse-miss 0.17 passed 10.9 11.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1095 0x101   replacement          WHnf 1x2 s 17 k  2 per 2 -  ||  line  894.2 first 18.5 reuse-miss 0.13 passed 10.6 11.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1096 0x101   replacement          WHnf 1x2 s 17 k  4 per 2 -  ||  line  941.8 first 19.5 reuse-miss 0.12 passed 10.6 11.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1097 0x101   replacement          nWHf 1x2 s 17 k  8 per 2 -  ||  line 1036.9 first 21.5 reuse-miss 0.10 passed 10.6 12.7  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1098 0x101   replacement          nWHf 1x2 s 17 k 12 per 2 -  ||  line 1132.0 first 23.5 reuse-miss 0.08 passed 12.4 12.7  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1099 0x101   replacement          WHnf-stag 1x2 s 16 k  2 per 1 -  ||  line  821.4 first 17.0 reuse-miss 0.11 passed  9.8 10.5  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1100 0x101   replacement          WHnf-stag 1x2 s 16 k  4 per 1 -  ||  line  871.3 first 18.0 reuse-miss 0.15 passed 10.5 11.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1101 0x101   replacement          nWHf-stag 1x2 s 16 k  8 per 1 -  ||  line  964.2 first 20.0 reuse-miss 0.09 passed 11.7 12.1  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1102 0x101   replacement          nWHf-stag 1x2 s 16 k 10 per 1 -  ||  line 1012.5 first 21.0 reuse-miss 0.09 passed 12.0 12.7  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1103 0x101   replacement          WHnf-stag 1x2 s 24 k  2 per 2 -  ||  line 1227.8 first 25.5 reuse-miss 0.08 passed 12.0 12.7  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1104 0x101   replacement          WHnf-stag 1x2 s 24 k  4 per 2 -  ||  line 1276.8 first 26.5 reuse-miss 0.10 passed 12.2 12.7  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1105 0x101   replacement          WHnf-stag 1x2 s 17 k  2 per 1 -  ||  line  870.6 first 18.0 reuse-miss 0.14 passed 11.4 11.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1106 0x101   replacement          WHnf-stag 1x2 s 17 k  4 per 1 -  ||  line  920.3 first 19.0 reuse-miss 0.17 passed 10.4 11.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1107 0x101   replacement          WHnf-stag 1x2 s 17 k  2 per 2 -  ||  line  893.7 first 18.5 reuse-miss 0.12 passed 10.5 11.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1108 0x101   replacement          WHnf-stag 1x2 s 17 k  4 per 2 -  ||  line  944.5 first 19.5 reuse-miss 0.18 passed 10.7 11.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1109 0x101   replacement          WHnf 1x2 s 18 k  8 per 1 -  ||  line 1059.9 first 22.0 reuse-miss 0.08 passed 12.0 12.7  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1110 0x101   replacement          WHnf 1x2 s 18 k 12 per 1 -  ||  line 1156.6 first 24.0 reuse-miss 0.10 passed 12.7 12.7  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1111 0x101   replacement          WHnf 1x2 s 17 k  8 per 2 -  ||  line 1036.6 first 21.5 reuse-miss 0.10 passed 12.0 12.7  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1112 0x101   replacement          WHnf 1x2 s 17 k 12 per 2 -  ||  line 1132.3 first 23.5 reuse-miss 0.09 passed 11.9 12.6  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1113 0x101   replacement          WHnf-stag 1x2 s 16 k  8 per 1 -  ||  line  964.6 first 20.0 reuse-miss 0.10 passed 12.0 12.1  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1114 0x101   replacement          WHnf-stag 1x2 s 16 k 10 per 1 -  ||  line 1011.3 first 21.0 reuse-miss 0.07 passed 12.1 12.7  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1115 0x101   replacement          WHnf-stag 1x2 s 24 k  6 per 2 -  ||  line 1324.2 first 27.5 reuse-miss 0.09 passed 12.7 12.7  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1116 0x101   replacement          WHnf-stag 1x2 s 17 k 12 per 1 -  ||  line 1108.0 first 23.0 reuse-miss 0.08 passed 12.5 12.7  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   1117 0x101   replacement          WHnf-stag 1x2 s 17 k 12 per 2 -  ||  line 1127.1 first 23.5 reuse-miss -0.02 passed 12.4 12.7  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2000 0x10101 hot / cold elsewhere pos 0 k  8 per 1   -  ||  line  402.3 first  8.0 reuse-miss 0.38 passed  0.0  0.0  ||  -  ||  line  400.0 first  8.0 reuse-miss 0.33 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2001 0x10101 hot / cold elsewhere pos 0 k 15 per 1   -  ||  line  732.3 first 15.0 reuse-miss 0.26 passed  0.0  0.0  ||  -  ||  line  743.1 first 15.0 reuse-miss 0.48 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2002 0x10101 hot / cold elsewhere pos 0 k 24 per 1   -  ||  line 1176.5 first 24.0 reuse-miss 0.51 passed  0.0  0.0  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2003 0x10101 hot / cold elsewhere pos 1 k  8 per 1   -  ||  line  400.0 first  8.0 reuse-miss 0.33 passed  0.0  0.0  ||  -  ||  line  400.0 first  8.0 reuse-miss 0.33 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2004 0x10101 hot / cold elsewhere pos 1 k 12 per 1   -  ||  line  587.2 first 12.0 reuse-miss 0.23 passed  0.0  0.0  ||  -  ||  line  596.0 first 12.0 reuse-miss 0.42 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2005 0x10101 hot / cold elsewhere pos 1 k 15 per 1   -  ||  line  734.0 first 15.0 reuse-miss 0.29 passed  0.0  0.9  ||  -  ||  line  743.1 first 15.0 reuse-miss 0.48 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2006 0x10101 hot / cold elsewhere pos 1 k 18 per 1   -  ||  line  878.0 first 18.0 reuse-miss 0.29 passed  0.0  0.0  ||  -  ||  line  886.7 first 18.0 reuse-miss 0.47 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2007 0x10101 hot / cold elsewhere pos 1 k 24 per 1   -  ||  line 1173.3 first 24.0 reuse-miss 0.44 passed  0.0  0.0  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2008 0x10101 hot / cold elsewhere pos 2 k  8 per 1   -  ||  line  401.2 first  8.0 reuse-miss 0.36 passed  0.0  0.0  ||  -  ||  line  400.0 first  8.0 reuse-miss 0.33 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2009 0x10101 hot / cold elsewhere pos 2 k 12 per 1   -  ||  line  627.3 first 12.0 reuse-miss 1.07 passed  0.0  0.0  ||  -  ||  line  596.0 first 12.0 reuse-miss 0.42 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2010 0x10101 hot / cold elsewhere pos 2 k 15 per 1   -  ||  line  734.0 first 15.0 reuse-miss 0.29 passed  0.0  0.0  ||  -  ||  line  743.1 first 15.0 reuse-miss 0.48 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2011 0x10101 hot / cold elsewhere pos 2 k 18 per 1   -  ||  line  880.6 first 18.0 reuse-miss 0.35 passed  1.0  0.0  ||  -  ||  line  888.5 first 18.0 reuse-miss 0.51 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2012 0x10101 hot / cold elsewhere pos 2 k 24 per 1   -  ||  line 1175.8 first 24.0 reuse-miss 0.50 passed  0.0  0.0  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2013 0x10101 hot / cold elsewhere pos 3 k  8 per 1   -  ||  line  402.1 first  8.0 reuse-miss 0.38 passed  0.0  0.0  ||  -  ||  line  400.0 first  8.0 reuse-miss 0.33 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2014 0x10101 hot / cold elsewhere pos 3 k 12 per 1   -  ||  line  587.3 first 12.0 reuse-miss 0.23 passed  0.0  0.0  ||  -  ||  line  596.0 first 12.0 reuse-miss 0.42 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2015 0x10101 hot / cold elsewhere pos 3 k 15 per 1   -  ||  line  734.0 first 15.0 reuse-miss 0.29 passed  0.0  0.0  ||  -  ||  line  743.1 first 15.0 reuse-miss 0.48 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2016 0x10101 hot / cold elsewhere pos 3 k 18 per 1   -  ||  line  882.0 first 18.0 reuse-miss 0.37 passed  0.0  0.0  ||  -  ||  line  889.8 first 18.0 reuse-miss 0.54 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2017 0x10101 hot / cold elsewhere pos 3 k 24 per 1   -  ||  line 1176.3 first 24.0 reuse-miss 0.51 passed  0.0  0.0  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2018 0x10101 hot / cold elsewhere pos 0 k  8 per 2   -  ||  line  424.4 first  8.5 reuse-miss 0.34 passed  0.0  0.0  ||  -  ||  line  422.8 first  8.5 reuse-miss 0.31 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2019 0x10101 hot / cold elsewhere pos 0 k 12 per 2   -  ||  line  610.5 first 12.5 reuse-miss 0.22 passed  0.0  0.0  ||  -  ||  line  618.1 first 12.5 reuse-miss 0.38 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2020 0x10101 hot / cold elsewhere pos 0 k 15 per 2   -  ||  line  758.0 first 15.5 reuse-miss 0.29 passed  0.0  0.0  ||  -  ||  line  765.0 first 15.5 reuse-miss 0.44 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2021 0x10101 hot / cold elsewhere pos 0 k 18 per 2   -  ||  line  903.9 first 18.5 reuse-miss 0.33 passed  0.0  0.0  ||  -  ||  line  910.3 first 18.5 reuse-miss 0.46 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2022 0x10101 hot / cold elsewhere pos 0 k 24 per 2   -  ||  line 1200.3 first 24.5 reuse-miss 0.51 passed  0.0  0.0  ||  -  ||  line 1206.3 first 24.5 reuse-miss 0.63 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2023 0x10101 hot / cold elsewhere pos 0 k  8 per 4   -  ||  line  439.9 first  8.8 reuse-miss 0.41 passed  0.0  0.0  ||  -  ||  line  434.1 first  8.8 reuse-miss 0.29 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2024 0x10101 hot / cold elsewhere pos 0 k 15 per 4   -  ||  line  768.5 first 15.8 reuse-miss 0.26 passed  0.0  0.0  ||  -  ||  line  775.4 first 15.8 reuse-miss 0.40 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2025 0x10101 hot / cold elsewhere pos 0 k 24 per 4   -  ||  line 1211.1 first 24.8 reuse-miss 0.48 passed  0.0  0.0  ||  -  ||  line 1218.7 first 24.8 reuse-miss 0.64 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2026 0x10101 several hot ones     h 4 k  8           -  ||  line  413.4 first  8.0 reuse-miss 0.61 passed  0.0  0.0  0.0  0.0  ||  -  ||  line  423.2 first  8.0 reuse-miss 0.82 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2027 0x10101 several hot ones     h 4 k 11           -  ||  line  555.6 first 11.0 reuse-miss 0.58 passed  0.0  0.0  0.0  0.0  ||  -  ||  line  572.7 first 11.0 reuse-miss 0.93 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2028 0x10101 several hot ones     h 4 k 12           -  ||  line  609.1 first 12.0 reuse-miss 0.69 passed  0.0  0.0  0.0  0.0  ||  -  ||  line  623.0 first 12.0 reuse-miss 0.98 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2029 0x10101 several hot ones     h 4 k 16           -  ||  line  808.9 first 16.0 reuse-miss 0.85 passed  0.0  0.0  0.0  0.0  ||  -  ||  line  823.1 first 16.0 reuse-miss 1.15 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2030 0x10101 several hot ones     h 4 k 20           -  ||  line 1007.0 first 20.0 reuse-miss 0.98 passed  0.0  0.0  0.0  0.0  ||  -  ||  line 1022.6 first 20.0 reuse-miss 1.30 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2031 0x10101 several hot ones     h 8 k  4           -  ||  line  224.6 first  4.0 reuse-miss 0.68 passed  0.0  0.0  0.0  0.0  ||  -  ||  line  245.6 first  4.0 reuse-miss 1.12 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2032 0x10101 several hot ones     h 8 k  7           -  ||  line  380.5 first  7.0 reuse-miss 0.93 passed  0.0  0.0  0.0  0.0  ||  -  ||  line  404.5 first  7.0 reuse-miss 1.43 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2033 0x10101 several hot ones     h 8 k  8           -  ||  line  431.0 first  8.0 reuse-miss 0.98 passed  0.0  0.0  0.0  0.0  ||  -  ||  line  457.4 first  8.0 reuse-miss 1.53 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2034 0x10101 several hot ones     h 8 k 12           -  ||  line  645.3 first 12.0 reuse-miss 1.44 passed  0.0  0.0  0.0  0.0  ||  -  ||  line  666.2 first 12.0 reuse-miss 1.88 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2035 0x10101 several hot ones     h 8 k 16           -  ||  line  856.1 first 16.0 reuse-miss 1.83 passed  0.0  0.0  0.0  0.0  ||  -  ||  line  874.2 first 16.0 reuse-miss 2.21 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2036 0x10101 survival             f  1 g 0           -  ||  line  354.0 first  7.0 reuse-miss 0.37 passed  0.0  0.0 | M y1: passed 0, lines 1-2 -2.50 - g0 -2.50 = +0.00 ?  ||  -  ||  line  351.7 first  7.0 reuse-miss 0.33 passed  0.0  0.0 | M y1: passed 0, lines 1-2 -2.34 - g0 -2.34 = +0.00 ?  ||  - [sorted: no prediction]
+   2037 0x10101 survival             f  1 g 1           -  ||  line  353.9 first  7.0 reuse-miss 0.37 passed  0.0  0.0 | M y2: passed 0, lines 2-3 +0.31 - g0 +0.31 = -0.00 ?  ||  -  ||  line  351.7 first  7.0 reuse-miss 0.33 passed  0.0  0.0 | M y2: passed 0, lines 2-3 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   2038 0x10101 survival             f  1 g 2           -  ||  line  355.8 first  7.0 reuse-miss 0.38 passed  0.0  0.0 | M y3: passed 0, lines 3-4 +0.06 - g0 +0.06 = +0.00 ?  ||  -  ||  line  353.0 first  7.0 reuse-miss 0.32 passed  0.0  0.0 | M y3: passed 0, lines 3-4 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   2039 0x10101 survival             f  1 g 3           -  ||  line  357.8 first  7.1 reuse-miss 0.38 passed  0.0  0.0 | M y4: passed 0, lines 4-5 -0.95 - g0 -0.20 = -0.75 ?  ||  -  ||  line  354.8 first  7.1 reuse-miss 0.32 passed  0.0  0.0 | M y4: passed 0, lines 4-5 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   2040 0x10101 survival             f  1 g 4           -  ||  line  361.6 first  7.1 reuse-miss 0.43 passed  0.0  0.0 | M y5: passed 0, lines 5-6 +0.38 - g0 +0.06 = +0.32 ?  ||  -  ||  line  357.1 first  7.1 reuse-miss 0.33 passed  0.0  0.0 | M y5: passed 0, lines 5-6 +0.25 - g0 -0.01 = +0.26 ?  ||  - [sorted: no prediction]
+   2041 0x10101 survival             f  1 g 6           -  ||  line  363.3 first  7.2 reuse-miss 0.39 passed  0.0  0.0 | M y7: passed 0, lines 7-8 +0.63 - g0 +0.06 = +0.58 MISS  ||  -  ||  line  360.6 first  7.2 reuse-miss 0.33 passed  0.0  0.0 | M y7: passed 0, lines 7-8 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   2042 0x10101 survival             f  4 g 0           -  ||  line  356.1 first  7.0 reuse-miss 0.42 passed  0.0  0.0 | M y4: passed 0, lines 4-5 -1.47 - g0 -1.47 = +0.00 ?  ||  -  ||  line  351.7 first  7.0 reuse-miss 0.33 passed  0.0  0.0 | M y4: passed 0, lines 4-5 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   2043 0x10101 survival             f  4 g 1           -  ||  line  353.6 first  7.0 reuse-miss 0.33 passed  0.0  0.0 | M y5: passed 0, lines 5-6 -0.51 - g0 -0.19 = -0.32 ?  ||  -  ||  line  353.0 first  7.0 reuse-miss 0.32 passed  0.0  0.0 | M y5: passed 0, lines 5-6 +0.25 - g0 -0.01 = +0.26 ?  ||  - [sorted: no prediction]
+   2044 0x10101 survival             f  4 g 2           -  ||  line  358.1 first  7.1 reuse-miss 0.39 passed  0.0  0.0 | M y6: passed 0, lines 6-7 +0.32 - g0 +0.58 = -0.26 ?  ||  -  ||  line  354.8 first  7.1 reuse-miss 0.32 passed  0.0  0.0 | M y6: passed 0, lines 6-7 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   2045 0x10101 survival             f  4 g 3           -  ||  line  361.0 first  7.1 reuse-miss 0.41 passed  0.0  0.0 | M y7: passed 0, lines 7-8 +0.02 - g0 +0.07 = -0.05 ?  ||  -  ||  line  356.6 first  7.1 reuse-miss 0.32 passed  0.0  0.0 | M y7: passed 0, lines 7-8 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   2046 0x10101 survival             f  4 g 4           -  ||  line  361.6 first  7.1 reuse-miss 0.39 passed  0.0  0.0 | M y8: passed 0, lines 8-9 -0.45 - g0 -0.44 = -0.01 ?  ||  -  ||  line  358.8 first  7.1 reuse-miss 0.33 passed  0.0  0.0 | M y8: passed 0, lines 8-9 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   2047 0x10101 survival             f  4 g 6           -  ||  line  364.6 first  7.2 reuse-miss 0.38 passed  0.0  0.0 | M y10: passed 0, lines 10-11 +0.31 - g0 +0.32 = -0.01 ?  ||  -  ||  line  362.4 first  7.2 reuse-miss 0.34 passed  0.0  0.0 | M y10: passed 0, lines 10-11 +0.25 - g0 -0.01 = +0.26 ?  ||  - [sorted: no prediction]
+   2048 0x10101 survival             f 16 g 0           -  ||  line  355.6 first  7.0 reuse-miss 0.41 passed  0.0  0.0 | M y16: passed 0, lines 16-17 -0.72 - g0 -0.72 = +0.00 ?  ||  -  ||  line  351.7 first  7.0 reuse-miss 0.33 passed  0.0  0.0 | M y16: passed 0, lines 16-17 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   2049 0x10101 survival             f 16 g 1           -  ||  line  355.0 first  7.0 reuse-miss 0.36 passed  0.0  0.0 | M y17: passed 0, lines 17-18 +0.29 - g0 -0.21 = +0.50 ?  ||  -  ||  line  353.0 first  7.0 reuse-miss 0.32 passed  0.0  0.0 | M y17: passed 0, lines 17-18 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   2050 0x10101 survival             f 16 g 2           -  ||  line  359.1 first  7.1 reuse-miss 0.41 passed  0.0  0.0 | M y18: passed 0, lines 18-19 +0.58 - g0 +0.31 = +0.27 ?  ||  -  ||  line  354.8 first  7.1 reuse-miss 0.32 passed  0.0  0.0 | M y18: passed 0, lines 18-19 -0.01 - g0 -0.01 = +0.00 ?  ||  - [sorted: no prediction]
+   2051 0x10101 survival             f 16 g 3           -  ||  line  360.7 first  7.1 reuse-miss 0.41 passed  0.0  0.0 | M y19: passed 0, lines 19-20 +0.64 - g0 +0.05 = +0.59 MISS  ||  -  ||  line  356.2 first  7.1 reuse-miss 0.31 passed  0.0  0.0 | M y19: passed 0, lines 19-20 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   2052 0x10101 survival             f 16 g 4           -  ||  line  362.4 first  7.1 reuse-miss 0.41 passed  0.0  0.0 | M y20: passed 0, lines 20-21 -1.30 - g0 -0.21 = -1.10 ?  ||  -  ||  line  357.9 first  7.1 reuse-miss 0.31 passed  0.0  0.0 | M y20: passed 0, lines 20-21 -0.01 - g0 +0.25 = -0.26 ?  ||  - [sorted: no prediction]
+   2053 0x10101 survival             f 16 g 6           -  ||  line  366.8 first  7.2 reuse-miss 0.43 passed  0.0  0.0 | M y22: passed 0, lines 22-23 +1.62 - g0 +0.31 = +1.32 MISS  ||  -  ||  line  361.1 first  7.2 reuse-miss 0.31 passed  0.0  0.0 | M y22: passed 0, lines 22-23 +0.25 - g0 +0.25 = +0.00 ?  ||  - [sorted: no prediction]
+   2067 0x10101 line extent          1x2 new k  8       -  ||  line  204.0 first  4.0 reuse-miss 0.25 passed  0.0  0.0  0.0  0.0  ||  -  ||  line  199.7 first  4.0 reuse-miss 0.16 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2068 0x10101 line extent          1x2 new k 12       -  ||  line  293.2 first  6.0 reuse-miss 0.11 passed  0.0  0.0  0.0  0.0  ||  -  ||  line  304.0 first  6.0 reuse-miss 0.33 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2069 0x10101 line extent          1x2 new k 15       -  ||  line  360.0 first  7.5 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  -  ||  line  379.3 first  7.5 reuse-miss 0.40 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2070 0x10101 line extent          1x2 new k 18       -  ||  line  434.7 first  9.0 reuse-miss 0.06 passed  0.0  0.0  0.0  0.0  ||  -  ||  line  454.9 first  9.0 reuse-miss 0.48 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2071 0x10101 line extent          1x2 new k 24       -  ||  line  596.9 first 12.0 reuse-miss 0.44 passed  0.0  0.0  0.0  0.0  ||  -  ||  line  607.4 first 12.0 reuse-miss 0.65 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2072 0x10101 line extent          bbox+1 new k 15    -  ||  line  734.5 first 15.0 reuse-miss 0.30 passed  0.0  0.0  ||  -  ||  line  743.1 first 15.0 reuse-miss 0.48 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2073 0x10101 line extent          bbox+1 new k 24    -  ||  line 1176.1 first 24.0 reuse-miss 0.50 passed  0.0  0.0  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  ||  - [sorted: no prediction]
+   2074 0x10101 line extent          cols 1x16 k 14     -  ||  line   99.2 first  0.5 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  -  ||  line   83.9 first  0.5 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2075 0x10101 line extent          cols 1x16 k 15     -  ||  line  102.5 first  0.5 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  -  ||  line   91.7 first  0.5 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2081 0x10101 line extent          cols 1x4, W H last k  8 -  ||  line  139.2 first  2.0 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  -  ||  line  124.8 first  2.0 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2082 0x10101 line extent          cols 1x4, W H last k 12 -  ||  line  172.0 first  3.0 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  -  ||  line  177.5 first  3.0 reuse-miss 0.00 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2084 0x10101 replacement          nWHf 1x2 s 18 k  8 per 1 -  ||  line 1080.3 first 22.0 reuse-miss 0.51 passed  0.0  0.0  0.0  0.0  ||  -  ||  line 1087.7 first 22.0 reuse-miss 0.66 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2085 0x10101 replacement          nWHf-stag 1x2 s 24 k  6 per 2 -  ||  line 1344.1 first 27.5 reuse-miss 0.50 passed  0.0  0.0  0.0  0.0  ||  -  ||  line 1350.8 first 27.5 reuse-miss 0.64 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2086 0x10101 replacement          nWHf-stag 1x2 s 17 k 12 per 1 -  ||  line 1128.3 first 23.0 reuse-miss 0.51 passed  0.0  0.0  0.0  0.0  ||  -  ||  line 1135.3 first 23.0 reuse-miss 0.65 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2087 0x10101 replacement          nWHf-stag 1x2 s 17 k 12 per 2 -  ||  line 1152.3 first 23.5 reuse-miss 0.51 passed  0.0  0.0  0.0  0.0  ||  -  ||  line 1158.7 first 23.5 reuse-miss 0.64 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2088 0x10101 replacement          nWHf 1x2 s 18 k 12 per 1 -  ||  line 1176.1 first 24.0 reuse-miss 0.50 passed  0.0  0.0  0.0  0.0  ||  -  ||  line 1183.5 first 24.0 reuse-miss 0.66 passed  0.0  0.0  0.0  0.0  ||  - [sorted: no prediction]
+   2089 0x10101 replacement          WHnf 1x2 s 18 k  6 per 1 -  ||  line 1032.8 first 21.0 reuse-miss 0.52 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2090 0x10101 replacement          WHnf 1x2 s 24 k  4 per 2 -  ||  line 1299.2 first 26.5 reuse-miss 0.57 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2091 0x10101 replacement          WHnf-stag 1x2 s 16 k  6 per 1 -  ||  line  933.2 first 19.0 reuse-miss 0.44 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2092 0x10101 replacement          WHnf 1x2 s 17 k  6 per 2 -  ||  line 1005.0 first 20.5 reuse-miss 0.44 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2093 0x10101 replacement          WHnf 1x2 s 18 k  2 per 1 -  ||  line  933.5 first 19.0 reuse-miss 0.45 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2094 0x10101 replacement          WHnf 1x2 s 18 k  4 per 1 -  ||  line  980.9 first 20.0 reuse-miss 0.43 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2095 0x10101 replacement          WHnf 1x2 s 17 k  2 per 2 -  ||  line  907.3 first 18.5 reuse-miss 0.40 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2096 0x10101 replacement          WHnf 1x2 s 17 k  4 per 2 -  ||  line  955.8 first 19.5 reuse-miss 0.41 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2097 0x10101 replacement          nWHf 1x2 s 17 k  8 per 2 -  ||  line 1051.1 first 21.5 reuse-miss 0.40 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2098 0x10101 replacement          nWHf 1x2 s 17 k 12 per 2 -  ||  line 1152.1 first 23.5 reuse-miss 0.50 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2099 0x10101 replacement          WHnf-stag 1x2 s 16 k  2 per 1 -  ||  line  833.7 first 17.0 reuse-miss 0.37 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2100 0x10101 replacement          WHnf-stag 1x2 s 16 k  4 per 1 -  ||  line  884.6 first 18.0 reuse-miss 0.43 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2101 0x10101 replacement          nWHf-stag 1x2 s 16 k  8 per 1 -  ||  line  979.8 first 20.0 reuse-miss 0.41 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2102 0x10101 replacement          nWHf-stag 1x2 s 16 k 10 per 1 -  ||  line 1032.6 first 21.0 reuse-miss 0.51 passed  0.0  1.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2103 0x10101 replacement          WHnf-stag 1x2 s 24 k  2 per 2 -  ||  line 1245.3 first 25.5 reuse-miss 0.44 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2104 0x10101 replacement          WHnf-stag 1x2 s 24 k  4 per 2 -  ||  line 1297.1 first 26.5 reuse-miss 0.52 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2105 0x10101 replacement          WHnf-stag 1x2 s 17 k  2 per 1 -  ||  line  884.1 first 18.0 reuse-miss 0.42 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2106 0x10101 replacement          WHnf-stag 1x2 s 17 k  4 per 1 -  ||  line  929.6 first 19.0 reuse-miss 0.37 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2107 0x10101 replacement          WHnf-stag 1x2 s 17 k  2 per 2 -  ||  line  907.4 first 18.5 reuse-miss 0.40 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2108 0x10101 replacement          WHnf-stag 1x2 s 17 k  4 per 2 -  ||  line  954.6 first 19.5 reuse-miss 0.39 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2109 0x10101 replacement          WHnf 1x2 s 18 k  8 per 1 -  ||  line 1083.7 first 22.0 reuse-miss 0.58 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2110 0x10101 replacement          WHnf 1x2 s 18 k 12 per 1 -  ||  line 1176.9 first 24.0 reuse-miss 0.52 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2111 0x10101 replacement          WHnf 1x2 s 17 k  8 per 2 -  ||  line 1056.5 first 21.5 reuse-miss 0.51 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2112 0x10101 replacement          WHnf 1x2 s 17 k 12 per 2 -  ||  line 1153.0 first 23.5 reuse-miss 0.52 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2113 0x10101 replacement          WHnf-stag 1x2 s 16 k  8 per 1 -  ||  line  981.3 first 20.0 reuse-miss 0.44 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2114 0x10101 replacement          WHnf-stag 1x2 s 16 k 10 per 1 -  ||  line 1033.1 first 21.0 reuse-miss 0.52 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2115 0x10101 replacement          WHnf-stag 1x2 s 24 k  6 per 2 -  ||  line 1344.3 first 27.5 reuse-miss 0.51 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2116 0x10101 replacement          WHnf-stag 1x2 s 17 k 12 per 1 -  ||  line 1128.6 first 23.0 reuse-miss 0.51 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
+   2117 0x10101 replacement          WHnf-stag 1x2 s 17 k 12 per 2 -  ||  line 1153.0 first 23.5 reuse-miss 0.52 passed  0.0  0.0  0.0  0.0  ||  -  ||  -  ||  - [sorted: no prediction]
 
 E. Part 3, family 7 (sort off): k columns 1 x h from line y0, W over the rest. Clocks a line (in misses, 48) over the
    columns' re-use lines y0 + 1 .. y0 + h - 1 (line starts; lines 1 .. 31), against 'hit' = the runs' bound
    (32 + 12 (k + 1) + 24) / 48 and 'miss' = k (every column misses a line). kept = (miss - line) / (miss - hit),
    1 every column re-used without a miss, 0 none. E-BOTTOM: kept iff the column reaches the tile's last line (31).
+    118 1x32 from  0 k 12    ends 31  E-BOTTOM kept  -  ||  lines  1-31:  3.23 misses a line (hit 4.42, miss 12) kept  1.16  ||  -  ||  -  ||  -
+    119 1x31 from  0 k 12    ends 30  E-BOTTOM miss  -  ||  lines  1-30: 11.88 misses a line (hit 4.42, miss 12) kept  0.02  ||  -  ||  -  ||  -
+    120 1x31 from  1 k 12    ends 31  E-BOTTOM kept  -  ||  lines  2-31:  3.22 misses a line (hit 4.42, miss 12) kept  1.16  ||  -  ||  -  ||  -
+    121 1x30 from  0 k 12    ends 29  E-BOTTOM miss  -  ||  lines  1-29: 11.88 misses a line (hit 4.42, miss 12) kept  0.02  ||  -  ||  -  ||  -
+    122 1x30 from  2 k 12    ends 31  E-BOTTOM kept  -  ||  lines  3-31:  3.24 misses a line (hit 4.42, miss 12) kept  1.16  ||  -  ||  -  ||  -
+    123 1x16 from  0 k 12    ends 15  E-BOTTOM miss  -  ||  lines  1-15: 11.76 misses a line (hit 4.42, miss 12) kept  0.03  ||  -  ||  -  ||  -
+    124 1x16 from 16 k 12    ends 31  E-BOTTOM kept  -  ||  lines 17-31:  3.60 misses a line (hit 4.42, miss 12) kept  1.11  ||  -  ||  -  ||  -
+    125 1x16 from  8 k 12    ends 23  E-BOTTOM miss  -  ||  lines  9-23: 12.02 misses a line (hit 4.42, miss 12) kept -0.00  ||  -  ||  -  ||  -
+    126 1x15 from 16 k 12    ends 30  E-BOTTOM miss  -  ||  lines 17-30: 12.03 misses a line (hit 4.42, miss 12) kept -0.00  ||  -  ||  -  ||  -
+    127 1x8 from 24 k 12     ends 31  E-BOTTOM kept  -  ||  lines 25-31:  3.70 misses a line (hit 4.42, miss 12) kept  1.09  ||  -  ||  -  ||  -
+    128 1x8 from 23 k 12     ends 30  E-BOTTOM miss  -  ||  lines 24-30: 12.28 misses a line (hit 4.42, miss 12) kept -0.04  ||  -  ||  -  ||  -
+    129 1x4 from 28 k 12     ends 31  E-BOTTOM kept  -  ||  lines 29-31:  5.16 misses a line (hit 4.42, miss 12) kept  0.90  ||  -  ||  -  ||  -
+    130 1x20 from 12 k 12    ends 31  E-BOTTOM kept  -  ||  lines 13-31:  3.54 misses a line (hit 4.42, miss 12) kept  1.12  ||  -  ||  -  ||  -
+    131 1x24 from  0 k 12    ends 23  E-BOTTOM miss  -  ||  lines  1-23: 11.83 misses a line (hit 4.42, miss 12) kept  0.02  ||  -  ||  -  ||  -
+    132 1x24 from  8 k 12    ends 31  E-BOTTOM kept  -  ||  lines  9-31:  3.45 misses a line (hit 4.42, miss 12) kept  1.13  ||  -  ||  -  ||  -
 
 F. Family 6, the store's replacement among unpinned entries (sort off). Six structures (s, c, stagger): a
    k-calibration series (c, W H first), probes (p, new ones first) and their matched layouts (m, W H first, the
@@ -787,49 +822,57 @@ P. Pixels by the order (family 4), lines 2-30: what W(y) read, as (line offset):
      79 0       v 7 k 20     -  ||  -2 x1 -3 x1 -4 x1 -5 x1 [raw 02 02 02 02 02 02 02 02]  ||  -  ||  +0 x29 [raw 12 1a 22 2a 32 3a 42 4a]  ||  -
      80 0       v 8 k  8     -  ||  none x29 [raw 00 00 00 00 00 00 00 00]  ||  -  ||  none x29 [raw 00 00 00 00 00 00 00 00]  ||  -
      83 0       v 9 k  8     -  ||  W alpha 0 from line 18; H(17) 80; W(16) 80; zeros 14  ||  -  ||  W alpha 0 from line 16; H(17) 80; W(16) 00; zeros 16  ||  -
-   1054 0x101   v 0 k  4     -  ||  -  ||  -  ||  -2:3 x4 -3:3 x4 -4:3 x4 +3:3 x4 [raw 05 05 05 05 05 05 05 05]  ||  -
-   1055 0x101   v 0 k  8     -  ||  -  ||  -  ||  -2:7 x5 -3:7 x5 +0:7 x4 -1:7 x4 [raw 09 09 09 09 09 09 09 09]  ||  -
-   1056 0x101   v 0 k 14     -  ||  -  ||  -  ||  -2:13 x5 -3:13 x4 -4:13 x4 +3:13 x4 [raw 0f 0f 0f 0f 0f ef ef ef]  ||  -
-   1057 0x101   v 0 k 20     -  ||  -  ||  -  ||  -2:19 x6 -3:19 x6 -4:19 x6 +0:19 x6 [raw 15 15 15 b5 b5 b5 b5 b5]  ||  -
-   1058 0x101   v 1 k  4     -  ||  -  ||  -  ||  -2:3 x4 -3:3 x4 -4:3 x4 +3:3 x4 [raw 05 05 05 05 05 05 05 05]  ||  -
-   1059 0x101   v 1 k  8     -  ||  -  ||  -  ||  -2:7 x5 -3:7 x5 +0:7 x4 -1:7 x4 [raw 09 09 09 09 09 09 09 09]  ||  -
-   1060 0x101   v 1 k 14     -  ||  -  ||  -  ||  -2:13 x5 -3:13 x4 -4:13 x4 +3:13 x4 [raw 0f 0f 0f 0f 0f ef ef ef]  ||  -
-   1061 0x101   v 1 k 20     -  ||  -  ||  -  ||  -2:19 x6 -3:19 x6 -4:19 x6 +0:19 x6 [raw 15 15 15 b5 b5 b5 b5 b5]  ||  -
-   1062 0x101   v 2 k  0     -  ||  -  ||  -  ||  calibration 32 of 32 lines  ||  -
-   1063 0x101   v 3 k  8     -  ||  -  ||  -  ||  W alpha 0 from line 24; H(17) 80; W(16) 80; zeros 8  ||  -
-   1064 0x101   v 4 k  8     -  ||  -  ||  -  ||  W alpha 0 from line None; H(17) 80; W(16) 80; zeros 0  ||  -
-   1065 0x101   v 5 k  8     -  ||  -  ||  -  ||  none x29 [raw 00 00 00 00 00 00 00 00]  ||  -
-   1066 0x101   v 6 k  0     -  ||  -  ||  -  ||  calibration 0 of 32 lines  ||  -
-   1076 0x101   v 7 k  4     -  ||  -  ||  -  ||  -2 x2 -3 x2 -4 x2 -5 x2 [raw 02 02 02 02 02 02 02 02]  ||  -
-   1077 0x101   v 7 k  8     -  ||  -  ||  -  ||  -2 x3 -3 x3 -4 x3 -5 x3 [raw 02 02 02 02 02 02 02 02]  ||  -
-   1078 0x101   v 7 k 14     -  ||  -  ||  -  ||  -2 x5 -3 x4 -4 x4 -5 x4 [raw 02 02 02 02 02 3a 3a 3a]  ||  -
-   1079 0x101   v 7 k 20     -  ||  -  ||  -  ||  -2 x6 -3 x6 -4 x6 +0 x6 [raw 02 02 02 2a 2a 2a 2a 2a]  ||  -
-   1080 0x101   v 8 k  8     -  ||  -  ||  -  ||  none x29 [raw 00 00 00 00 00 00 00 00]  ||  -
-   1083 0x101   v 9 k  8     -  ||  -  ||  -  ||  W alpha 0 from line 24; H(17) 80; W(16) 80; zeros 8  ||  -
-   2054 0x10101 v 0 k  4     -  ||  -  ||  -  ||  -2:3 x4 -3:3 x4 -4:3 x4 +3:3 x4 [raw 05 05 05 05 05 05 05 05]  ||  -
-   2055 0x10101 v 0 k  8     -  ||  -  ||  -  ||  -2:7 x5 -3:7 x5 +0:7 x4 -1:7 x4 [raw 09 09 09 09 09 09 09 09]  ||  -
-   2056 0x10101 v 0 k 14     -  ||  -  ||  -  ||  -2:13 x5 -3:13 x4 -4:13 x4 +3:13 x4 [raw 0f 0f 0f 0f 0f ef ef ef]  ||  -
-   2057 0x10101 v 0 k 20     -  ||  -  ||  -  ||  -2:19 x6 -3:19 x6 -4:19 x6 +0:19 x6 [raw 15 15 15 b5 b5 b5 b5 b5]  ||  -
-   2058 0x10101 v 1 k  4     -  ||  -  ||  -  ||  -2:3 x4 -3:3 x4 -4:3 x4 +3:3 x4 [raw 05 05 05 05 05 05 05 05]  ||  -
-   2059 0x10101 v 1 k  8     -  ||  -  ||  -  ||  -2:7 x5 -3:7 x5 +0:7 x4 -1:7 x4 [raw 09 09 09 09 09 09 09 09]  ||  -
-   2060 0x10101 v 1 k 14     -  ||  -  ||  -  ||  -2:13 x5 -3:13 x4 -4:13 x4 +3:13 x4 [raw 0f 0f 0f 0f 0f ef ef ef]  ||  -
-   2061 0x10101 v 1 k 20     -  ||  -  ||  -  ||  -2:19 x6 -3:19 x6 -4:19 x6 +0:19 x6 [raw 15 15 15 b5 b5 b5 b5 b5]  ||  -
-   2062 0x10101 v 2 k  0     -  ||  -  ||  -  ||  calibration 32 of 32 lines  ||  -
-   2063 0x10101 v 3 k  8     -  ||  -  ||  -  ||  W alpha 0 from line 24; H(17) 80; W(16) 80; zeros 8  ||  -
-   2064 0x10101 v 4 k  8     -  ||  -  ||  -  ||  W alpha 0 from line None; H(17) 80; W(16) 80; zeros 0  ||  -
-   2065 0x10101 v 5 k  8     -  ||  -  ||  -  ||  none x29 [raw 00 00 00 00 00 00 00 00]  ||  -
-   2066 0x10101 v 6 k  0     -  ||  -  ||  -  ||  calibration 0 of 32 lines  ||  -
-   2076 0x10101 v 7 k  4     -  ||  -  ||  -  ||  -2 x2 -3 x2 -4 x2 -5 x2 [raw 02 02 02 02 02 02 02 02]  ||  -
-   2077 0x10101 v 7 k  8     -  ||  -  ||  -  ||  -2 x3 -3 x3 -4 x3 -5 x3 [raw 02 02 02 02 02 02 02 02]  ||  -
-   2078 0x10101 v 7 k 14     -  ||  -  ||  -  ||  -2 x5 -3 x4 -4 x4 -5 x4 [raw 02 02 02 02 02 3a 3a 3a]  ||  -
-   2079 0x10101 v 7 k 20     -  ||  -  ||  -  ||  -2 x6 -3 x6 -4 x6 +0 x6 [raw 02 02 02 2a 2a 2a 2a 2a]  ||  -
-   2080 0x10101 v 8 k  8     -  ||  -  ||  -  ||  none x29 [raw 00 00 00 00 00 00 00 00]  ||  -
-   2083 0x10101 v 9 k  8     -  ||  -  ||  -  ||  W alpha 0 from line 24; H(17) 80; W(16) 80; zeros 8  ||  -
+   1054 0x101   v 0 k  4     -  ||  -2:3 x4 -3:3 x4 -4:3 x4 +3:3 x4 [raw 05 05 05 05 05 05 05 05]  ||  -  ||  -2:3 x4 -3:3 x4 -4:3 x4 +3:3 x4 [raw 05 05 05 05 05 05 05 05]  ||  -
+   1055 0x101   v 0 k  8     -  ||  -2:7 x4 -3:7 x4 -4:7 x4 +3:7 x4 [raw 09 09 09 09 09 09 09 09]  ||  -  ||  -2:7 x5 -3:7 x5 +0:7 x4 -1:7 x4 [raw 09 09 09 09 09 09 09 09]  ||  -
+   1056 0x101   v 0 k 14     -  ||  -2:13 x4 -3:13 x4 -4:13 x4 +3:13 x4 [raw 0f 0f 0f 0f 0f 0f 0f 0f]  ||  -  ||  -2:13 x5 -3:13 x4 -4:13 x4 +3:13 x4 [raw 0f 0f 0f 0f 0f ef ef ef]  ||  -
+   1057 0x101   v 0 k 20     -  ||  -2:19 x4 -3:19 x4 -4:19 x4 +3:19 x4 [raw 15 15 15 15 15 15 15 15]  ||  -  ||  -2:19 x6 -3:19 x6 -4:19 x6 +0:19 x6 [raw 15 15 15 b5 b5 b5 b5 b5]  ||  -
+   1058 0x101   v 1 k  4     -  ||  -2:3 x4 -3:3 x4 -4:3 x4 +3:3 x4 [raw 05 05 05 05 05 05 05 05]  ||  -  ||  -2:3 x4 -3:3 x4 -4:3 x4 +3:3 x4 [raw 05 05 05 05 05 05 05 05]  ||  -
+   1059 0x101   v 1 k  8     -  ||  -2:7 x4 -3:7 x4 -4:7 x4 +3:7 x4 [raw 09 09 09 09 09 09 09 09]  ||  -  ||  -2:7 x5 -3:7 x5 +0:7 x4 -1:7 x4 [raw 09 09 09 09 09 09 09 09]  ||  -
+   1060 0x101   v 1 k 14     -  ||  -2:13 x4 -3:13 x4 -4:13 x4 +3:13 x4 [raw 0f 0f 0f 0f 0f 0f 0f 0f]  ||  -  ||  -2:13 x5 -3:13 x4 -4:13 x4 +3:13 x4 [raw 0f 0f 0f 0f 0f ef ef ef]  ||  -
+   1061 0x101   v 1 k 20     -  ||  -2:19 x4 -3:19 x4 -4:19 x4 +3:19 x4 [raw 15 15 15 15 15 15 15 15]  ||  -  ||  -2:19 x6 -3:19 x6 -4:19 x6 +0:19 x6 [raw 15 15 15 b5 b5 b5 b5 b5]  ||  -
+   1062 0x101   v 2 k  0     -  ||  calibration 32 of 32 lines  ||  -  ||  calibration 32 of 32 lines  ||  -
+   1063 0x101   v 3 k  8     -  ||  W alpha 0 from line 24; H(17) 80; W(16) 80; zeros 8  ||  -  ||  W alpha 0 from line 24; H(17) 80; W(16) 80; zeros 8  ||  -
+   1064 0x101   v 4 k  8     -  ||  W alpha 0 from line None; H(17) 80; W(16) 80; zeros 0  ||  -  ||  W alpha 0 from line None; H(17) 80; W(16) 80; zeros 0  ||  -
+   1065 0x101   v 5 k  8     -  ||  none x29 [raw 00 00 00 00 00 00 00 00]  ||  -  ||  none x29 [raw 00 00 00 00 00 00 00 00]  ||  -
+   1066 0x101   v 6 k  0     -  ||  calibration 0 of 32 lines  ||  -  ||  calibration 0 of 32 lines  ||  -
+   1076 0x101   v 7 k  4     -  ||  -2 x1 -3 x1 -4 x1 -5 x1 [raw 02 02 02 02 02 02 02 02]  ||  -  ||  -2 x2 -3 x2 -4 x2 -5 x2 [raw 02 02 02 02 02 02 02 02]  ||  -
+   1077 0x101   v 7 k  8     -  ||  -2 x1 -3 x1 -4 x1 -5 x1 [raw 02 02 02 02 02 02 02 02]  ||  -  ||  -2 x3 -3 x3 -4 x3 -5 x3 [raw 02 02 02 02 02 02 02 02]  ||  -
+   1078 0x101   v 7 k 14     -  ||  -2 x1 -3 x1 -4 x1 -5 x1 [raw 02 02 02 02 02 02 02 02]  ||  -  ||  -2 x5 -3 x4 -4 x4 -5 x4 [raw 02 02 02 02 02 3a 3a 3a]  ||  -
+   1079 0x101   v 7 k 20     -  ||  -2 x1 -3 x1 -4 x1 -5 x1 [raw 02 02 02 02 02 02 02 02]  ||  -  ||  -2 x6 -3 x6 -4 x6 +0 x6 [raw 02 02 02 2a 2a 2a 2a 2a]  ||  -
+   1080 0x101   v 8 k  8     -  ||  none x29 [raw 00 00 00 00 00 00 00 00]  ||  -  ||  none x29 [raw 00 00 00 00 00 00 00 00]  ||  -
+   1083 0x101   v 9 k  8     -  ||  W alpha 0 from line 24; H(17) 80; W(16) 80; zeros 8  ||  -  ||  W alpha 0 from line 24; H(17) 80; W(16) 80; zeros 8  ||  -
+   2054 0x10101 v 0 k  4     -  ||  -2:3 x4 -3:3 x4 -4:3 x4 +3:3 x4 [raw 05 05 05 05 05 05 05 05]  ||  -  ||  -2:3 x4 -3:3 x4 -4:3 x4 +3:3 x4 [raw 05 05 05 05 05 05 05 05]  ||  -
+   2055 0x10101 v 0 k  8     -  ||  -2:7 x5 -3:7 x5 +0:7 x4 -1:7 x4 [raw 09 09 09 09 09 09 09 09]  ||  -  ||  -2:7 x5 -3:7 x5 +0:7 x4 -1:7 x4 [raw 09 09 09 09 09 09 09 09]  ||  -
+   2056 0x10101 v 0 k 14     -  ||  -2:13 x5 -3:13 x4 -4:13 x4 +3:13 x4 [raw 0f 0f 0f 0f 0f ef ef ef]  ||  -  ||  -2:13 x5 -3:13 x4 -4:13 x4 +3:13 x4 [raw 0f 0f 0f 0f 0f ef ef ef]  ||  -
+   2057 0x10101 v 0 k 20     -  ||  -2:19 x6 -3:19 x6 -4:19 x6 +0:19 x6 [raw 15 15 15 b5 b5 b5 b5 b5]  ||  -  ||  -2:19 x6 -3:19 x6 -4:19 x6 +0:19 x6 [raw 15 15 15 b5 b5 b5 b5 b5]  ||  -
+   2058 0x10101 v 1 k  4     -  ||  -2:3 x4 -3:3 x4 -4:3 x4 +3:3 x4 [raw 05 05 05 05 05 05 05 05]  ||  -  ||  -2:3 x4 -3:3 x4 -4:3 x4 +3:3 x4 [raw 05 05 05 05 05 05 05 05]  ||  -
+   2059 0x10101 v 1 k  8     -  ||  -2:7 x5 -3:7 x5 +0:7 x4 -1:7 x4 [raw 09 09 09 09 09 09 09 09]  ||  -  ||  -2:7 x5 -3:7 x5 +0:7 x4 -1:7 x4 [raw 09 09 09 09 09 09 09 09]  ||  -
+   2060 0x10101 v 1 k 14     -  ||  -2:13 x5 -3:13 x4 -4:13 x4 +3:13 x4 [raw 0f 0f 0f 0f 0f ef ef ef]  ||  -  ||  -2:13 x5 -3:13 x4 -4:13 x4 +3:13 x4 [raw 0f 0f 0f 0f 0f ef ef ef]  ||  -
+   2061 0x10101 v 1 k 20     -  ||  -2:19 x6 -3:19 x6 -4:19 x6 +0:19 x6 [raw 15 15 15 b5 b5 b5 b5 b5]  ||  -  ||  -2:19 x6 -3:19 x6 -4:19 x6 +0:19 x6 [raw 15 15 15 b5 b5 b5 b5 b5]  ||  -
+   2062 0x10101 v 2 k  0     -  ||  calibration 32 of 32 lines  ||  -  ||  calibration 32 of 32 lines  ||  -
+   2063 0x10101 v 3 k  8     -  ||  W alpha 0 from line 24; H(17) 80; W(16) 80; zeros 8  ||  -  ||  W alpha 0 from line 24; H(17) 80; W(16) 80; zeros 8  ||  -
+   2064 0x10101 v 4 k  8     -  ||  W alpha 0 from line None; H(17) 80; W(16) 80; zeros 0  ||  -  ||  W alpha 0 from line None; H(17) 80; W(16) 80; zeros 0  ||  -
+   2065 0x10101 v 5 k  8     -  ||  none x29 [raw 00 00 00 00 00 00 00 00]  ||  -  ||  none x29 [raw 00 00 00 00 00 00 00 00]  ||  -
+   2066 0x10101 v 6 k  0     -  ||  calibration 0 of 32 lines  ||  -  ||  calibration 0 of 32 lines  ||  -
+   2076 0x10101 v 7 k  4     -  ||  -2 x2 -3 x2 -4 x2 -5 x2 [raw 02 02 02 02 02 02 02 02]  ||  -  ||  -2 x2 -3 x2 -4 x2 -5 x2 [raw 02 02 02 02 02 02 02 02]  ||  -
+   2077 0x10101 v 7 k  8     -  ||  -2 x3 -3 x3 -4 x3 -5 x3 [raw 02 02 02 02 02 02 02 02]  ||  -  ||  -2 x3 -3 x3 -4 x3 -5 x3 [raw 02 02 02 02 02 02 02 02]  ||  -
+   2078 0x10101 v 7 k 14     -  ||  -2 x5 -3 x4 -4 x4 -5 x4 [raw 02 02 02 02 02 3a 3a 3a]  ||  -  ||  -2 x5 -3 x4 -4 x4 -5 x4 [raw 02 02 02 02 02 3a 3a 3a]  ||  -
+   2079 0x10101 v 7 k 20     -  ||  -2 x6 -3 x6 -4 x6 +0 x6 [raw 02 02 02 2a 2a 2a 2a 2a]  ||  -  ||  -2 x6 -3 x6 -4 x6 +0 x6 [raw 02 02 02 2a 2a 2a 2a 2a]  ||  -
+   2080 0x10101 v 8 k  8     -  ||  none x29 [raw 00 00 00 00 00 00 00 00]  ||  -  ||  none x29 [raw 00 00 00 00 00 00 00 00]  ||  -
+   2083 0x10101 v 9 k  8     -  ||  W alpha 0 from line 24; H(17) 80; W(16) 80; zeros 8  ||  -  ||  W alpha 0 from line 24; H(17) 80; W(16) 80; zeros 8  ||  -
    pairs (v 0 fine + v 7 coarse):
      log 1 cfg 0       k  4: -2:3 x1 -3:3 x1 -4:3 x1 -5:3 x1  agree 29/29;  absolute: line 0:3 x29
      log 1 cfg 0       k  8: -2:7 x1 -3:7 x1 -4:7 x1 -5:7 x1  agree 29/29;  absolute: line 0:7 x29
      log 1 cfg 0       k 14: -2:13 x1 -3:13 x1 -4:13 x1 -5:13 x1  agree 29/29;  absolute: line 0:13 x29
      log 1 cfg 0       k 20: -2:19 x1 -3:19 x1 -4:19 x1 -5:19 x1  agree 29/29;  absolute: line 0:19 x29
+     log 1 cfg 0x101   k  4: -2:3 x1 -3:3 x1 -4:3 x1 -5:3 x1  agree 29/29;  absolute: line 0:3 x29
+     log 1 cfg 0x101   k  8: -2:7 x1 -3:7 x1 -4:7 x1 -5:7 x1  agree 29/29;  absolute: line 0:7 x29
+     log 1 cfg 0x101   k 14: -2:13 x1 -3:13 x1 -4:13 x1 -5:13 x1  agree 29/29;  absolute: line 0:13 x29
+     log 1 cfg 0x101   k 20: -2:19 x1 -3:19 x1 -4:19 x1 -5:19 x1  agree 29/29;  absolute: line 0:19 x29
+     log 1 cfg 0x10101 k  4: -2:3 x2 -3:3 x2 -4:3 x2 -5:3 x2  agree 29/29;  absolute: line 0:3 x21 line 23:3 x8
+     log 1 cfg 0x10101 k  8: -2:7 x3 -3:7 x3 -4:7 x3 -5:7 x3  agree 29/29;  absolute: line 12:7 x12 line 0:7 x10 line 24:7 x7
+     log 1 cfg 0x10101 k 14: -2:13 x5 -3:13 x4 -4:13 x4 -5:13 x4  agree 29/29;  absolute: line 7:13 x7 line 14:13 x7 line 21:13 x7 line 0:13 x5
+     log 1 cfg 0x10101 k 20: -2:19 x6 -3:19 x6 -4:19 x6 +0:19 x6  agree 29/29;  absolute: line 5:19 x5 line 10:19 x5 line 15:19 x5 line 20:19 x5
      log 3 cfg 0       k  4: -2:3 x8 -3:3 x7 +0:3 x7 -1:3 x7  agree 29/29;  absolute: line 4:3 x4 line 8:3 x4 line 12:3 x4 line 16:3 x4
      log 3 cfg 0       k  8: +0:7 x15 -1:7 x14  agree 29/29;  absolute: line 2:7 x2 line 4:7 x2 line 6:7 x2 line 8:7 x2
      log 3 cfg 0       k 14: +0:13 x15 -1:13 x14  agree 29/29;  absolute: line 2:13 x2 line 4:13 x2 line 6:13 x2 line 8:13 x2
@@ -842,3 +885,123 @@ P. Pixels by the order (family 4), lines 2-30: what W(y) read, as (line offset):
      log 3 cfg 0x10101 k  8: -2:7 x3 -3:7 x3 -4:7 x3 -5:7 x3  agree 29/29;  absolute: line 12:7 x12 line 0:7 x10 line 24:7 x7
      log 3 cfg 0x10101 k 14: -2:13 x5 -3:13 x4 -4:13 x4 -5:13 x4  agree 29/29;  absolute: line 7:13 x7 line 14:13 x7 line 21:13 x7 line 0:13 x5
      log 3 cfg 0x10101 k 20: -2:19 x6 -3:19 x6 -4:19 x6 +0:19 x6  agree 29/29;  absolute: line 5:19 x5 line 10:19 x5 line 15:19 x5 line 20:19 x5
+
+Summary of table H by SPAN_SORT_CFG (re-use misses a line, console / MT4 RTL log 3; sorted columns model-relative):
+scene  description                                  console/RTL re-use misses a line:  sort off | 0x101 | 0x10101
+   0 hot / cold elsewhere pos 0 k  8 per 1          0.01/  1.11 |   0.23/  0.33 |   0.38/  0.33
+   1 hot / cold elsewhere pos 0 k 15 per 1          0.01/  2.12 |   0.01/  0.48 |   0.26/  0.48
+   2 hot / cold elsewhere pos 0 k 24 per 1          0.00/  2.12 |   0.01/  0.66 |   0.51/  0.66
+   3 hot / cold elsewhere pos 1 k  8 per 1         -0.07/  1.11 |   0.22/  0.33 |   0.33/  0.33
+   4 hot / cold elsewhere pos 1 k 12 per 1          0.01/  1.11 |   0.03/  0.42 |   0.23/  0.42
+   5 hot / cold elsewhere pos 1 k 15 per 1          0.07/  2.12 |  -0.15/  0.48 |   0.29/  0.48
+   6 hot / cold elsewhere pos 1 k 18 per 1         -0.02/  2.12 |   0.00/  0.47 |   0.29/  0.47
+   7 hot / cold elsewhere pos 1 k 24 per 1          0.01/  2.12 |   0.02/  0.66 |   0.44/  0.66
+   8 hot / cold elsewhere pos 2 k  8 per 1          0.03/  1.11 |   0.25/  0.33 |   0.36/  0.33
+   9 hot / cold elsewhere pos 2 k 12 per 1          0.09/  1.11 |   0.02/  0.42 |   1.07/  0.42
+  10 hot / cold elsewhere pos 2 k 15 per 1          0.00/  2.12 |   0.01/  0.48 |   0.29/  0.48
+  11 hot / cold elsewhere pos 2 k 18 per 1          0.02/  2.12 |   0.00/  0.51 |   0.35/  0.51
+  12 hot / cold elsewhere pos 2 k 24 per 1          0.01/  2.12 |  -0.77/  0.66 |   0.50/  0.66
+  13 hot / cold elsewhere pos 3 k  8 per 1          0.20/  1.11 |   0.30/  0.33 |   0.38/  0.33
+  14 hot / cold elsewhere pos 3 k 12 per 1          0.23/  1.11 |   0.12/  0.42 |   0.23/  0.42
+  15 hot / cold elsewhere pos 3 k 15 per 1          0.13/  2.12 |   0.02/  0.48 |   0.29/  0.48
+  16 hot / cold elsewhere pos 3 k 18 per 1          0.14/  2.12 |   0.09/  0.54 |   0.37/  0.54
+  17 hot / cold elsewhere pos 3 k 24 per 1          0.14/  2.11 |   0.09/  0.66 |   0.51/  0.66
+  18 hot / cold elsewhere pos 0 k  8 per 2          0.01/  1.11 |   0.23/  0.31 |   0.34/  0.31
+  19 hot / cold elsewhere pos 0 k 12 per 2          0.01/  1.11 |   0.03/  0.38 |   0.22/  0.38
+  20 hot / cold elsewhere pos 0 k 15 per 2          0.02/  1.62 |   0.01/  0.44 |   0.29/  0.44
+  21 hot / cold elsewhere pos 0 k 18 per 2          0.01/  1.62 |   0.02/  0.46 |   0.33/  0.46
+  22 hot / cold elsewhere pos 0 k 24 per 2          0.01/  1.61 |   0.02/  0.63 |   0.51/  0.63
+  23 hot / cold elsewhere pos 0 k  8 per 4          0.01/  0.86 |   0.33/  0.29 |   0.41/  0.29
+  24 hot / cold elsewhere pos 0 k 15 per 4          0.02/  1.37 |   0.02/  0.40 |   0.26/  0.40
+  25 hot / cold elsewhere pos 0 k 24 per 4          0.01/  1.37 |   0.02/  0.64 |   0.48/  0.64
+  26 several hot ones     h 4 k  8                  0.01/  2.61 |   0.20/  0.82 |   0.61/  0.82
+  27 several hot ones     h 4 k 11                  0.02/  2.61 |  -0.09/  0.93 |   0.58/  0.93
+  28 several hot ones     h 4 k 12                  0.03/  5.11 |   0.02/  0.98 |   0.69/  0.98
+  29 several hot ones     h 4 k 16                  0.06/  5.13 |   0.02/  1.15 |   0.85/  1.15
+  30 several hot ones     h 4 k 20                  0.05/  5.12 |   0.03/  1.30 |   0.98/  1.30
+  31 several hot ones     h 8 k  4                  0.00/  4.62 |   0.00/  1.12 |   0.68/  1.12
+  32 several hot ones     h 8 k  7                 -0.03/  4.62 |   0.00/  1.43 |   0.93/  1.43
+  33 several hot ones     h 8 k  8                  0.05/  9.13 |   0.05/  1.53 |   0.98/  1.53
+  34 several hot ones     h 8 k 12                  0.02/  9.13 |   0.07/  1.88 |   1.44/  1.88
+  35 several hot ones     h 8 k 16                  0.05/  9.13 |   0.21/  2.21 |   1.83/  2.21
+  36 survival             f  1 g 0                  0.05/  0.81 |   0.22/  0.33 |   0.37/  0.33
+  37 survival             f  1 g 1                 -0.01/  0.88 |   0.27/  0.33 |   0.37/  0.33
+  38 survival             f  1 g 2                  0.06/  0.79 |   0.29/  0.32 |   0.38/  0.32
+  39 survival             f  1 g 3                  0.09/  0.85 |   0.28/  0.32 |   0.38/  0.32
+  40 survival             f  1 g 4                  0.01/  0.79 |   0.28/  0.33 |   0.43/  0.33
+  41 survival             f  1 g 6                  0.03/  0.80 |   0.26/  0.33 |   0.39/  0.33
+  42 survival             f  4 g 0                  0.01/  0.81 |   0.21/  0.33 |   0.42/  0.33
+  43 survival             f  4 g 1                  0.01/  0.87 |   0.30/  0.32 |   0.33/  0.32
+  44 survival             f  4 g 2                  0.01/  0.79 |   0.29/  0.32 |   0.39/  0.32
+  45 survival             f  4 g 3                  0.01/  0.84 |   0.26/  0.32 |   0.41/  0.32
+  46 survival             f  4 g 4                  0.01/  0.78 |   0.29/  0.33 |   0.39/  0.33
+  47 survival             f  4 g 6                  0.02/  0.80 |   0.26/  0.34 |   0.38/  0.34
+  48 survival             f 16 g 0                  0.02/  0.81 |   0.26/  0.33 |   0.41/  0.33
+  49 survival             f 16 g 1                  0.01/  0.87 |   0.27/  0.32 |   0.36/  0.32
+  50 survival             f 16 g 2                  0.01/  0.82 |   0.31/  0.32 |   0.41/  0.32
+  51 survival             f 16 g 3                  0.01/  0.84 |   0.27/  0.31 |   0.41/  0.31
+  52 survival             f 16 g 4                  0.01/  0.81 |   0.27/  0.31 |   0.41/  0.31
+  53 survival             f 16 g 6                  0.06/  0.83 |   0.26/  0.31 |   0.43/  0.31
+  67 line extent          1x2 new k  8              4.01/  0.63 |   0.15/  0.16 |   0.25/  0.16
+  68 line extent          1x2 new k 12              6.01/  0.65 |  -0.06/  0.33 |   0.11/  0.33
+  69 line extent          1x2 new k 15              7.46/  9.63 |  -0.09/  0.40 |   0.00/  0.40
+  70 line extent          1x2 new k 18              8.94/ 11.14 |  -0.14/  0.48 |   0.06/  0.48
+  71 line extent          1x2 new k 24             12.01/ 14.13 |  -0.06/  0.65 |   0.44/  0.65
+  72 line extent          bbox+1 new k 15           0.00/  2.12 |  -0.82/  0.48 |   0.30/  0.48
+  73 line extent          bbox+1 new k 24          -0.23/  2.12 |   0.01/  0.66 |   0.50/  0.66
+  74 line extent          cols 1x16 k 14            8.69/  0.00 |   0.00/  0.00 |   0.00/  0.00
+  75 line extent          cols 1x16 k 15            9.24/  0.00 |   0.00/  0.00 |   0.00/  0.00
+  81 line extent          cols 1x4, W H last k  8   6.00/  0.00 |   0.00/  0.00 |   0.00/  0.00
+  82 line extent          cols 1x4, W H last k 12   8.73/  0.00 |   0.00/  0.00 |   0.00/  0.00
+  84 replacement          nWHf 1x2 s 18 k  8 per    4.07/  6.13 |   0.10/  0.66 |   0.51/  0.66
+  85 replacement          nWHf-stag 1x2 s 24 k  6   3.08/  4.63 |   0.08/  0.64 |   0.50/  0.64
+  86 replacement          nWHf-stag 1x2 s 17 k 12   6.09/  8.13 |   0.09/  0.65 |   0.51/  0.65
+  87 replacement          nWHf-stag 1x2 s 17 k 12   6.09/  7.62 |   0.09/  0.64 |   0.51/  0.64
+  88 replacement          nWHf 1x2 s 18 k 12 per    6.07/  8.13 |   0.10/  0.66 |   0.50/  0.66
+  89 replacement          WHnf 1x2 s 18 k  6 per    3.15/     - |   0.10/     - |   0.52/     -
+  90 replacement          WHnf 1x2 s 24 k  4 per    2.11/     - |   0.10/     - |   0.57/     -
+  91 replacement          WHnf-stag 1x2 s 16 k  6   3.15/     - |   0.06/     - |   0.44/     -
+  92 replacement          WHnf 1x2 s 17 k  6 per    3.12/     - |   0.08/     - |   0.44/     -
+  93 replacement          WHnf 1x2 s 18 k  2 per    1.14/     - |   0.16/     - |   0.45/     -
+  94 replacement          WHnf 1x2 s 18 k  4 per    2.23/     - |   0.17/     - |   0.43/     -
+  95 replacement          WHnf 1x2 s 17 k  2 per    1.15/     - |   0.13/     - |   0.40/     -
+  96 replacement          WHnf 1x2 s 17 k  4 per    2.10/     - |   0.12/     - |   0.41/     -
+  97 replacement          nWHf 1x2 s 17 k  8 per    4.07/     - |   0.10/     - |   0.40/     -
+  98 replacement          nWHf 1x2 s 17 k 12 per    6.11/     - |   0.08/     - |   0.50/     -
+  99 replacement          WHnf-stag 1x2 s 16 k  2   1.14/     - |   0.11/     - |   0.37/     -
+ 100 replacement          WHnf-stag 1x2 s 16 k  4   2.00/     - |   0.15/     - |   0.43/     -
+ 101 replacement          nWHf-stag 1x2 s 16 k  8   4.07/     - |   0.09/     - |   0.41/     -
+ 102 replacement          nWHf-stag 1x2 s 16 k 10   5.08/     - |   0.09/     - |   0.51/     -
+ 103 replacement          WHnf-stag 1x2 s 24 k  2   1.07/     - |   0.08/     - |   0.44/     -
+ 104 replacement          WHnf-stag 1x2 s 24 k  4   2.12/     - |   0.10/     - |   0.52/     -
+ 105 replacement          WHnf-stag 1x2 s 17 k  2   1.14/     - |   0.14/     - |   0.42/     -
+ 106 replacement          WHnf-stag 1x2 s 17 k  4   2.14/     - |   0.17/     - |   0.37/     -
+ 107 replacement          WHnf-stag 1x2 s 17 k  2   1.11/     - |   0.12/     - |   0.40/     -
+ 108 replacement          WHnf-stag 1x2 s 17 k  4   2.11/     - |   0.18/     - |   0.39/     -
+ 109 replacement          WHnf 1x2 s 18 k  8 per    4.15/     - |   0.08/     - |   0.58/     -
+ 110 replacement          WHnf 1x2 s 18 k 12 per    6.14/     - |   0.10/     - |   0.52/     -
+ 111 replacement          WHnf 1x2 s 17 k  8 per    4.11/     - |   0.10/     - |   0.51/     -
+ 112 replacement          WHnf 1x2 s 17 k 12 per    6.10/     - |   0.09/     - |   0.52/     -
+ 113 replacement          WHnf-stag 1x2 s 16 k  8   4.19/     - |   0.10/     - |   0.44/     -
+ 114 replacement          WHnf-stag 1x2 s 16 k 10   5.18/     - |   0.07/     - |   0.52/     -
+ 115 replacement          WHnf-stag 1x2 s 24 k  6   3.11/     - |   0.09/     - |   0.51/     -
+ 116 replacement          WHnf-stag 1x2 s 17 k 12   6.17/     - |   0.08/     - |   0.51/     -
+ 117 replacement          WHnf-stag 1x2 s 17 k 12   6.11/     - |  -0.02/     - |   0.52/     -
+ 133 several hot ones     h 12 k  0                 0.00/     - |               |              
+ 134 several hot ones     h 14 k  0                 0.00/     - |               |              
+ 135 several hot ones     h 15 k  0                 0.00/     - |               |              
+ 136 several hot ones     h 16 k  0                17.01/     - |               |              
+ 137 several hot ones     h 17 k  0                17.94/     - |               |              
+ 138 several hot ones     h 18 k  0                18.95/     - |               |              
+ 139 several hot ones     h 20 k  0                21.00/     - |               |              
+ 140 several hot ones     h 24 k  0                25.02/     - |               |              
+ 141 several hot ones     h 28 k  0                29.00/     - |               |              
+ 142 several hot ones     h 12 k  2                 0.00/     - |               |              
+ 143 several hot ones     h 14 k  2                 0.00/     - |               |              
+ 144 several hot ones     h 15 k  2                 0.00/     - |               |              
+ 145 several hot ones     h 16 k  2                17.02/     - |               |              
+ 146 several hot ones     h 17 k  2                18.03/     - |               |              
+ 147 several hot ones     h 18 k  2                19.02/     - |               |              
+ 148 several hot ones     h 20 k  2                21.01/     - |               |              
+ 149 several hot ones     h 24 k  2                25.02/     - |               |              
+ 150 several hot ones     h 28 k  2                29.01/     - |               |              

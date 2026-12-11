@@ -1188,8 +1188,20 @@ scenes, 0 bad; SPAN_SORT_CFG written only as 0, 0x101 and 0x10101). Tables in [t
   | run55 | 0x101, ids 1084-1117 | 34 | 148 s (timeout) | uploaded, **never started** (the console no longer answered dc-load; it still answered ping) |
 
   run55 should not have been sent: the runs were chained and the chain did not stop on run54's timeout. Console work
-  stopped there; the console needs a power cycle. Not measured: 0x101 from id 1016, all of 0x10101, and part 3.
-  Both stops (run49 by the restart, run54) came while the console was printing readback rows, not in a render.
+  stopped there until the owner power-cycled the console. Both stops (run49 by the restart, run54) came while the
+  console was printing readback rows, not in a render.
+
+  After the power cycle (2026-12-11), the rest in small slices, strictly one at a time, each log checked (every O
+  render present, "T end", no host details) before the next upload:
+
+  | run | slice | renders | time | result |
+  |---|---|---|---|---|
+  | run56 | cfg 0, ids 0-5 (liveness: run50's slice again) | 6 | 9 s | complete; not read (run50 stays the reading) |
+  | run57 | cfg 0, ids 118-150 (part 3) | 33 | 9 s | complete |
+  | run58-65 | 0x101, ids 1016-28 / 29-41 / 42-53 / 54-66 / 67-79 / 80-92 / 93-105 / 106-117 | 12-13 each | 8 s each | complete |
+  | run66-74 | 0x10101, ids 2000-12 / 13-25 / 26-38 / 39-51 / 52-64 / 65-77 / 78-90 / 91-103 / 104-117 | 13-14 each | 7-10 s each | complete |
+
+  No stop in 19 runs; every id of part 2 and part 3 is now measured (0x101 ids 1000-1015 from run54).
 
 Look-ahead (table A; sprites set up ahead = N - (DCalcCtrl 1 - 0) / 5, mean over N >= 16; block b, burst u as main.c):
 
@@ -1232,7 +1244,7 @@ again in runs 50-51): **no re-use misses** (-0.07 .. +0.09 a line; H first-left-
 runs at every k up to 24**, as the live store hypotheses predicted (0, ~15). The MT4 RTL reads 1.1-2.1 misses a line and
 passes 0-6 on the same scenes (its every-primitive store and ~k / 2 overtaking, already off on T6).
 
-Part 2, sort off (runs 50-53, complete; table H, F, P; `d19.py run50+run51+run52+run53+run54`):
+Part 2, sort off (runs 50-53, complete; table H, F, P; `d19.py run50+run51+run52+run53+run57+run54+run58+...+run74`):
 
 - **A multi-line primitive is re-used without a miss only when it reaches the tile's last line.** 1x2 sprites miss on
   both their lines (family 5 v 0: re-use misses a line = k / 2 exactly, 4.01 / 6.01 / 7.46 / 8.94 / 12.01 at k 8 / 12 /
@@ -1261,20 +1273,39 @@ Part 2, sort off (runs 50-53, complete; table H, F, P; `d19.py run50+run51+run52
   that refsw3 does not model (polly2-rtl PLAN D18: refsw3 must be fixed too). The stuck alpha (v 3 / v 9, the last new
   one of line 16 with ONE / ZERO): W reads alpha 0 from line 18 on the console (refsw3 from 16), H on line 17 keeps 0x80
   (refsw3 0), 14 zero lines (refsw3 16). The fog reader (v 5 / v 8) reads nothing on both.
-- 0x101, ids 1000-1015 (family 1): 0.01-0.30 re-use misses a line; H / W pass 6.7-14 waiting first-use runs (against
-  order.py's window model: model-relative).
+Part 2, sorted (0x101: run54 ids 1000-1015 + run58-65; 0x10101, the TSP cache bypassed: run66-74; the re-use miss
+counter is model-relative here, the MT4 RTL clocks both configurations alike; summary at the end of tables_d19.txt):
 
-Part 3 (prepared, offline-checked, **not run**: the console stopped first). With part 2's extent rule the review's family
-6 problems no longer decide anything, so part 3 asks the two questions MT4 needs instead, sort off, 33 renders
-(ids 118-150; `-DD19_CFG=0 -DD19_SI0=118`; refsw3-offline: 33 O renders, "T end", empty stderr, `d19.py --check` of
-the own-colour build 33 / 33 scenes, SPAN_SORT_CFG 0 / 0x101 only):
+- **0x101: no re-use misses anywhere** (-0.8 .. +0.33 a line on all 118 scenes): the 1x2 sprites (family 5 v 0, -0.14 ..
+  +0.15), the 1x4 / 1x16 columns (0.00) and family 6 (-0.02 .. +0.18) that thrash sort off all hit once the sorter orders
+  the runs. The MT4 RTL reads 0.00-2.21 on the same scenes (the same in both sorted configurations).
+- **0x10101 (cache bypassed): 0.0-1.83 a line, growing with the hot primitives** (family 2 h 8: 0.68 / 0.93 / 0.98 /
+  1.44 / 1.83 at k 4 / 7 / 8 / 12 / 16, h 4: 0.58-0.98; family 1 0.22-0.51 and 1.07 once; family 6 0.37-0.58): what the
+  store saves with the cache on. The MT4 RTL (0.00-2.21) is close to this column, i.e. it clocks 0x101 like 0x10101.
+- **Pixels: with the cache bypassed the console equals refsw3; with it on it does not.** Family 4 at 0x10101 reads
+  exactly as refsw3 (and the MT4 RTL) at 0x101 / 0x10101: W re-set up periodically (k 8: setters of lines 0 / 12 / 24;
+  k 14: 0 / 7 / 14 / 21; k 20: 5 / 10 / 15 / 20; fine and coarse codes agree 29 / 29). At 0x101 the console reads
+  K-OWN, line 0's setter on all 29 lines, as sort off. So the kept offset colour is the TSP cache's (the store's) copy
+  of W's set-up: refsw3 behaves as if the cache were bypassed (PLAN D18: refsw3 to be fixed). The stuck alpha (v 3 /
+  v 9): 0x101 and 0x10101 both read alpha 0 from line 24, 8 zero lines, H(17) 0x80, W(16) 0x80, the same as refsw3
+  there (sort off differs: console line 18 / 14 zeros, refsw3 16 / 16).
 
-- family 7 (table E): 12 columns 1 x h from line y0, W over the rest, (y0, h) = (0, 32), (0, 31), (1, 31), (0, 30),
-  (2, 30), (0, 16), (16, 16), (8, 16), (16, 15), (24, 8), (23, 8), (28, 4), (12, 20), (0, 24), (8, 24): which extents are
-  kept (E-BOTTOM: kept iff the column reaches line 31; against a rule by height or by start);
-- family 2 with 12-28 hot full-height columns (all kept) and 0 / 2 new ones a line: how many kept entries the store
-  holds and which it evicts beyond that (a cyclic re-use: LRU / FIFO miss on every one past the size, random / tree
-  PLRU part of them).
+Part 3 (run57, sort off, ids 118-150; offline-checked before: refsw3-offline 33 O renders, "T end", empty stderr,
+`d19.py --check` of the own-colour build 33 / 33, SPAN_SORT_CFG 0 / 0x101 only):
+
+- **Family 7 (table E): E-BOTTOM holds on all 15 scenes.** 12 columns 1 x h from line y0 with W over the rest: a column
+  is re-used without a miss iff it reaches line 31, whatever its start or height: (0,32) (1,31) (2,30) (16,16) (24,8)
+  (28,4) (12,20) (8,24) kept 0.90-1.16; (0,31) (0,30) (0,16) (8,16) (16,15) (23,8) (0,24) kept -0.04 .. +0.03 (every
+  column misses every line). A rule by height or by start is refuted (1x4 from 28 kept, 1x31 from 0 not).
+- **Family 2, h 12-28 full-height hot columns + W (all kept): the store holds 16 kept entries, and one more thrashes all
+  of them.** h 12 / 14 / 15 (13 / 15 / 16 kept primitives): 0.00 a line; h 16 / 17 / 18 / 20 / 24 / 28 (17 / 18 / 19 /
+  21 / 25 / 29 kept): 17.01 / 17.94 / 18.95 / 21.00 / 25.02 / 29.00, i.e. every one of them misses on every line. The
+  same with 2 new 1x1s a line (k 2: 0.00 up to h 15, then 17.02 .. 29.01): one-line primitives do not take a kept
+  entry. Replacement: a cyclic re-use of n > 16 misses n of n. Without set-up look-ahead that is LRU / FIFO / NRU
+  (clock) and refutes random (1.9 / 3.7 / 5.9 / 8.9 / 15.3 / 21.4 at n 17 / 18 / 19 / 21 / 25 / 29) and tree PLRU (15.4 /
+  17.8 at n 17 / 18); but in polly2-rtl's store model with ~11 set-ups ahead pinned (agents/mt4/d19 store_model.py,
+  fam6_search.py's 12 settings, 4 seeds for rand) every one of lru / fifo / slru / plru / nru / rand predicts n of n
+  exactly. So the size is pinned (16) and the policy among live entries is not.
 
 ## Not known
 
@@ -1311,6 +1342,7 @@ the own-colour build 33 / 33 scenes, SPAN_SORT_CFG 0 / 0x101 only):
     TEST_DEFS="-DTM_D19 -DTM_D19_PART=2" bash run2.sh timemeas hw=<ip>   # D19 (c): the palette clock scenes (0, 0x101, 0x10101)
     TEST_DEFS="-DTM_D19 -DTM_D19_PART=2 -DD19_CFG=0 -DD19_SI0=84 -DD19_SI1=117" bash run2.sh timemeas hw=<ip>   # one slice
     TEST_DEFS="-DTM_D19 -DTM_D19_PART=2 -DD19_CFG=0 -DD19_SI0=118" bash run2.sh timemeas hw=<ip>   # D19 part 3 (sort off)
+    TEST_DEFS="-DTM_D19 -DTM_D19_PART=2 -DD19_CFG=1 -DD19_SI0=16 -DD19_SI1=28" bash run2.sh timemeas hw=<ip>   # sorted: 10-15 ids a run
     python3 pvr-tests/timemeas/d19.py <console log>[+<slice log>...] [<refsw3-offline log> <p2-offline log> ...]
     python3 pvr-tests/timemeas/d19.py --t6 fit/timemeas_logs/timemeas_run45_setupk2_sort0.log
     python3 pvr-tests/timemeas/span2.py fit/timemeas_logs/timemeas_run44_span2.log
