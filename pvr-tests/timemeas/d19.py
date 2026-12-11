@@ -2,7 +2,8 @@
 """D19 (TM_D19, 2026-12-11): the console probe of polly2-rtl docs/PLAN.md D19 (c) (main.c "D19").
 
     python3 pvr-tests/timemeas/d19.py <log> [<log> ...]          the tables, one column a log (console, refsw3-offline,
-                                                                p2-offline through tm_log.py: the same format)
+                                                                p2-offline through tm_log.py: the same format); a log
+                                                                given as a+b+...: one run's slices read as one log
     python3 pvr-tests/timemeas/d19.py --check <own-colour log>   the geometry: an emission of tm-d19c (TM_D19_OWN) through
                                                                 refsw3-offline, every scene's pixels against scene()
     python3 pvr-tests/timemeas/d19.py --t6 <T6 sort-off log>     the counters of table H applied to T6's sort-off scenes
@@ -47,7 +48,7 @@ import order  # noqa: E402  (the span sorter's window model)
 
 CFG_NAMES = {0: "0", 1: "0x101", 2: "0x10101"}
 FAM_NAMES = {1: "hot / cold elsewhere", 2: "several hot ones", 3: "survival", 4: "pixels", 5: "line extent",
-             6: "replacement"}
+             6: "replacement", 7: "extent"}
 MISS = 48.0            # a miss of the palette format (T6)
 RUN = 12.0             # a run's clocks on a line bound by its runs (T6: 193 for 16 hits a line), and 32 pixels
 
@@ -55,7 +56,9 @@ RUN = 12.0             # a run's clocks on a line bound by its runs (T6: 193 for
 def load(path):
     T, D, O = {}, {}, {}
     cur, cur_rec = None, None
-    for line in open(path, errors="replace"):
+    # a log given as a + b + ... (part 2 run in slices, 2026-12-11): the slices read as one log
+    lines = (ln for q in path.split("+") for ln in open(q, errors="replace"))
+    for line in lines:
         p = line.split()
         if not p:
             continue
@@ -123,6 +126,11 @@ def scene(fam, a, kk, c):
         for y in range(32):
             for k in range(kk):
                 add("C", a + k, y, 1, 1)
+    elif fam == 7:
+        # part 3: k columns 1 x h from line y0 (a = 100 y0 + h) at x 0 .. k - 1, W over the rest
+        for k in range(kk):
+            add("C", k, a // 100, 1, a % 100)
+        add("C", kk, 0, 32 - kk, 32)
     elif fam == 3:
         add("C", 31, 0, 1, 32)
         add("C", 7, 0, 24, 32)
@@ -319,6 +327,8 @@ def fmt_scene(fam, a, kk, c):
         return f"f {a:2d} g {kk}"
     if fam == 5:
         return f"{['1x2 new', 'bbox+1 new', 'cols 1x16', 'cols 1x4, W H last'][a]} k {kk:2d}"
+    if fam == 7:
+        return f"1x{a % 100} from {a // 100:2d} k {kk:2d}"
     if fam == 6:
         return f"{['HfnW', 'WfnH', 'fnWH', 'nWHf', 'nWHf-stag', 'WHnf', 'WHnf-stag'][a // 1000]} 1x{(a // 100) % 10} s {a % 100:2d} k {kk:2d} per {c}"
     return f"v {a} k {kk:2d}"
@@ -333,6 +343,44 @@ def lsq(pts):
     sxx = sum((p[0] - mx) ** 2 for p in pts)
     s = sum((p[0] - mx) * (p[1] - my) for p in pts) / sxx if sxx else float("nan")
     return s, my - s * mx
+
+
+def line_starts(rs, rows):
+    """per line: the clock of its earliest run"""
+    t = [None] * 32
+    for (n, y, x, w) in rs:
+        c = rows[y][x]
+        t[y] = c if t[y] is None else min(t[y], c)
+    return t
+
+
+def table_E(logs):
+    print("E. Part 3, family 7 (sort off): k columns 1 x h from line y0, W over the rest. Clocks a line (in misses, 48) over the")
+    print("   columns' re-use lines y0 + 1 .. y0 + h - 1 (line starts; lines 1 .. 31), against 'hit' = the runs' bound")
+    print("   (32 + 12 (k + 1) + 24) / 48 and 'miss' = k (every column misses a line). kept = (miss - line) / (miss - hit),")
+    print("   1 every column re-used without a miss, 0 none. E-BOTTOM: kept iff the column reaches the tile's last line (31).")
+    ids = sorted({i for _, D, _ in logs for i, d in D.items() if d[0] == 7})
+    for i in ids:
+        row = []
+        fam, a, kk, c = next(D[i] for _, D, _ in logs if i in D)
+        y0, h = a // 100, a % 100
+        for _, D, O in logs:
+            if i not in O:
+                row.append("-")
+                continue
+            rs = runs(tags(scene(fam, a, kk, c)))
+            cpw = clocks(O[i])
+            t = line_starts(rs, O[i]["rows"])
+            lo, hi = max(1, y0 + 1), min(31, y0 + h - 1)
+            if hi - lo < 1:
+                row.append("(one re-use line)")
+                continue
+            line = (t[hi] - t[lo]) * cpw / (hi - lo) / MISS
+            hit = (32 + RUN * (kk + 1) + 24) / MISS
+            kept = (kk - line) / (kk - hit)
+            row.append(f"lines {lo:2d}-{hi:2d}: {line:5.2f} misses a line (hit {hit:4.2f}, miss {kk}) kept {kept:5.2f}")
+        pred = "kept" if y0 + h >= 32 else "miss"
+        print(f"   {i:4d} {fmt_scene(fam, a, kk, c):20s} ends {y0 + h - 1:2d}  E-BOTTOM {pred:4s}  " + "  ||  ".join(row))
 
 
 def table_A(logs):
@@ -932,6 +980,8 @@ if __name__ == "__main__":
     table_S(logs)
     print()
     table_H(logs)
+    print()
+    table_E(logs)
     print()
     table_F(logs)
     print()

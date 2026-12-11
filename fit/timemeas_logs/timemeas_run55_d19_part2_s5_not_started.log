@@ -1,0 +1,14 @@
+Console enabled
+Upload </tmp/pvr_tests/timemeas/build/hw.elf>
+File format is ELF, start address is 0x8c010000
+Section .text, lma 0x8c010000, size 278916
+dcload-ip 2.0.3 using Broadband Adapter (HIT-0400)
+Section .init, lma 0x8c054184, size 54
+Section .fini, lma 0x8c0541bc, size 42
+Section .rodata, lma 0x8c0541e8, size 51112
+Section .eh_frame, lma 0x8c060990, size 452
+Section .ctors, lma 0x8c060bd4, size 8
+Section .dtors, lma 0x8c060bdc, size 8
+Section .data, lma 0x8c060c00, size 11884
+Section .got, lma 0x8c063a6c, size 12
+Transferred 342488 bytes at 13565953.237813 bytes / sec

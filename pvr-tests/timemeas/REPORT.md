@@ -1160,7 +1160,7 @@ Clocks a seen triangle (or sprite), DCalcCtrl 0 / 1:
   with DCalcCtrl) a sprite, which are more than the 40 / 49 / 65 a primitive costs when the TSP runs alone [I: the
   per-primitive hand-over of the pre-sorted path].
 
-### D19 (c): the look-ahead, the sprite cells and hot / cold elsewhere (`TM_D19`, 2026-12-11; part 2 cut off)
+### D19 (c): the look-ahead, the sprite cells, hot / cold elsewhere and the store's extent rule (`TM_D19`, 2026-12-11)
 
 For polly2-rtl's PLAN D19 (c), before MT4 is taken up again: where the ~11 primitives set up ahead live, what the
 sprite table and the DCalcCtrl bursts are made of, and the store's replacement. Both parts were checked first through
@@ -1170,11 +1170,26 @@ scenes, 0 bad; SPAN_SORT_CFG written only as 0, 0x101 and 0x10101). Tables in [t
 
 - **Part 1** (`-DTM_D19 -DTM_D19_PART=1`, log `fit/timemeas_logs/timemeas_run48_d19_part1.log`): 840 renders, 54 s with
   the upload, complete.
-- **Part 2** (`-DTM_D19 -DTM_D19_PART=2`, log `timemeas_run49_d19_part2_incomplete.log`): **the console stopped two
-  seconds in**, printing the readback rows of scene 24 (family 1 pos 0 k 15 per 4, sort off; its render had ended: the
-  O line was printed, rows 0-17 came) and then nothing until dc-tool-ip's 300 s timeout. It still answered ping; no
-  further upload was made (the console is left for a power cycle). Read: family 1 ids 0-23, sort off. Not read:
-  families 2-6, the sorted palette rows, family 4's pixels.
+- **Part 2, first try** (`-DTM_D19 -DTM_D19_PART=2`, log `timemeas_run49_d19_part2_incomplete.log`, kept as the
+  incomplete record): it stopped two seconds in, printing scene 24's rows. **The owner restarted the console by mistake
+  at that moment**, so it was not a hang of scene 24 (scene 24 ran normally in run51).
+- **Part 2 again, in slices** (`D19_CFG` = 0 / 1 / 2 and scene indices `D19_SI0` .. `D19_SI1`; the slices together emit
+  exactly part 2's D / O / R stream, checked through refsw3-offline: identical lines, every slice ending, SPAN_SORT_CFG
+  only 0 / 0x101 / 0x10101). After a power cycle, one run at a time under the console lock:
+
+  | run | slice | renders | time | result |
+  |---|---|---|---|---|
+  | (check) | cfg 0, ids 0-5 | 6 | 8 s | complete (the console answers; log not kept, run50 is the same slice) |
+  | run50 | cfg 0, ids 0-5 | 6 | 8 s | complete |
+  | run51 | cfg 0, ids 6-53 (families 1-3) | 48 | 9 s | complete |
+  | run52 | cfg 0, ids 54-83 (families 4, 5) | 30 | 10 s | complete |
+  | run53 | cfg 0, ids 84-117 (family 6, 4 renders each) | 136 | 13 s | complete |
+  | run54 | 0x101, ids 1000-1083 | 84 | 150 s (timeout) | **stopped** printing scene 1016's rows (row 1), after its render ended; ids 1000-1015 read |
+  | run55 | 0x101, ids 1084-1117 | 34 | 148 s (timeout) | uploaded, **never started** (the console no longer answered dc-load; it still answered ping) |
+
+  run55 should not have been sent: the runs were chained and the chain did not stop on run54's timeout. Console work
+  stopped there; the console needs a power cycle. Not measured: 0x101 from id 1016, all of 0x10101, and part 3.
+  Both stops (run49 by the restart, run54) came while the console was printing readback rows, not in a render.
 
 Look-ahead (table A; sprites set up ahead = N - (DCalcCtrl 1 - 0) / 5, mean over N >= 16; block b, burst u as main.c):
 
@@ -1212,13 +1227,54 @@ Sprite cells (table S, clocks a sprite against the twin; 'cut' = what 8 cheap-sh
 - 0x10101 is within 1-3 clocks of 0x101 (the cache is not the cell's cost). Sort off every multi-line sprite thrashes
   (1x4 153, 1x8 306, as the MT4 RTL's 156 / 312, but also 4x4 132, 2x8 247, 4x8 234 where the RTL reads 42 / 73 / 64).
 
-Family 1, hot / cold with H and W elsewhere (table H, ids 0-23, sort off, k 8-24, per 1 / 2 / 4): **no re-use misses**
-(-0.10 .. +0.08 a line; H first-left-and-last pos 3: 0.16-0.23), and H and W shaded before **14-15 waiting first-use
+Family 1, hot / cold with H and W elsewhere (table H, ids 0-25, sort off, k 8-24, per 1 / 2 / 4; run49's ids 0-23 and
+again in runs 50-51): **no re-use misses** (-0.07 .. +0.09 a line; H first-left-and-last pos 3: 0.13-0.23), and H and W shaded before **14-15 waiting first-use
 runs at every k up to 24**, as the live store hypotheses predicted (0, ~15). The MT4 RTL reads 1.1-2.1 misses a line and
 passes 0-6 on the same scenes (its every-primitive store and ~k / 2 overtaking, already off on T6).
 
-Family 6 (the replacement among live entries) and every other part 2 family were not measured: every replacement
-hypothesis is still open.
+Part 2, sort off (runs 50-53, complete; table H, F, P; `d19.py run50+run51+run52+run53+run54`):
+
+- **A multi-line primitive is re-used without a miss only when it reaches the tile's last line.** 1x2 sprites miss on
+  both their lines (family 5 v 0: re-use misses a line = k / 2 exactly, 4.01 / 6.01 / 7.46 / 8.94 / 12.01 at k 8 / 12 /
+  15 / 18 / 24, every line); 1x4 columns miss on every line (k 8: 6.00 = all 8 a line; k 12: 8.73 of 9); 1x16 columns
+  on lines 0-15 miss on every line (13.6-16.1 misses a line there, k 14 / 15) while the same columns on lines 16-31 hit
+  (3.3-4.5 a line, the runs' bound). Full-height primitives (H, W, family 2's 4 / 8 hot columns, family 3's M) never
+  miss (0.00-0.06). The bounding box alone does not matter (family 5 v 1, 1x1 with the box into the next line: 0.00 /
+  -0.23). The MT4 RTL keeps them all (1x4 / 1x16 0.00 misses).
+- **Family 6** (34 scenes x 4 renders): every scene reads r = 1.00 x (k / 2) + 0.13 (largest residual 0.15): each 1x2
+  first-use costs one more miss, in the k-calibration series, the probes and the matched layouts alike (probe - matched
+  -0.09 .. +0.16). Table F: **all 12 store hypotheses are out** at d <= +24 (short by 0.72-1.17 a scene); with d up to
+  +96 the six `*/nafree` fit at d +46.4 .. +48.8, i.e. the 1x2's second line misses: the hypotheses' common premise
+  (NA: a multi-line primitive is kept across its lines) is refuted for primitives that end inside the tile. The review's
+  P1 (a k >= 8 step mistaken for a policy) does not arise: the readings are one straight line from k 2 to 12, probe =
+  matched. P2 and P3 are moot for these scenes: no 1x2 lives past its first line, so the replacement among live entries
+  is not exercised and none of lru / fifo / slru / plru / nru / rand is placed by them. Repeat spread (max - min of 4)
+  median 0.05, largest 0.39 (id 87).
+- Family 2 (several hot ones, h 4 / 8, k 4-20): 0.00-0.06; H / W and the hot columns pass 14-15 waiting first-use runs.
+  Family 3 (survival): M hits after 7-55 other setups in every scene (passed 7-17 first-use runs: HIT); the MT4 RTL
+  reads 0.8 a line there.
+- **Pixels (family 4): the console reads K-OWN, refsw3 reads K-SHADE.** The reader W (a full-height bump map lit by the
+  kept offset alpha) shows on every line the alpha of the last setter of **line 0** (fine code: -2:k-1, -3:k-1, -4:k-1,
+  +3:k-1 cycling; coarse code: raw 02, absolute line 0 on all 29 lines, at k 4 / 8 / 14 / 20, with H a setter or not);
+  refsw3 (and the order rule of D18) shows the same line's last setter (+0:k-1 on every line, raw 45 65 85 ...). The
+  kept value is what was current when W was set up, kept with W's entry: an order-independent, pixel-visible difference
+  that refsw3 does not model (polly2-rtl PLAN D18: refsw3 must be fixed too). The stuck alpha (v 3 / v 9, the last new
+  one of line 16 with ONE / ZERO): W reads alpha 0 from line 18 on the console (refsw3 from 16), H on line 17 keeps 0x80
+  (refsw3 0), 14 zero lines (refsw3 16). The fog reader (v 5 / v 8) reads nothing on both.
+- 0x101, ids 1000-1015 (family 1): 0.01-0.30 re-use misses a line; H / W pass 6.7-14 waiting first-use runs (against
+  order.py's window model: model-relative).
+
+Part 3 (prepared, offline-checked, **not run**: the console stopped first). With part 2's extent rule the review's family
+6 problems no longer decide anything, so part 3 asks the two questions MT4 needs instead, sort off, 33 renders
+(ids 118-150; `-DD19_CFG=0 -DD19_SI0=118`; refsw3-offline: 33 O renders, "T end", empty stderr, `d19.py --check` of
+the own-colour build 33 / 33 scenes, SPAN_SORT_CFG 0 / 0x101 only):
+
+- family 7 (table E): 12 columns 1 x h from line y0, W over the rest, (y0, h) = (0, 32), (0, 31), (1, 31), (0, 30),
+  (2, 30), (0, 16), (16, 16), (8, 16), (16, 15), (24, 8), (23, 8), (28, 4), (12, 20), (0, 24), (8, 24): which extents are
+  kept (E-BOTTOM: kept iff the column reaches line 31; against a rule by height or by start);
+- family 2 with 12-28 hot full-height columns (all kept) and 0 / 2 new ones a line: how many kept entries the store
+  holds and which it evicts beyond that (a cyclic re-use: LRU / FIFO miss on every one past the size, random / tree
+  PLRU part of them).
 
 ## Not known
 
@@ -1253,7 +1309,9 @@ hypothesis is still open.
     TEST_DEFS="-DTM_SETUPK2" bash run2.sh timemeas hw=<ip>         # T6 as it is
     TEST_DEFS="-DTM_D19 -DTM_D19_PART=1" bash run2.sh timemeas hw=<ip>   # D19 (c): d19a, d19s (SPAN_SORT_CFG set by the program)
     TEST_DEFS="-DTM_D19 -DTM_D19_PART=2" bash run2.sh timemeas hw=<ip>   # D19 (c): the palette clock scenes (0, 0x101, 0x10101)
-    python3 pvr-tests/timemeas/d19.py <console log> [<refsw3-offline log> <p2-offline log> ...]
+    TEST_DEFS="-DTM_D19 -DTM_D19_PART=2 -DD19_CFG=0 -DD19_SI0=84 -DD19_SI1=117" bash run2.sh timemeas hw=<ip>   # one slice
+    TEST_DEFS="-DTM_D19 -DTM_D19_PART=2 -DD19_CFG=0 -DD19_SI0=118" bash run2.sh timemeas hw=<ip>   # D19 part 3 (sort off)
+    python3 pvr-tests/timemeas/d19.py <console log>[+<slice log>...] [<refsw3-offline log> <p2-offline log> ...]
     python3 pvr-tests/timemeas/d19.py --t6 fit/timemeas_logs/timemeas_run45_setupk2_sort0.log
     python3 pvr-tests/timemeas/span2.py fit/timemeas_logs/timemeas_run44_span2.log
     python3 pvr-tests/timemeas/t6.py --table <sort 0 log> <0x101 log>

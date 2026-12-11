@@ -1321,6 +1321,20 @@ static void run_all(void) {
                 /* the probes' matched layouts (W H first, the same k, s, c and stagger; ids 109 .. 117) */
                 { 6, 5218, 8, 1 }, { 6, 5218, 12, 1 }, { 6, 5217, 8, 2 }, { 6, 5217, 12, 2 },
                 { 6, 6216, 8, 1 }, { 6, 6216, 10, 1 }, { 6, 6224, 6, 2 }, { 6, 6217, 12, 1 }, { 6, 6217, 12, 2 },
+                /* part 3 (2026-12-11, ids 118 .. 150, run sort off only: D19_CFG=0 D19_SI0=118): what part 2 found, a
+                   multi-line primitive is re-used without a miss only when it reaches the tile's last line (1x2, 1x4 and
+                   the 1x16 on lines 0-15 miss on every line; H, W, M and the 1x16 on lines 16-31 hit). Family 7 (a =
+                   100 y0 + h, k): k columns 1 x h from line y0 at x 0 .. k - 1, W over x k .. 31 (all lines): which
+                   extents are kept (ending on line 31 or not, start, height). Family 2 with h up to 28 hot full-height
+                   columns (all reaching line 31: kept) and k 0 / 2 new ones a line: how many such live entries the store
+                   keeps and which it evicts when there are more (a cyclic re-use: LRU and FIFO miss on every one) */
+                { 7, 32, 12, 0 }, { 7, 31, 12, 0 }, { 7, 131, 12, 0 }, { 7, 30, 12, 0 }, { 7, 230, 12, 0 },
+                { 7, 16, 12, 0 }, { 7, 1616, 12, 0 }, { 7, 816, 12, 0 }, { 7, 1615, 12, 0 }, { 7, 2408, 12, 0 },
+                { 7, 2308, 12, 0 }, { 7, 2804, 12, 0 }, { 7, 1220, 12, 0 }, { 7, 24, 12, 0 }, { 7, 824, 12, 0 },
+                { 2, 12, 0, 0 }, { 2, 14, 0, 0 }, { 2, 15, 0, 0 }, { 2, 16, 0, 0 }, { 2, 17, 0, 0 }, { 2, 18, 0, 0 },
+                { 2, 20, 0, 0 }, { 2, 24, 0, 0 }, { 2, 28, 0, 0 },
+                { 2, 12, 2, 0 }, { 2, 14, 2, 0 }, { 2, 15, 2, 0 }, { 2, 16, 2, 0 }, { 2, 17, 2, 0 }, { 2, 18, 2, 0 },
+                { 2, 20, 2, 0 }, { 2, 24, 2, 0 }, { 2, 28, 2, 0 },
             };
             static uint8_t zeros[65536];
             const uint32_t tex_keep = tex, so_keep = sprite_offs;
@@ -1337,9 +1351,20 @@ static void run_all(void) {
             bg_fmt = &pal_fmt;
             region_addr = ONE_TILE;
             TM_REG_WR(FOG_COL_VERT_addr, 0x000000ffu);
+            /* D19_CFG (0 / 1 / 2) and D19_SI0 .. D19_SI1 (scene indices, inclusive): one slice of part 2 a console run
+               (2026-12-11: run49 was stopped by a console restart; a stop now costs one slice). Unset: all of it. */
+#ifndef D19_SI0
+#define D19_SI0 0
+#endif
+#ifndef D19_SI1
+#define D19_SI1 9999
+#endif
             for(ci = 0; ci < ncfg; ci++) {
+#ifdef D19_CFG
+                if(ci != D19_CFG) continue;
+#endif
                 TM_REG_WR(SPAN_SORT_CFG_addr, ci == 2 ? 0x10101u : ci ? 0x101u : 0u);
-                for(si = 0; si < (int)(sizeof(scn) / sizeof(scn[0])); si++) {
+                for(si = D19_SI0; si <= D19_SI1 && si < (int)(sizeof(scn) / sizeof(scn[0])); si++) {
                     const int fam = scn[si][0], a = scn[si][1], kk = scn[si][2], c = scn[si][3];
                     const int id = 1000 * ci + si;
                     const int coarse = fam == 4 && (a == 7 || a == 8);
@@ -1374,6 +1399,11 @@ static void run_all(void) {
                         for(y = 0; y < 32; y++)
                             for(k = 0; k < kk; k++)
                                 D19R(&pal_fmt, a + k, y, 1, 1);
+                    }
+                    if(fam == 7) {                      /* a = 100 y0 + h, kk = k: columns 1 x h from line y0, W */
+                        for(k = 0; k < kk; k++)
+                            D19R(&pal_fmt, k, a / 100, 1, a % 100);
+                        D19R(&pal_fmt, kk, 0, 32 - kk, 32);
                     }
                     if(fam == 3) {                      /* a = f, kk = g */
                         D19R(&pal_fmt, 31, 0, 1, 32);
