@@ -7,6 +7,12 @@ again in slices: run50-53 = all of SPAN_SORT_CFG 0 (complete), run54 = 0x101 ids
 started. After the owner's power cycle: run56 (liveness, cfg 0 ids 0-5 again, not read here), run57 = part 3 (ids
 118-150, sort off), run58-65 = 0x101 ids 1016-1117, run66-74 = 0x10101 ids 2000-2117, 10-14 ids a run, all complete.
 Every measured id of part 2 and part 3 is now read.
+Corrections after the independent cross-check (polly2-rtl agents/mt4v/d19x, 2026-12-12; REPORT.md "D19 (c)"): (1) the
+sorted columns of table H and of the summary at the end are NOT store evidence: sorted, each multi-line primitive is
+shaded in a few vertical visits (1x2 1, 1x4 1, 1x16 2, full columns 3-9), so the counter (first-use runs in raster order)
+is not meaningful there; the order-free measure is tile time (sort off - 0x101: 3.6-13.4 a line on the thrash scenes;
+0x10101 - 0x101: -0.07 .. +1.63). (2) Table P at 0x10101: W is set up again once per sorter window of 96 set-ups:
+setters of lines 0 / 23 (k 4), 0 / 12 / 24 (k 8), 0 / 7 / 14 / 21 / 28 (k 14), 0 / 5 / 10 / 15 / 20 / 25 / 30 (k 20).
 log 0: fit/timemeas_logs/timemeas_run48_d19_part1.log
 log 1: fit/timemeas_logs/timemeas_run50_d19_part2_s0.log+fit/timemeas_logs/timemeas_run51_d19_part2_s1.log+fit/timemeas_logs/timemeas_run52_d19_part2_s2.log+fit/timemeas_logs/timemeas_run53_d19_part2_s3.log+fit/timemeas_logs/timemeas_run57_d19_part3.log+fit/timemeas_logs/timemeas_run54_d19_part2_s4_stopped.log+fit/timemeas_logs/timemeas_run58_d19_101_s16.log+fit/timemeas_logs/timemeas_run59_d19_101_s29.log+fit/timemeas_logs/timemeas_run60_d19_101_s42.log+fit/timemeas_logs/timemeas_run61_d19_101_s54.log+fit/timemeas_logs/timemeas_run62_d19_101_s67.log+fit/timemeas_logs/timemeas_run63_d19_101_s80.log+fit/timemeas_logs/timemeas_run64_d19_101_s93.log+fit/timemeas_logs/timemeas_run65_d19_101_s106.log+fit/timemeas_logs/timemeas_run66_d19_10101_s0.log+fit/timemeas_logs/timemeas_run67_d19_10101_s13.log+fit/timemeas_logs/timemeas_run68_d19_10101_s26.log+fit/timemeas_logs/timemeas_run69_d19_10101_s39.log+fit/timemeas_logs/timemeas_run70_d19_10101_s52.log+fit/timemeas_logs/timemeas_run71_d19_10101_s65.log+fit/timemeas_logs/timemeas_run72_d19_10101_s78.log+fit/timemeas_logs/timemeas_run73_d19_10101_s91.log+fit/timemeas_logs/timemeas_run74_d19_10101_s104.log
 log 2: <polly2-rtl agents/mt4/d19>/rtl/d19t.log

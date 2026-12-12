@@ -1276,15 +1276,25 @@ Part 2, sort off (runs 50-53, complete; table H, F, P; `d19.py run50+run51+run52
 Part 2, sorted (0x101: run54 ids 1000-1015 + run58-65; 0x10101, the TSP cache bypassed: run66-74; the re-use miss
 counter is model-relative here, the MT4 RTL clocks both configurations alike; summary at the end of tables_d19.txt):
 
-- **0x101: no re-use misses anywhere** (-0.8 .. +0.33 a line on all 118 scenes): the 1x2 sprites (family 5 v 0, -0.14 ..
-  +0.15), the 1x4 / 1x16 columns (0.00) and family 6 (-0.02 .. +0.18) that thrash sort off all hit once the sorter orders
-  the runs. The MT4 RTL reads 0.00-2.21 on the same scenes (the same in both sorted configurations).
+- **0x101: the counter reads no re-use misses** (-0.8 .. +0.33 a line on all 118 scenes): the 1x2 sprites (family 5 v 0,
+  -0.14 .. +0.15), the 1x4 / 1x16 columns (0.00) and family 6 (-0.02 .. +0.18) that thrash sort off. **This is a property
+  of the order, not evidence that the store keeps them** (the independent cross-check, polly2-rtl agents/mt4v/d19x): sorted,
+  the pixel clocks show each multi-line primitive shaded in a few vertical visits, not line by line (visits sort off /
+  0x101 / 0x10101: 1x2 2 / 1 / 1, 1x4 4 / 1 / 1, 1x16 16 / 2 / 2, full columns and W 29-33 / 3-9 / 3-9), so there is
+  almost no line-to-line re-use to miss; d19.py's sorted-row counter counts first-use runs in raster order and is not
+  meaningful there (its negative values and the single 1.07 at 0x10101 scene 9 are artefacts: by tile time scene 9 costs
+  0.18 a line more than at 0x101). The order-free measure is tile time: sort off minus 0x101 is 3.6-13.4 misses a line on
+  the thrash scenes (family 6: k / 2 + 0.0-0.3), the re-use the sorted order removes; 0x10101 minus 0x101 is -0.07 ..
+  +1.63 a line (family 2 h 8: 0.62 rising to 1.63 with k), the cost of bypassing the cache. The MT4 RTL reads 0.00-2.21
+  with the same counter (the same in both sorted configurations).
 - **0x10101 (cache bypassed): 0.0-1.83 a line, growing with the hot primitives** (family 2 h 8: 0.68 / 0.93 / 0.98 /
   1.44 / 1.83 at k 4 / 7 / 8 / 12 / 16, h 4: 0.58-0.98; family 1 0.22-0.51 and 1.07 once; family 6 0.37-0.58): what the
   store saves with the cache on. The MT4 RTL (0.00-2.21) is close to this column, i.e. it clocks 0x101 like 0x10101.
 - **Pixels: with the cache bypassed the console equals refsw3; with it on it does not.** Family 4 at 0x10101 reads
-  exactly as refsw3 (and the MT4 RTL) at 0x101 / 0x10101: W re-set up periodically (k 8: setters of lines 0 / 12 / 24;
-  k 14: 0 / 7 / 14 / 21; k 20: 5 / 10 / 15 / 20; fine and coarse codes agree 29 / 29). At 0x101 the console reads
+  exactly as refsw3 (and the MT4 RTL) at 0x101 / 0x10101: W re-set up periodically (k 4: setters of lines 0 / 23; k 8:
+  0 / 12 / 24; k 14: 0 / 7 / 14 / 21 / 28; k 20: 0 / 5 / 10 / 15 / 20 / 25 / 30 (the cross-check's decode: the first
+  listing lacked 28 at k 14 and 0 / 25 / 30 at k 20); k times the period is 92 / 96 / 98 / 100 set-ups, i.e. once per
+  sorter window of 96; fine and coarse codes agree 29 / 29). At 0x101 the console reads
   K-OWN, line 0's setter on all 29 lines, as sort off. So the kept offset colour is the TSP cache's (the store's) copy
   of W's set-up: refsw3 behaves as if the cache were bypassed (PLAN D18: refsw3 to be fixed). The stuck alpha (v 3 /
   v 9): 0x101 and 0x10101 both read alpha 0 from line 24, 8 zero lines, H(17) 0x80, W(16) 0x80, the same as refsw3
