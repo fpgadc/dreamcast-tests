@@ -1,0 +1,164 @@
+Console enabled
+Upload </tmp/pvr_tests/timemeas/build/hw.elf>
+File format is ELF, start address is 0x8c010000
+Section .text, lma 0x8c010000, size 275876
+dcload-ip 2.0.3 using Broadband Adapter (HIT-0400)
+Section .init, lma 0x8c0535a4, size 54
+Section .fini, lma 0x8c0535dc, size 42
+Section .rodata, lma 0x8c053608, size 50048
+Section .eh_frame, lma 0x8c05f988, size 452
+Section .ctors, lma 0x8c05fbcc, size 8
+Section .dtors, lma 0x8c05fbd4, size 8
+Section .data, lma 0x8c05fbe0, size 11884
+Section .got, lma 0x8c062a4c, size 12
+Transferred 338384 bytes at 13090260.966179 bytes / sec
+Executing at <0xac010000>
+Sending execute command (0xac010000, console=1, cdfsredir=0)...executing
+
+--
+KallistiOS v2.1.0
+  Git revision: a02b86e8
+  Tue Mar  3 18:50:08 EET 2026
+  <builder>:/opt/toolchains/dc/kos
+  sh-elf-gcc (GCC) 13.2.0
+thd: pre-emption enabled, HZ=100
+maple: active drivers:
+    Dreameye (Camera): Camera
+    Sound Input Peripheral: Microphone
+    PuruPuru (Vibration) Pack: JumpPack
+    VMU Driver: Clock, LCD, MemoryCard
+    Mouse Driver: Mouse
+    Keyboard Driver: Keyboard
+    Controller Driver: Controller
+    Lightgun: LightGun
+  DMA Buffer at ac2f5380
+vid_set_mode: 640x480 VGA with 1 framebuffers.
+dc-load console support enabled
+maple: attached devices:
+  A0: Dreamcast Controller           (01000000: Controller)
+
+vid_set_mode: 640x480 VGA with 1 framebuffers.
+T display 80000d off
+F 0 untextured flat
+F 1 untextured gouraud
+F 2 565 flat
+F 3 565 gouraud
+F 4 565 flat offset
+F 5 565 gouraud offset
+F 6 565 gouraud bilinear
+F 7 565 gouraud mipmapped point
+F 8 565 gouraud mipmapped bilinear
+F 9 565 gouraud trilinear A
+F 10 565 gouraud trilinear B
+F 11 1555 gouraud
+F 12 4444 gouraud
+F 13 YUV422 gouraud
+F 14 bump gouraud offset
+F 15 palette 4 bpp gouraud
+F 16 palette 8 bpp gouraud
+F 17 565 VQ gouraud
+F 18 565 VQ mipmapped gouraud
+F 19 565 not twiddled gouraud
+F 20 YUV422 gouraud bilinear
+F 21 palette 8 bpp gouraud bilinear
+F 22 565 VQ gouraud bilinear
+F 23 565 gouraud, 8 texels a pixel
+F 24 565 gouraud mipmapped, 8 texels a pixel
+F 25 565 gouraud trilinear A, 6 texels a pixel
+F 26 565 gouraud, fog table
+F 27 565 gouraud, punch through list
+F 28 565 gouraud, translucent list
+F 29 untextured gouraud, translucent list
+F 30 YUV422 not twiddled gouraud
+F 31 YUV422 not twiddled gouraud bilinear
+F 32 565 not twiddled gouraud bilinear
+F 33 1555 gouraud bilinear
+F 34 4444 gouraud bilinear
+F 35 YUV422 gouraud mipmapped bilinear
+F 36 YUV422 gouraud, 8 texels a pixel
+F 37 YUV422 gouraud bilinear, 8 texels a pixel
+F 38 565 gouraud bilinear, 8 texels a pixel
+F 39 YUV422 VQ gouraud
+F 40 YUV422 VQ gouraud bilinear
+F 41 palette 4 bpp VQ gouraud
+F 42 palette 8 bpp VQ gouraud
+F 43 palette 8 bpp VQ gouraud bilinear
+F 44 palette 4 bpp gouraud bilinear
+F 45 565 VQ gouraud, 8 texels a pixel
+F 46 palette 8 bpp gouraud, 8 texels a pixel
+F 47 565 gouraud offset, 8 texels a pixel
+F 48 565 gouraud offset mipmapped point
+L 0 nothing (the background)
+L 1 1 sprite 32x32
+L 2 1 quad 32x32
+L 3 32 quads 32x1
+L 4 32 quads 1x32
+L 5 1024 quads 1x1
+L 6 32 sprites 32x1
+L 7 32 sprites 1x32
+L 8 1024 sprites 1x1
+L 9 16 quads 8x8
+L 10 64 quads 4x4
+L 11 256 quads 2x2
+L 12 4 quads 8x32
+L 13 4 quads 32x8
+L 14 1 quad 32x16
+L 15 1 quad 16x32
+L 16 256 sprites 2x2
+D 11 8 6 7 0
+O d20 11 1 writes 1657 counts 41459
+R 0 0 ff000185 ff000189 ff00018f ff000193 ff00019a ff00019e ff0001a4 ff0001a9 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 1 ff000185 ff0001b4 ff0001b7 ff0001bc ff0001c0 ff0001c5 ff0001ca ff0001cf 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 2 ff0001b2 ff0001d4 ff0001d9 ff0001de ff0001e3 ff0001e8 ff0001ed ff0001f4 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 3 ff0001b4 ff0001f7 ff0001fc ff000200 ff000205 ff00020a ff00020f ff000214 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 4 ff0001ce ff000219 ff00021f ff000223 ff000228 ff00022d ff000233 ff00023a 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 5 ff0001f4 ff00023d ff000242 ff000247 ff00024d ff000252 ff000257 ff00025d 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 6 ff000212 ff000262 ff000267 ff00026d ff000272 ff000277 ff00027d ff000285 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 7 ff00023a ff000287 ff00028d ff000292 ff000297 ff00029d ff0002a2 ff0002a6 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 8 ff00025c ff0002ab ff0002b1 ff0002b5 ff0002bb ff0002bf ff0002c5 ff0002cc 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 9 ff000285 ff0002ce ff0002d3 ff0002d8 ff0002dd ff0002e2 ff0002e6 ff0002eb 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 10 ff0002a6 ff0002f0 ff0002f5 ff0002fa ff0002ff ff000304 ff000309 ff000311 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 11 ff0002cb ff000313 ff000318 ff00031c ff000322 ff000327 ff00032c ff000332 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 12 ff0002ea ff000337 ff00033d ff000342 ff000348 ff00034c ff000353 ff00035a 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 13 ff000311 ff00035c ff000362 ff000367 ff00036c ff000372 ff000377 ff00037c 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 14 ff000330 ff000382 ff000387 ff00038c ff000391 ff000396 ff00039b ff0003a3 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 15 ff00035a ff0003a5 ff0003aa ff0003af ff0003b4 ff0003b9 ff0003be ff0003c3 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 16 ff00037c ff0003c8 ff0003cd ff0003d1 ff0003d7 ff0003db ff0003e1 ff0003e8 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 17 ff0003a3 ff0003ea ff0003ef ff0003f4 ff0003f9 ff0003fe ff000403 ff000407 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 18 ff0003c1 ff00040c ff000412 ff000417 ff00041c ff000422 ff000427 ff00042f 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 19 ff0003e8 ff000432 ff000437 ff00043c ff000442 ff000447 ff00044c ff000452 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 20 ff000407 ff000457 ff00045d ff000462 ff000468 ff00046c ff000473 ff000477 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 21 ff00042f ff00047c ff000482 ff000486 ff00048b ff000490 ff000495 ff00049b 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 22 ff000450 ff00049f ff0004a4 ff0004a9 ff0004ae ff0004b3 ff0004b8 ff0004bd 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 23 ff000476 ff0004c2 ff0004c6 ff0004cb ff0004d0 ff0004d5 ff0004da ff0004df 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 24 ff00049b ff0004e4 ff0004ea ff0004ee ff0004f4 ff0004f8 ff0004fe ff000502 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 25 ff0004bc ff000507 ff00050c ff000512 ff000517 ff00051c ff000522 ff000528 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 26 ff0004dd ff00052c ff000532 ff000537 ff00053c ff000542 ff000547 ff00054c 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 27 ff000501 ff000552 ff000557 ff00055c ff000562 ff000567 ff00056c ff000571 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 28 ff000528 ff000576 ff00057d ff000580 ff000586 ff00058a ff000590 ff000598 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 29 ff00054c ff000599 ff00059e ff0005a3 ff0005a8 ff0005ac ff0005b1 ff0005b6 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 30 ff000570 ff0005bb ff0005c0 ff0005c5 ff0005ca ff0005cf ff0005d4 ff0005d9 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+R 0 31 ff000596 ff0005dd ff0005e2 ff0005e7 ff0005ec ff0005f1 ff0005f7 ff0005fc 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff 8ffffff
+T end
+PVRIO crc d31c37d6 before page0
+PVRIO crc 8db62130 before page1
+PVRIO crc a731a67f before page2
+PVRIO crc fe8efd7f before page3
+PVRIO crc 100b3bfd before page4
+PVRIO crc 83d70457 before page5
+PVRIO crc 9ce43b1d before page6
+PVRIO crc 33101e84 before page7
+PVRIO crc b16b9206 before page8
+PVRIO crc 566385c6 before page9
+PVRIO crc c67460a7 before page10
+PVRIO crc a0c336ab before page11
+PVRIO crc 081f81b5 before page12
+PVRIO crc ee4294ba before page13
+PVRIO crc c840e586 before page14
+PVRIO crc 4ce740e5 before page15
+PVRIO crc 0e7482b0 before page16
+
+arch: exit return code 0
+arch: shutting down kernel
+maple: final stats -- device count = 23, vbl_cntr = 263, dma_cntr = 263
+vid_set_mode: 640x480 VGA with 1 framebuffers.

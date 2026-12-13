@@ -1,0 +1,164 @@
+Console enabled
+Upload </tmp/pvr_tests/timemeas/build/hw.elf>
+File format is ELF, start address is 0x8c010000
+Section .text, lma 0x8c010000, size 275844
+dcload-ip 2.0.3 using Broadband Adapter (HIT-0400)
+Section .init, lma 0x8c053584, size 54
+Section .fini, lma 0x8c0535bc, size 42
+Section .rodata, lma 0x8c0535e8, size 49908
+Section .eh_frame, lma 0x8c05f8dc, size 452
+Section .ctors, lma 0x8c05fb20, size 8
+Section .dtors, lma 0x8c05fb28, size 8
+Section .data, lma 0x8c05fb40, size 11884
+Section .got, lma 0x8c0629ac, size 12
+Transferred 338212 bytes at 12982190.394875 bytes / sec
+Executing at <0xac010000>
+Sending execute command (0xac010000, console=1, cdfsredir=0)...executing
+
+--
+KallistiOS v2.1.0
+  Git revision: a02b86e8
+  Tue Mar  3 18:50:08 EET 2026
+  <builder>:/opt/toolchains/dc/kos
+  sh-elf-gcc (GCC) 13.2.0
+thd: pre-emption enabled, HZ=100
+maple: active drivers:
+    Dreameye (Camera): Camera
+    Sound Input Peripheral: Microphone
+    PuruPuru (Vibration) Pack: JumpPack
+    VMU Driver: Clock, LCD, MemoryCard
+    Mouse Driver: Mouse
+    Keyboard Driver: Keyboard
+    Controller Driver: Controller
+    Lightgun: LightGun
+  DMA Buffer at ac2f52c0
+vid_set_mode: 640x480 VGA with 1 framebuffers.
+dc-load console support enabled
+maple: attached devices:
+  A0: Dreamcast Controller           (01000000: Controller)
+
+vid_set_mode: 640x480 VGA with 1 framebuffers.
+T display 80000d off
+F 0 untextured flat
+F 1 untextured gouraud
+F 2 565 flat
+F 3 565 gouraud
+F 4 565 flat offset
+F 5 565 gouraud offset
+F 6 565 gouraud bilinear
+F 7 565 gouraud mipmapped point
+F 8 565 gouraud mipmapped bilinear
+F 9 565 gouraud trilinear A
+F 10 565 gouraud trilinear B
+F 11 1555 gouraud
+F 12 4444 gouraud
+F 13 YUV422 gouraud
+F 14 bump gouraud offset
+F 15 palette 4 bpp gouraud
+F 16 palette 8 bpp gouraud
+F 17 565 VQ gouraud
+F 18 565 VQ mipmapped gouraud
+F 19 565 not twiddled gouraud
+F 20 YUV422 gouraud bilinear
+F 21 palette 8 bpp gouraud bilinear
+F 22 565 VQ gouraud bilinear
+F 23 565 gouraud, 8 texels a pixel
+F 24 565 gouraud mipmapped, 8 texels a pixel
+F 25 565 gouraud trilinear A, 6 texels a pixel
+F 26 565 gouraud, fog table
+F 27 565 gouraud, punch through list
+F 28 565 gouraud, translucent list
+F 29 untextured gouraud, translucent list
+F 30 YUV422 not twiddled gouraud
+F 31 YUV422 not twiddled gouraud bilinear
+F 32 565 not twiddled gouraud bilinear
+F 33 1555 gouraud bilinear
+F 34 4444 gouraud bilinear
+F 35 YUV422 gouraud mipmapped bilinear
+F 36 YUV422 gouraud, 8 texels a pixel
+F 37 YUV422 gouraud bilinear, 8 texels a pixel
+F 38 565 gouraud bilinear, 8 texels a pixel
+F 39 YUV422 VQ gouraud
+F 40 YUV422 VQ gouraud bilinear
+F 41 palette 4 bpp VQ gouraud
+F 42 palette 8 bpp VQ gouraud
+F 43 palette 8 bpp VQ gouraud bilinear
+F 44 palette 4 bpp gouraud bilinear
+F 45 565 VQ gouraud, 8 texels a pixel
+F 46 palette 8 bpp gouraud, 8 texels a pixel
+F 47 565 gouraud offset, 8 texels a pixel
+F 48 565 gouraud offset mipmapped point
+L 0 nothing (the background)
+L 1 1 sprite 32x32
+L 2 1 quad 32x32
+L 3 32 quads 32x1
+L 4 32 quads 1x32
+L 5 1024 quads 1x1
+L 6 32 sprites 32x1
+L 7 32 sprites 1x32
+L 8 1024 sprites 1x1
+L 9 16 quads 8x8
+L 10 64 quads 4x4
+L 11 256 quads 2x2
+L 12 4 quads 8x32
+L 13 4 quads 32x8
+L 14 1 quad 32x16
+L 15 1 quad 16x32
+L 16 256 sprites 2x2
+D 2104 6 6224 4 2
+O d19 2104 1 writes 4769 counts 119434
+R 0 0 53b 53b 53b 53d 542 544 549 54c 550 553 559 55b 560 563 568 56b 571 573 578 57b 580 583 589 58b 590 593 598 59b 5a1 5a3 5a8 5ab
+R 0 1 53b 53b 53b 5af 542 545 5b3 5b7 5bb 5bf 5c3 5c7 5cb 5ce 5d2 5d6 5d9 5dd 5e1 5e4 5e8 5ec 5f0 5f3 5f7 5fb 5fe 602 606 609 60d 611
+R 0 2 53c 53c 53c 53e 614 618 5b3 5b7 61c 620 623 627 62b 62e 632 636 639 63d 640 644 648 64c 650 654 658 65c 660 664 668 66c 670 674
+R 0 3 53c 53c 53c 678 615 619 67c 680 684 688 68c 690 694 698 69c 6a0 6a4 6a8 6ac 6b0 6b4 6b8 6bc 6bf 6c3 6c7 6ca 6ce 6d2 6d6 6d9 6dd
+R 0 4 6e2 6e2 6e3 6e4 6e9 6ec 67e 681 6f0 6f3 6f8 6fa 6ff 702 706 709 70f 711 715 718 71d 71f 725 727 72b 72e 732 735 73c 73d 742 745
+R 0 5 6e3 6e3 6e3 749 6ea 6ec 74d 751 755 759 75d 761 765 769 76d 771 775 779 77d 781 785 789 78d 791 795 799 79d 7a1 7a5 7a9 7ad 7b1
+R 0 6 6e3 6e3 6e4 6e5 7b4 7b8 74e 752 7bc 7c0 7c3 7c7 7cb 7ce 7d2 7d6 7d9 7dd 7e1 7e4 7e8 7ec 7f0 7f3 7f7 7fb 7fe 802 806 809 80d 811
+R 0 7 6e4 6e4 6e4 814 7b5 7b9 818 81c 81f 823 827 82b 82f 833 837 83b 83f 843 847 84b 84f 853 857 85b 85f 863 867 86b 86f 873 877 87b
+R 0 8 881 881 881 883 888 88b 81a 81c 890 893 898 89a 89f 8a2 8a6 8a9 8af 8b1 8b5 8b8 8bd 8bf 8c5 8c7 8cb 8ce 8d3 8d6 8dc 8dd 8e2 8e4
+R 0 9 881 882 882 8e8 888 88c 8ec 8ef 8f3 8f7 8fa 8fe 902 906 909 90d 910 914 918 91c 920 924 928 92c 930 934 938 93c 940 944 948 94c
+R 0 10 882 882 882 884 950 954 8ec 8f0 958 95c 960 964 968 96c 970 974 978 97c 980 984 988 98c 990 993 997 99b 99e 9a2 9a6 9a9 9ad 9b1
+R 0 11 882 883 883 9b4 951 955 9b8 9bc 9c0 9c3 9c7 9cb 9ce 9d2 9d6 9d9 9dd 9e1 9e4 9e8 9ec 9f0 9f3 9f7 9fb 9fe a02 a06 a0a a0e a12 a16
+R 0 12 a1b a1c a1c a1e a23 a26 9ba 9bc a2b a2e a33 a36 a3b a3e a43 a46 a4c a4e a53 a56 a5b a5e a63 a66 a6b a6e a73 a76 a7c a7d a82 a84
+R 0 13 a1c a1c a1c a88 a23 a26 a8c a8f a93 a97 a9a a9e aa2 aa6 aa9 aad ab1 ab4 ab8 abc abf ac3 ac7 aca ace ad2 ad6 ad9 add ae1 ae4 ae8
+R 0 14 a1d a1d a1d a1e aec aef a8c a90 af3 af7 afb aff b03 b07 b0b b0f b13 b17 b1b b1f b23 b27 b2b b2f b33 b37 b3b b3f b43 b47 b4b b4f
+R 0 15 a1d a1d a1d b53 aec af0 b57 b5b b5f b63 b67 b6b b6e b72 b76 b79 b7d b81 b84 b88 b8c b90 b93 b97 b9b b9e ba2 ba6 ba9 bad bb1 bb4
+R 0 16 bbd bbd bbd bbf bc0 bc3 b59 b5b bc9 bcb bcf bd2 bd7 bd9 bdf be0 be5 be8 bed bf0 bf6 bf8 bfd c00 c05 c08 c0e c10 c15 c18 c1d c20
+R 0 17 bbd bbe bbe c24 bc1 bc4 c28 c2c c30 c34 c38 c3c c40 c44 c48 c4c c50 c54 c58 c5c c5f c63 c67 c6a c6e c72 c76 c79 c7d c81 c84 c88
+R 0 18 bbe bbe bbe bbf c8c c8f c29 c2d c93 c97 c9a c9e ca2 ca6 ca9 cad cb1 cb4 cb8 cbc cbf cc3 cc7 cca cce cd1 cd5 cd9 cdd ce1 ce5 ce9
+R 0 19 bbe bbf bbf ced c8c c90 cf1 cf5 cf9 cfd d01 d05 d09 d0d d11 d15 d19 d1d d21 d25 d29 d2d d31 d35 d39 d3d d41 d45 d49 d4d d51 d54
+R 0 20 d5e d5e d5e d60 d60 d63 cf4 cf6 d69 d6b d6f d72 d77 d79 d7f d81 d85 d88 d8d d90 d95 d97 d9c d9e da3 da6 dab dad db2 db4 db9 dbc
+R 0 21 d5e d5e d5e dbf d61 d64 dc3 dc7 dcb dcf dd3 dd7 ddb ddf de3 de7 deb def df3 df7 dfb dff e03 e07 e0b e0f e13 e17 e1b e1f e23 e27
+R 0 22 d5e d5f d5f d60 e2b e2f dc4 dc8 e33 e37 e3a e3e e42 e46 e49 e4d e51 e54 e58 e5c e5f e63 e67 e6a e6e e72 e76 e79 e7d e81 e84 e88
+R 0 23 d5f d5f d5f e8c e2c e30 e8f e93 e97 e9a e9e ea2 ea6 ea9 ead eb0 eb4 eb8 ebc ec0 ec4 ec8 ecc ed0 ed4 ed8 edc ee0 ee4 ee8 eec ef0
+R 0 24 ef5 ef5 ef5 ef8 efd f00 e92 e94 f06 f08 f0e f10 f15 f18 f1e f20 f25 f28 f2d f30 f35 f37 f3c f3e f43 f46 f4b f4d f52 f54 f59 f5c
+R 0 25 ef6 ef6 ef6 f60 efd f01 f63 f67 f6b f6e f72 f76 f79 f7d f81 f84 f88 f8c f90 f93 f97 f9b f9e fa2 fa6 faa fae fb2 fb6 fba fbe fc2
+R 0 26 ef6 ef6 ef6 ef9 fc6 fca f64 f68 fce fd2 fd6 fda fde fe2 fe6 fea fee ff2 ff6 ffa ffe 1002 1006 100a 100e 1012 1016 1019 101d 1021 1024 1028
+R 0 27 ef7 ef7 ef7 102c fc6 fca 102f 1033 1037 103a 103e 1042 1046 1049 104d 1051 1054 1058 105c 105f 1063 1067 106a 106e 1072 1076 1079 107d 1081 1084 1088 108c
+R 0 28 1095 1095 1095 1097 1098 109b 1032 1034 10a1 10a3 10a8 10ab 10b0 10b3 10b9 10bb 10c0 10c3 10c8 10cb 10d1 10d3 10d8 10db 10e0 10e3 10e8 10eb 10f0 10f3 10f8 10fb
+R 0 29 1095 1095 1095 10ff 1098 109b 1103 1107 110b 110e 1112 1116 1119 111d 1121 1124 1128 112c 1130 1133 1137 113b 113e 1142 1146 1149 114d 1151 1154 1158 115c 1160
+R 0 30 1096 1096 1096 1097 1163 1167 1103 1107 116b 116e 1172 1176 1179 117d 1180 1184 1188 118c 1190 1194 1198 119c 11a0 11a4 11a8 11ac 11b0 11b4 11b8 11bc 11c0 11c4
+R 0 31 1096 1096 1097 11c8 1164 1168 11cc 11d0 11d4 11d8 11dc 11e0 11e4 11e8 11ec 11f0 11f4 11f8 11fc 11ff 1203 1207 120a 120e 1212 1216 1219 121d 1221 1224 1228 122c
+T end
+PVRIO crc b11fb160 before page0
+PVRIO crc c4972118 before page1
+PVRIO crc fec61e58 before page2
+PVRIO crc 0d1c1fe8 before page3
+PVRIO crc 5b580beb before page4
+PVRIO crc 6c6f8ad4 before page5
+PVRIO crc 66237ca0 before page6
+PVRIO crc 6180623b before page7
+PVRIO crc 8920321b before page8
+PVRIO crc 247ae499 before page9
+PVRIO crc 1dd653e2 before page10
+PVRIO crc e7f9189c before page11
+PVRIO crc f1e348f3 before page12
+PVRIO crc e26b4e29 before page13
+PVRIO crc 63ddcb0b before page14
+PVRIO crc aed67c02 before page15
+PVRIO crc b62af637 before page16
+
+arch: exit return code 0
+arch: shutting down kernel
+maple: final stats -- device count = 23, vbl_cntr = 264, dma_cntr = 264
+vid_set_mode: 640x480 VGA with 1 framebuffers.

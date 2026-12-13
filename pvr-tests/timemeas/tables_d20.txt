@@ -1,0 +1,597 @@
+log 0: fit/timemeas_logs/timemeas_run76_d20_cfg0_s0-9.log+fit/timemeas_logs/timemeas_run77_d20_cfg0_s10-20.log+fit/timemeas_logs/timemeas_run78_d20_cfg101_s0-9.log+fit/timemeas_logs/timemeas_run79_d20_cfg101_s10-20.log+fit/timemeas_logs/timemeas_run80_d20_cfg10101_s0-9.log+fit/timemeas_logs/timemeas_run81_d20_cfg10101_s10-20.log+fit/timemeas_logs/timemeas_run82_d20_cfg101_s11_cbp.log+fit/timemeas_logs/timemeas_run83_d20_cfg0_s11_cbp.log
+K. The readers' offset colour by line (decoded setter: line:place, P0, KS, s<j>), and per hypothesis the lines
+   it predicts right (of the reader's lines; v 7: the lines before the stuck alpha); '*' = every line; '(u N)':
+   N of them right only as one of two or more codes the clock or the look-ahead reading leaves open
+   cfg 0: the reader's set-up and first run: scene 14: hi - lo median 8 steps (98 clk), less a clock's set-up 39: R 59 clk; R's set-up lo .. lo + 4.50 steps, its first run at lo + 4.50 (+-1 undecided)
+   cfg 0x101: the reader's set-up and first run: scene 1014: hi - lo median 8 steps (98 clk), less a clock's set-up 39: R 59 clk; R's set-up lo .. lo + 4.49 steps, its first run at lo + 4.49 (+-1 undecided)
+   cfg 0x10101: the reader's set-up and first run: scene 2014: hi - lo median 8 steps (100 clk), less a clock's set-up 39: R 61 clk; R's set-up lo .. lo + 4.56 steps, its first run at lo + 4.56 (+-1 undecided)
+   LTN (sort off): scene 4 line period 62 clk, scene 6 (W kept) 62 clk: +-0 clk against a bump set-up 49: W not set up again on any line: LTN 2, OR W kept (K30: the console keeps a reader ending on line 30, so this pair does not split LTN 1 from 2 if K30 holds)
+      0 cfg 0       v0 W first (P0) k7
+        reader 2: 0-14 P0, 15-29 14:6, 30-31 29:6
+        A1B1 15  A1B2 15  A2B2 15  A2B1 15  STICKY 15  ONE 15  lt1 15  allk 8  cbp 15  KT1 15  KT2 15  A3B1 15  REF 3  K30 15
+      1 cfg 0       v1 W from line 8
+        reader 2: 8-31 8:6
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk 3  cbp *  KT1 *  KT2 *  A3B1 *  REF 1  K30 *
+      2 cfg 0       v1 W from line 20
+        reader 2: 20-31 20:6
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk 3  cbp *  KT1 *  KT2 *  A3B1 *  REF 1  K30 *
+      3 cfg 0       v2 W ends line 30
+        reader 1: 0-30 0:6
+        A1B1 1  A1B2 1  A2B2 1  A2B1 1  STICKY *  ONE 1  lt1 1  allk 3  cbp 1  KT1 1  KT2 1  A3B1 1  REF 1  K30 *
+      4 cfg 0       v3 lt k1 ends 30
+        reader 0: 0-30 0:0
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 1  allk 16  cbp *  KT1 1  KT2 1  A3B1 *  REF 1  K30 *
+      5 cfg 0       v3 lt k2 ends 30
+        reader 0: 0-30 0:1
+        A1B1 1  A1B2 1  A2B2 1  A2B1 1  STICKY *  ONE 1  lt1 1  allk 8  cbp 1  KT1 1  KT2 1  A3B1 1  REF 1  K30 *
+      6 cfg 0       v3 lt k1 kept
+        reader 0: 0-31 0:0
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk 16  cbp *  KT1 *  KT2 *  A3B1 *  REF 1  K30 *
+      7 cfg 0       v4 evict h14
+        reader 14: 0-31 0:3
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk 1  cbp *  KT1 *  KT2 *  A3B1 *  REF 1  K30 *
+      8 cfg 0       v4 evict h16
+        reader 16: 0 0:3, 1 1:3, 2 2:3, 3 3:3, 4 4:3, 5 5:3, 6 6:3, 7 7:3, 8 8:3, 9 9:3, 10 10:3, 11 11:3, 12 12:3, 13 13:3, 14 14:3, 15 15:3, 16 16:3, 17 17:3, 18 18:3, 19 19:3, 20 20:3, 21 21:3, 22 22:3, 23 23:3, 24 24:3, 25 25:3, 26 26:3, 27 27:3, 28 28:3, 29 29:3, 30 30:3, 31 31:3
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY 1  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+      9 cfg 0       v5 two readers W2 from 0
+        reader 0: 0-31 0:0
+        reader 1: 0-31 0:3
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE 33  lt1 *  allk 8  cbp *  KT1 *  KT2 *  A3B1 *  REF 2  K30 *
+     10 cfg 0       v5 two readers W2 from 16
+        reader 0: 0-31 0:0
+        reader 2: 16-31 16:3
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE 33  lt1 *  allk 8  cbp *  KT1 *  KT2 *  A3B1 *  REF 2  K30 *
+     11 cfg 0       v6 W CacheBypass
+        reader 1: 0-31 0:6
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk 3  cbp 1  KT1 *  KT2 *  A3B1 *  REF 1  K30 *
+     12 cfg 0       v7 stuck + reader
+        reader 1: 0-18 0:6, 19-31 zero   [alpha 0 from line 19]
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk 3  cbp *  KT1 *  KT2 *  A3B1 *  REF 1  K30 *
+        stuck alpha: queue: X #151, W's first run after it #152 (line 16), raster (no visits); measured alpha 0 from line 19: NOT W's first run after X
+     13 cfg 0       v8 KS hit setter
+        reader 21: 0 0:0
+        reader 42: 1 1:0
+        reader 63: 2 2:0
+        reader 84: 3 3:0
+        reader 105: 4 4:0
+        reader 126: 5 5:0
+        reader 147: 6 6:0
+        reader 168: 7 7:0
+        reader 189: 8 8:0
+        reader 210: 9 9:0
+        reader 231: 10 10:0
+        reader 252: 11 11:0
+        reader 273: 12 12:0
+        reader 294: 13 13:0
+        reader 315: 14 14:0
+        reader 336: 15 15:0
+        reader 357: 16 16:0
+        reader 378: 17 17:0
+        reader 399: 18 18:0
+        reader 420: 19 19:0
+        reader 441: 20 20:0
+        reader 462: 21 21:0
+        reader 483: 22 22:0
+        reader 504: 23 23:0
+        reader 525: 24 24:0
+        reader 546: 25 25:0
+        reader 567: 26 26:0
+        reader 588: 27 27:0
+        reader 609: 28 28:0
+        reader 630: 29 29:0
+        reader 651: 30 30:0
+        reader 672: 31 31:0
+        A1B1 *  A1B2 *  A2B2 2  A2B1 2  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 2  A3B1 *  REF *  K30 *
+        KS(y) against R(y), lines 1-31: 222222222222222222222222222222A  (2 before R's set-up, B during it, ? at R's first run, A after; . queued before R)
+     14 cfg 0       v8 KS control
+        reader 20: 0 0:0
+        reader 42: 1 1:0
+        reader 64: 2 2:0
+        reader 86: 3 3:0
+        reader 108: 4 4:0
+        reader 130: 5 5:0
+        reader 152: 6 6:0
+        reader 174: 7 7:0
+        reader 196: 8 8:0
+        reader 218: 9 9:0
+        reader 240: 10 10:0
+        reader 262: 11 11:0
+        reader 284: 12 12:0
+        reader 306: 13 13:0
+        reader 328: 14 14:0
+        reader 350: 15 15:0
+        reader 372: 16 16:0
+        reader 394: 17 17:0
+        reader 416: 18 18:0
+        reader 438: 19 19:0
+        reader 460: 20 20:0
+        reader 482: 21 21:0
+        reader 504: 22 22:0
+        reader 526: 23 23:0
+        reader 548: 24 24:0
+        reader 570: 25 25:0
+        reader 592: 26 26:0
+        reader 614: 27 27:0
+        reader 636: 28 28:0
+        reader 658: 29 29:0
+        reader 680: 30 30:0
+        reader 702: 31 31:0
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+     15 cfg 0       v9 block n6 R kept
+        reader 19: 24-31 s0
+        A1B1 *  A1B2 0  A2B2 *  A2B1 0  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 0  KT2 *  A3B1 0  REF 1  K30 *
+        look-ahead: steps s0>s1..sn>C 0 12 0 0 0 37 37; s2..s6 under 32 clk in a row from s2: 4 of 5 -> L 5, la in {4, 5}; YES: the look-ahead passed R (A1B2 / KT1 predict s4|s5, A1B1 s0); tail s6..s6 median 37 clk a step (against SU_OFS 64)
+     16 cfg 0       v9 block n14 R kept
+        reader 19: 24-31 s0
+        A1B1 *  A1B2 0  A2B2 *  A2B1 0  STICKY *  ONE *  lt1 *  allk 1  cbp *  KT1 0  KT2 *  A3B1 0  REF 1  K30 *
+        look-ahead: steps s0>s1..sn>C 12 0 0 0 0 12 25 86 49 74 49 86 37 86 37; s2..s14 under 32 clk in a row from s2: 6 of 13 -> L 7, la in {6, 7}; YES: the look-ahead passed R (A1B2 / KT1 predict s6|s7, A1B1 s0); tail s8..s14 median 74 clk a step (against SU_OFS 64); the pixels read s0 (reported only: the depth is not fitted to them; with n = 6 every la >= 6 gives s6, so only n = 14 tells the depth from the pixels)
+     17 cfg 0       v9 no block n6 R kept
+        reader 19: 24-31 s0
+        A1B1 *  A1B2 0  A2B2 *  A2B1 0  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 0  KT2 *  A3B1 0  REF 1  K30 *
+        look-ahead: steps s0>s1..sn>C 12 0 12 0 37 85 37; s2..s6 under 32 clk in a row from s2: 3 of 5 -> L 4, la in {3, 4}; YES: the look-ahead passed R (A1B2 / KT1 predict s3|s4, A1B1 s0); tail s5..s6 median 85 clk a step (against SU_OFS 64)
+     18 cfg 0       v9 block n6 R 1 line
+        reader 19: 24 s0
+        A1B1 *  A1B2 0  A2B2 *  A2B1 0  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 0  KT2 *  A3B1 0  REF *  K30 *
+        look-ahead: steps s0>s1..sn>C 12 0 0 0 0 25 37; s2..s6 under 32 clk in a row from s2: 5 of 5 (every one: the look-ahead covers every setter) -> L 6, la in {5, 6}; YES: the look-ahead passed R (A1B2 / KT1 predict s5|s6, A1B1 s0)
+     19 cfg 0       v8 KS hit setter next to R
+        reader 21: 0 0:0
+        reader 42: 1 1:0
+        reader 63: 2 2:0
+        reader 84: 3 3:0
+        reader 105: 4 4:0
+        reader 126: 5 5:0
+        reader 147: 6 6:0
+        reader 168: 7 7:0
+        reader 189: 8 8:0
+        reader 210: 9 9:0
+        reader 231: 10 10:0
+        reader 252: 11 11:0
+        reader 273: 12 12:0
+        reader 294: 13 13:0
+        reader 315: 14 14:0
+        reader 336: 15 15:0
+        reader 357: 16 16:0
+        reader 378: 17 17:0
+        reader 399: 18 18:0
+        reader 420: 19 19:0
+        reader 441: 20 20:0
+        reader 462: 21 21:0
+        reader 483: 22 22:0
+        reader 504: 23 23:0
+        reader 525: 24 24:0
+        reader 546: 25 25:0
+        reader 567: 26 26:0
+        reader 588: 27 27:0
+        reader 609: 28 28:0
+        reader 630: 29 29:0
+        reader 651: 30 30:0
+        reader 672: 31 31:0
+        A1B1 *  A1B2 *  A2B2 2  A2B1 2  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 2  A3B1 *  REF *  K30 *
+        KS(y) against R(y), lines 1-31: 222222222222222222222222222222A  (2 before R's set-up, B during it, ? at R's first run, A after; . queued before R)
+     20 cfg 0       v8 KS before R (timing-free)
+        reader 21: 0 KS
+        reader 42: 1 1:0
+        reader 63: 2 2:0
+        reader 84: 3 3:0
+        reader 105: 4 4:0
+        reader 126: 5 5:0
+        reader 147: 6 6:0
+        reader 168: 7 7:0
+        reader 189: 8 8:0
+        reader 210: 9 9:0
+        reader 231: 10 10:0
+        reader 252: 11 11:0
+        reader 273: 12 12:0
+        reader 294: 13 13:0
+        reader 315: 14 14:0
+        reader 336: 15 15:0
+        reader 357: 16 16:0
+        reader 378: 17 17:0
+        reader 399: 18 18:0
+        reader 420: 19 19:0
+        reader 441: 20 20:0
+        reader 462: 21 21:0
+        reader 483: 22 22:0
+        reader 504: 23 23:0
+        reader 525: 24 24:0
+        reader 546: 25 25:0
+        reader 567: 26 26:0
+        reader 588: 27 27:0
+        reader 609: 28 28:0
+        reader 630: 29 29:0
+        reader 651: 30 30:0
+        reader 672: 31 KS
+        A1B1 *  A1B2 *  A2B2 2  A2B1 2  STICKY *  ONE *  lt1 *  allk 2  cbp *  KT1 *  KT2 2  A3B1 *  REF 2  K30 *
+        KS(y) between s(y) and R's set-up, lines 1-31: +++++++++++++++++++++++++++++++  (+ both by a step, s not after s(y), l not before lo, . queued after R)
+   1000 cfg 0x101   v0 W first (P0) k7
+        reader 2: 0-24 P0, 25-31 24:6
+        A1B1 25  A1B2 25  A2B2 25  A2B1 25  STICKY 25  ONE 25  lt1 25  allk 19  cbp 25  KT1 25  KT2 25  A3B1 25  REF 19  K30 25
+   1001 cfg 0x101   v1 W from line 8
+        reader 2: 8-31 8:6
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk 13  cbp *  KT1 *  KT2 *  A3B1 *  REF 13  K30 *
+   1002 cfg 0x101   v1 W from line 20
+        reader 2: 20-31 20:6
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+   1003 cfg 0x101   v2 W ends line 30
+        reader 1: 0-30 0:6
+        A1B1 14  A1B2 14  A2B2 14  A2B1 14  STICKY *  ONE 14  lt1 14  allk 14  cbp 14  KT1 14  KT2 14  A3B1 14  REF 14  K30 *
+   1004 cfg 0x101   v3 lt k1 ends 30
+        reader 0: 0-30 0:0
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+   1005 cfg 0x101   v3 lt k2 ends 30
+        reader 0: 0-30 0:1
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+   1006 cfg 0x101   v3 lt k1 kept
+        reader 0: 0-31 0:0
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+   1007 cfg 0x101   v4 evict h14
+        reader 14: 0-31 0:3
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk 11  cbp *  KT1 *  KT2 *  A3B1 *  REF 11  K30 *
+   1008 cfg 0x101   v4 evict h16
+        reader 16: 0-9 0:3, 10-18 10:3, 19-26 19:3, 27-31 27:3
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY 10  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+   1009 cfg 0x101   v5 two readers W2 from 0
+        reader 0: 0-31 0:0
+        reader 1: 0-31 0:3
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE 52  lt1 *  allk 43  cbp *  KT1 *  KT2 *  A3B1 *  REF 43  K30 *
+   1010 cfg 0x101   v5 two readers W2 from 16
+        reader 0: 0-31 0:0
+        reader 2: 16-31 16:3
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE 36  lt1 *  allk 36  cbp *  KT1 *  KT2 *  A3B1 *  REF 36  K30 *
+   1011 cfg 0x101   v6 W CacheBypass
+        reader 1: 0-31 0:6
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk 14  cbp 14  KT1 *  KT2 *  A3B1 *  REF 14  K30 *
+   1012 cfg 0x101   v7 stuck + reader
+        reader 1: 0-27 0:6, 28-31 zero   [alpha 0 from line 28]
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk 14  cbp *  KT1 *  KT2 *  A3B1 *  REF 14  K30 *
+        stuck alpha: queue: X #171, W's first run after it #263 (line 28), visit 208 of 230 (W's visit; place 0: the visit starts with it); measured alpha 0 from line 28: the same line
+   1013 cfg 0x101   v8 KS hit setter
+        reader 21: 0 0:0
+        reader 42: 1 1:0
+        reader 63: 2 2:0
+        reader 84: 3 3:0
+        reader 105: 4 4:0
+        reader 126: 5 5:0
+        reader 147: 6 6:0
+        reader 168: 7 7:0
+        reader 189: 8 8:0
+        reader 210: 9 9:0
+        reader 231: 10 10:0
+        reader 252: 11 11:0
+        reader 273: 12 12:0
+        reader 294: 13 13:0
+        reader 315: 14 14:0
+        reader 336: 15 15:0
+        reader 357: 16 16:0
+        reader 378: 17 17:0
+        reader 399: 18 18:0
+        reader 420: 19 19:0
+        reader 441: 20 20:0
+        reader 462: 21 21:0
+        reader 483: 22 22:0
+        reader 504: 23 23:0
+        reader 525: 24 24:0
+        reader 546: 25 25:0
+        reader 567: 26 26:0
+        reader 588: 27 27:0
+        reader 609: 28 28:0
+        reader 630: 29 29:0
+        reader 651: 30 30:0
+        reader 672: 31 31:0
+        A1B1 *  A1B2 *  A2B2 26  A2B1 26  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 26  A3B1 *  REF *  K30 *
+        KS(y) against R(y), lines 1-31: ....2....2....2....2....2....2.  (2 before R's set-up, B during it, ? at R's first run, A after; . queued before R)
+   1014 cfg 0x101   v8 KS control
+        reader 20: 0 0:0
+        reader 42: 1 1:0
+        reader 64: 2 2:0
+        reader 86: 3 3:0
+        reader 108: 4 4:0
+        reader 130: 5 5:0
+        reader 152: 6 6:0
+        reader 174: 7 7:0
+        reader 196: 8 8:0
+        reader 218: 9 9:0
+        reader 240: 10 10:0
+        reader 262: 11 11:0
+        reader 284: 12 12:0
+        reader 306: 13 13:0
+        reader 328: 14 14:0
+        reader 350: 15 15:0
+        reader 372: 16 16:0
+        reader 394: 17 17:0
+        reader 416: 18 18:0
+        reader 438: 19 19:0
+        reader 460: 20 20:0
+        reader 482: 21 21:0
+        reader 504: 22 22:0
+        reader 526: 23 23:0
+        reader 548: 24 24:0
+        reader 570: 25 25:0
+        reader 592: 26 26:0
+        reader 614: 27 27:0
+        reader 636: 28 28:0
+        reader 658: 29 29:0
+        reader 680: 30 30:0
+        reader 702: 31 31:0
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+   1015 cfg 0x101   v9 block n6 R kept
+        reader 19: 24-31 s0
+        A1B1 *  A1B2 0  A2B2 *  A2B1 0  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 0  KT2 *  A3B1 0  REF *  K30 *
+        look-ahead: steps s0>s1..sn>C 61 0 0 0 49 74 37; s2..s6 under 32 clk in a row from s2: 3 of 5 -> L 4, la in {3, 4}; YES: the look-ahead passed R (A1B2 / KT1 predict s3|s4, A1B1 s0); tail s5..s6 median 74 clk a step (against SU_OFS 64)
+   1016 cfg 0x101   v9 block n14 R kept
+        reader 19: 24-31 s0
+        A1B1 *  A1B2 0  A2B2 *  A2B1 0  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 0  KT2 *  A3B1 0  REF *  K30 *
+        look-ahead: steps s0>s1..sn>C 74 0 0 0 25 74 49 74 49 74 49 62 49 87 37; s2..s14 under 32 clk in a row from s2: 4 of 13 -> L 5, la in {4, 5}; YES: the look-ahead passed R (A1B2 / KT1 predict s4|s5, A1B1 s0); tail s6..s14 median 62 clk a step (against SU_OFS 64); the pixels read s0 (reported only: the depth is not fitted to them; with n = 6 every la >= 6 gives s6, so only n = 14 tells the depth from the pixels)
+   1017 cfg 0x101   v9 no block n6 R kept
+        reader 19: 24-31 s0
+        A1B1 *  A1B2 0  A2B2 *  A2B1 * (u 8)  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 0  KT2 *  A3B1 * (u 8)  REF *  K30 *
+        look-ahead: steps s0>s1..sn>C 38 0 38 76 63 76 38; s2..s6 under 32 clk in a row from s2: 1 of 5 -> L 2, la in {1, 2}; YES: the look-ahead passed R (A1B2 / KT1 predict s1|s2, A1B1 s0); tail s3..s6 median 76 clk a step (against SU_OFS 64)
+   1018 cfg 0x101   v9 block n6 R 1 line
+        reader 19: 24 s0
+        A1B1 *  A1B2 0  A2B2 *  A2B1 0  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 0  KT2 *  A3B1 0  REF *  K30 *
+        look-ahead: steps s0>s1..sn>C 12 0 0 0 12 12 37; s2..s6 under 32 clk in a row from s2: 5 of 5 (every one: the look-ahead covers every setter) -> L 6, la in {5, 6}; YES: the look-ahead passed R (A1B2 / KT1 predict s5|s6, A1B1 s0)
+   1019 cfg 0x101   v8 KS hit setter next to R
+        reader 21: 0 0:0
+        reader 42: 1 1:0
+        reader 63: 2 2:0
+        reader 84: 3 3:0
+        reader 105: 4 4:0
+        reader 126: 5 5:0
+        reader 147: 6 6:0
+        reader 168: 7 7:0
+        reader 189: 8 8:0
+        reader 210: 9 9:0
+        reader 231: 10 10:0
+        reader 252: 11 11:0
+        reader 273: 12 12:0
+        reader 294: 13 13:0
+        reader 315: 14 14:0
+        reader 336: 15 15:0
+        reader 357: 16 16:0
+        reader 378: 17 17:0
+        reader 399: 18 18:0
+        reader 420: 19 19:0
+        reader 441: 20 20:0
+        reader 462: 21 21:0
+        reader 483: 22 22:0
+        reader 504: 23 23:0
+        reader 525: 24 24:0
+        reader 546: 25 25:0
+        reader 567: 26 26:0
+        reader 588: 27 27:0
+        reader 609: 28 28:0
+        reader 630: 29 29:0
+        reader 651: 30 30:0
+        reader 672: 31 31:0
+        A1B1 *  A1B2 *  A2B2 26  A2B1 26  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 26  A3B1 *  REF *  K30 *
+        KS(y) against R(y), lines 1-31: ....2....2....2....2....2....2.  (2 before R's set-up, B during it, ? at R's first run, A after; . queued before R)
+   1020 cfg 0x101   v8 KS before R (timing-free)
+        reader 21: 0 KS
+        reader 42: 1 1:0
+        reader 63: 2 2:0
+        reader 84: 3 3:0
+        reader 105: 4 4:0
+        reader 126: 5 5:0
+        reader 147: 6 6:0
+        reader 168: 7 7:0
+        reader 189: 8 8:0
+        reader 210: 9 9:0
+        reader 231: 10 10:0
+        reader 252: 11 11:0
+        reader 273: 12 12:0
+        reader 294: 13 13:0
+        reader 315: 14 14:0
+        reader 336: 15 15:0
+        reader 357: 16 16:0
+        reader 378: 17 17:0
+        reader 399: 18 18:0
+        reader 420: 19 19:0
+        reader 441: 20 20:0
+        reader 462: 21 21:0
+        reader 483: 22 22:0
+        reader 504: 23 23:0
+        reader 525: 24 24:0
+        reader 546: 25 25:0
+        reader 567: 26 26:0
+        reader 588: 27 27:0
+        reader 609: 28 28:0
+        reader 630: 29 29:0
+        reader 651: 30 30:0
+        reader 672: 31 31:0
+        A1B1 *  A1B2 *  A2B2 26  A2B1 26  STICKY *  ONE *  lt1 *  allk 26  cbp *  KT1 *  KT2 26  A3B1 *  REF 26  K30 *
+        KS(y) between s(y) and R's set-up, lines 1-31: ssss+ssss+ssss+ssss+ssss+ssss+s  (+ both by a step, s not after s(y), l not before lo, . queued after R)
+   2000 cfg 0x10101 v0 W first (P0) k7
+        reader 2: 0-11 P0, 12-24 11:6, 25-31 24:6
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY 12  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+   2001 cfg 0x10101 v1 W from line 8
+        reader 2: 8-20 8:6, 21-31 21:6
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY 13  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+   2002 cfg 0x10101 v1 W from line 20
+        reader 2: 20-31 20:6
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+   2003 cfg 0x10101 v2 W ends line 30
+        reader 1: 0-13 0:6, 14-27 14:6, 28-30 28:6
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY 14  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+   2004 cfg 0x10101 v3 lt k1 ends 30
+        reader 0: 0-30 0:0
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+   2005 cfg 0x10101 v3 lt k2 ends 30
+        reader 0: 0-30 0:1
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+   2006 cfg 0x10101 v3 lt k1 kept
+        reader 0: 0-31 0:0
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+   2007 cfg 0x10101 v4 evict h14
+        reader 14: 0-10 0:3, 11-19 11:3, 20-28 20:3, 29-31 29:3
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY 11  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+   2008 cfg 0x10101 v4 evict h16
+        reader 16: 0-9 0:3, 10-18 10:3, 19-26 19:3, 27-31 27:3
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY 10  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+   2009 cfg 0x10101 v5 two readers W2 from 0
+        reader 0: 0-19 0:0, 20-31 20:0
+        reader 1: 0-22 0:3, 23-31 23:3
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY 43  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+   2010 cfg 0x10101 v5 two readers W2 from 16
+        reader 0: 0-19 0:0, 20-31 20:0
+        reader 2: 16-31 16:3
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY 36  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+   2012 cfg 0x10101 v7 stuck + reader
+        reader 1: 0-13 0:6, 14-27 14:6, 28-31 zero   [alpha 0 from line 28]
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY 14  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+        stuck alpha: queue: X #171, W's first run after it #263 (line 28), visit 208 of 230 (W's visit; place 0: the visit starts with it); measured alpha 0 from line 28: the same line
+   2013 cfg 0x10101 v8 KS hit setter
+        reader 21: 0 0:0
+        reader 42: 1 1:0
+        reader 63: 2 2:0
+        reader 84: 3 3:0
+        reader 105: 4 4:0
+        reader 126: 5 5:0
+        reader 147: 6 6:0
+        reader 168: 7 7:0
+        reader 189: 8 8:0
+        reader 210: 9 9:0
+        reader 231: 10 10:0
+        reader 252: 11 11:0
+        reader 273: 12 12:0
+        reader 294: 13 13:0
+        reader 315: 14 14:0
+        reader 336: 15 15:0
+        reader 357: 16 16:0
+        reader 378: 17 17:0
+        reader 399: 18 18:0
+        reader 420: 19 19:0
+        reader 441: 20 20:0
+        reader 462: 21 21:0
+        reader 483: 22 22:0
+        reader 504: 23 23:0
+        reader 525: 24 24:0
+        reader 546: 25 25:0
+        reader 567: 26 26:0
+        reader 588: 27 27:0
+        reader 609: 28 28:0
+        reader 630: 29 29:0
+        reader 651: 30 30:0
+        reader 672: 31 31:0
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+        KS(y) against R(y), lines 1-31: ....A....A....A....A....A....A.  (2 before R's set-up, B during it, ? at R's first run, A after; . queued before R)
+   2014 cfg 0x10101 v8 KS control
+        reader 20: 0 0:0
+        reader 42: 1 1:0
+        reader 64: 2 2:0
+        reader 86: 3 3:0
+        reader 108: 4 4:0
+        reader 130: 5 5:0
+        reader 152: 6 6:0
+        reader 174: 7 7:0
+        reader 196: 8 8:0
+        reader 218: 9 9:0
+        reader 240: 10 10:0
+        reader 262: 11 11:0
+        reader 284: 12 12:0
+        reader 306: 13 13:0
+        reader 328: 14 14:0
+        reader 350: 15 15:0
+        reader 372: 16 16:0
+        reader 394: 17 17:0
+        reader 416: 18 18:0
+        reader 438: 19 19:0
+        reader 460: 20 20:0
+        reader 482: 21 21:0
+        reader 504: 22 22:0
+        reader 526: 23 23:0
+        reader 548: 24 24:0
+        reader 570: 25 25:0
+        reader 592: 26 26:0
+        reader 614: 27 27:0
+        reader 636: 28 28:0
+        reader 658: 29 29:0
+        reader 680: 30 30:0
+        reader 702: 31 31:0
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+   2015 cfg 0x10101 v9 block n6 R kept
+        reader 19: 24-31 s0
+        A1B1 *  A1B2 0  A2B2 *  A2B1 0  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 0  KT2 *  A3B1 0  REF *  K30 *
+        look-ahead: steps s0>s1..sn>C 61 0 0 0 37 86 37; s2..s6 under 32 clk in a row from s2: 3 of 5 -> L 4, la in {3, 4}; YES: the look-ahead passed R (A1B2 / KT1 predict s3|s4, A1B1 s0); tail s5..s6 median 86 clk a step (against SU_OFS 64)
+   2016 cfg 0x10101 v9 block n14 R kept
+        reader 19: 24-31 s0
+        A1B1 *  A1B2 0  A2B2 *  A2B1 0  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 0  KT2 *  A3B1 0  REF *  K30 *
+        look-ahead: steps s0>s1..sn>C 63 0 0 13 38 88 50 114 13 88 50 76 63 76 38; s2..s14 under 32 clk in a row from s2: 3 of 13 -> L 4, la in {3, 4}; YES: the look-ahead passed R (A1B2 / KT1 predict s3|s4, A1B1 s0); tail s5..s14 median 76 clk a step (against SU_OFS 64); the pixels read s0 (reported only: the depth is not fitted to them; with n = 6 every la >= 6 gives s6, so only n = 14 tells the depth from the pixels)
+   2017 cfg 0x10101 v9 no block n6 R kept
+        reader 19: 24-31 s0
+        A1B1 *  A1B2 0  A2B2 *  A2B1 * (u 8)  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 0  KT2 *  A3B1 * (u 8)  REF *  K30 *
+        look-ahead: steps s0>s1..sn>C 36 0 36 72 48 84 36; s2..s6 under 32 clk in a row from s2: 1 of 5 -> L 2, la in {1, 2}; YES: the look-ahead passed R (A1B2 / KT1 predict s1|s2, A1B1 s0); tail s3..s6 median 72 clk a step (against SU_OFS 64)
+   2018 cfg 0x10101 v9 block n6 R 1 line
+        reader 19: 24 s0
+        A1B1 *  A1B2 0  A2B2 *  A2B1 0  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 0  KT2 *  A3B1 0  REF *  K30 *
+        look-ahead: steps s0>s1..sn>C 0 12 0 0 0 25 37; s2..s6 under 32 clk in a row from s2: 5 of 5 (every one: the look-ahead covers every setter) -> L 6, la in {5, 6}; YES: the look-ahead passed R (A1B2 / KT1 predict s5|s6, A1B1 s0)
+   2019 cfg 0x10101 v8 KS hit setter next to R
+        reader 21: 0 0:0
+        reader 42: 1 1:0
+        reader 63: 2 2:0
+        reader 84: 3 3:0
+        reader 105: 4 4:0
+        reader 126: 5 5:0
+        reader 147: 6 6:0
+        reader 168: 7 7:0
+        reader 189: 8 8:0
+        reader 210: 9 9:0
+        reader 231: 10 10:0
+        reader 252: 11 11:0
+        reader 273: 12 12:0
+        reader 294: 13 13:0
+        reader 315: 14 14:0
+        reader 336: 15 15:0
+        reader 357: 16 16:0
+        reader 378: 17 17:0
+        reader 399: 18 18:0
+        reader 420: 19 19:0
+        reader 441: 20 20:0
+        reader 462: 21 21:0
+        reader 483: 22 22:0
+        reader 504: 23 23:0
+        reader 525: 24 24:0
+        reader 546: 25 25:0
+        reader 567: 26 26:0
+        reader 588: 27 27:0
+        reader 609: 28 28:0
+        reader 630: 29 29:0
+        reader 651: 30 30:0
+        reader 672: 31 31:0
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+        KS(y) against R(y), lines 1-31: ....A....A....A....A....A....A.  (2 before R's set-up, B during it, ? at R's first run, A after; . queued before R)
+   2020 cfg 0x10101 v8 KS before R (timing-free)
+        reader 21: 0 KS
+        reader 42: 1 1:0
+        reader 63: 2 2:0
+        reader 84: 3 3:0
+        reader 105: 4 4:0
+        reader 126: 5 KS
+        reader 147: 6 6:0
+        reader 168: 7 7:0
+        reader 189: 8 8:0
+        reader 210: 9 9:0
+        reader 231: 10 KS
+        reader 252: 11 11:0
+        reader 273: 12 12:0
+        reader 294: 13 13:0
+        reader 315: 14 14:0
+        reader 336: 15 KS
+        reader 357: 16 16:0
+        reader 378: 17 17:0
+        reader 399: 18 18:0
+        reader 420: 19 19:0
+        reader 441: 20 KS
+        reader 462: 21 21:0
+        reader 483: 22 22:0
+        reader 504: 23 23:0
+        reader 525: 24 24:0
+        reader 546: 25 KS
+        reader 567: 26 26:0
+        reader 588: 27 27:0
+        reader 609: 28 28:0
+        reader 630: 29 29:0
+        reader 651: 30 KS
+        reader 672: 31 31:0
+        A1B1 *  A1B2 *  A2B2 *  A2B1 *  STICKY *  ONE *  lt1 *  allk *  cbp *  KT1 *  KT2 *  A3B1 *  REF *  K30 *
+        KS(y) between s(y) and R's set-up, lines 1-31: ssss+ssss+ssss+ssss+ssss+ssss+s  (+ both by a step, s not after s(y), l not before lo, . queued after R)
+   all scenes: A1B1 1604/1705  A1B2 1529/1705  A2B2 1496/1705  A2B1 1437/1705 (u 16)  STICKY 1490/1705  ONE 1534/1705  lt1 1574/1705  allk 1227/1705  cbp 1555/1705  KT1 1499/1705  KT2 1466/1705  A3B1 1545/1705 (u 16)  REF 1149/1705  K30 1681/1705

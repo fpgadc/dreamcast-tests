@@ -68,7 +68,18 @@
                                           tspAlphaStuck); SPAN_SORT_CFG is set by the program to 0x101, 0x10101 or 0 only
                                           (never 0x100 / 0x10001: they hang). TM_D19_PART 1: the measured scenes only, 2:
                                           the palette clock scenes only. pvr-tests/timemeas/d19.py reads them */
-#if defined(TM_SETUPK2) || defined(TM_D19)
+/* #define TM_D20 */                   /* only the D20 (1) probe (2026-12-13, polly2-rtl docs/PLAN.md D20 (1)): when the TSP's
+                                          kept (cached) set-up of a bump map without the offset bit takes the offset colour
+                                          it is lit by (K-OWN), and when it is taken again: the setters' write point (set-up
+                                          or shading: a kept setter that hits), the reader's capture point (its set-up or its
+                                          first run: set-ups run ahead behind a slow block), re-taking (a reader that ends
+                                          above the tile's last line, eviction, the last-two-keys lookup, the CacheBypass
+                                          bit, a reader from a later line, two kept readers) and the stuck alpha on the
+                                          same reader; SPAN_SORT_CFG 0, 0x101 and 0x10101 only, set by the program (never
+                                          0x100 / 0x10001: they hang); D20_CFG / D20_SI0 / D20_SI1 one slice a run (scene
+                                          11, v 6, the CacheBypass bit on a bump sprite, only in a slice of its own).
+                                          pvr-tests/timemeas/d20.py reads the log */
+#if defined(TM_SETUPK2) || defined(TM_D19) || defined(TM_D20)
 #define TM_ORDER
 #endif
 #define NUM_LAYOUTS 17
@@ -869,7 +880,7 @@ static void order_go(const char *what, int k, int ntiles) {
 }
 #endif
 
-#ifdef TM_D19
+#if defined(TM_D19) || defined(TM_D20)
 #ifndef D19_F6_REPS
 #define D19_F6_REPS 4                   /* renders of each family 6 scene, sort off (review 3, P2: the repeat spread) */
 #endif
@@ -1512,6 +1523,244 @@ static void run_all(void) {
             tex = tex_keep;
         }
 #endif
+        TM_REG_WR(SPAN_SORT_CFG_addr, 0x101u);
+    }
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
+    printf("T end\n");
+    return;
+#endif
+
+#ifdef TM_D20
+    /* ---- D20 (TM_D20, 2026-12-13): the console probe of polly2-rtl docs/PLAN.md D20 (1) (owner: «Probe kai meta
+       refsw3»), before refsw3 takes K-OWN. D19 (c) family 4 found that a bump map drawn without the offset bit (the
+       reader, d19_reader: its alpha in the 8888 readback is the kept alpha K1) shows, sort off and with 0x101, the offset
+       colour of the setter before its FIRST set-up on every line (K-OWN), and with the TSP cache bypassed (0x10101) the
+       setter before each of its set-ups (refsw3's sorter order). Which of two registers carries it, and when the kept
+       set-up takes it, decide what refsw3 and polly2-rtl implement:
+         A  where the last offset colour is written: A1 by a setter's SET-UP (a kept setter that hits writes nothing;
+            the register's time line is the set-up order), or A2 by a setter's SHADING (every run, hits too: refsw3's
+            offsKept, but in the clocked order);
+         B  when a reader's set-up takes it: B1 at its set-up, or B2 at its first run (later by the set-ups done ahead).
+       Every scene is one tile of sprites at one depth, compare ALWAYS, no two overlapping; palette clock sprites (C,
+       order_go) and setters (S, 8 bpp palette decal with an offset colour of alpha only: their pixels are the clock
+       too); the setters' alpha codes are absolute: 7 y + i + 2 (line y, place i < 7 on the line), 240 P0, 250 KS,
+       200 + j the block scene's s_j. "D id 8 v k p", id = 1000 cfg + scene, cfg 0 SPAN_SORT_CFG 0, 1 0x101, 2 0x10101.
+       d20.py scene() is the reference and has each hypothesis's prediction.
+         v 0 (k 7)  W first on line 0: P0 at (0, 0), W x 1 .. 24 (all lines, kept), k setters a line at x 25 .. 31, H a
+                    clock column x 0 lines 1 .. 31: W's set-up is before every line's setters (K-OWN: P0 on all lines)
+         v 1 (7, y0) W from line y0 (kept): H x 0, k setters x 1 .. 7, W x 8 .. 31 lines y0 .. 31 (a clock above)
+         v 2 (7, 0) W ends on line 30 (a transient set-up, E-BOTTOM): set up again on every line it is not found
+         v 3 (k, p)  the last-two-keys lookup: k setters x 0 .. k - 1, W the rest, lines 0 .. 30 (p 0) or 0 .. 31 (p 1,
+                    kept); k 1: W is one of the last two keys at each of its look-ups
+         v 4 (4, h)  eviction: h kept clock columns, 4 setters, W (h 14: 15 kept entries; h 16: 17, every one misses)
+         v 5 (3, y0) two kept readers: a setter at x 0, W1 x 1 .. 12, 3 setters x 13 .. 15, W2 x 16 .. 31 from line y0
+         v 6 (7, 0)  v 1 with y0 0 and W's CacheBypass bit (ISP/TSP word bit 21). NOT run before on a console in this
+                    combination: T7b set the bit only with SPAN_SORT_CFG 0x101, on sprites only untextured / 565 / 565
+                    offset, on bump maps only as quads; never a bump sprite, never with 0 / 0x10101. So v 6 is emitted on
+                    a console only in a slice of its own (D20_CFG set, D20_SI0 = D20_SI1 = 11), never with 0x10101
+                    (the cache is bypassed there anyway: no hypothesis tells it apart), and run last (0x101, then 0)
+         v 7 (7, 0)  v 1 with y0 0 and the stuck alpha (D19 v 9's untextured trigger in the last setter's place on line
+                    16): the reader shows its kept alpha until its first pixel after the trigger, 0 from there
+         v 8 (0, p)  A: line y: s(y) x 0, 18 one-pixel clocks x 1 .. 18, a one-line reader R(y) x 19 .. 22, a clock x 23,
+                    KS a kept setter column x 24 (p 0; p 1: one-line setters there, the control), a kept clock block
+                    x 25 .. 31: KS(y) is a hit and passes the waiting misses before it (T6), R(y) among them, s(y) not
+                    (20 runs back): A1 R(y) = s(y), A2 R(y) = KS where KS(y) was shaded before R(y); p 2: the margin
+                    scene, KS at x 23 directly after R(y) (it passes R(y) alone) and the clock at x 24. R(y) is not
+                    measured: d20.py puts it between the clocks around it by R's set-up, measured on p 1's lines;
+                    p 3: the timing-free split of A1 from A2 (review round 3, P2): line y: s(y) x 0, 16 one-pixel
+                    clocks x 1 .. 16 (s(y) 17 misses back: more than the overtaking's reach of 15), KS x 17 (kept,
+                    a hit from line 1), 2 one-pixel clocks x 18 .. 19, R(y) x 20 .. 23, a clock x 24, the kept clock
+                    block x 25 .. 31: KS(y) is queued after s(y) and before R(y), so it is shaded after s(y) and
+                    before R(y)'s set-up starts, whatever B is: A1 R(y) = s(y), A2 (B1 or B2) R(y) = KS
+         v 9 (n, p)  B: a clock over lines 0 .. 14, line 15: P0 at x 0, 14 one-pixel clocks, a clock (P0 is 17 set-ups
+                    before R, more than the look-ahead), a slow block over lines 16 .. 23 (p bit 0: 565,
+                    8 texels a pixel, D19's d19a block b 0, ~11 set-ups done ahead behind it; else a clock), line 24:
+                    s_0 x 0, R x 1 .. 4 (lines 24 .. 31; p bit 1: line 24 only), n setters s_1 .. s_n, a clock; A1 B1
+                    R = s_0, A2 B2 s_0, A1 B2 s_{L-1} | s_L and A2 B1 the setter L set-ups before R, L the set-ups done
+                    ahead read from EACH scene's own clock steps on line 24 (d20.py scene_la; the no-block control's 32 x 8
+                    clock lets set-ups run ahead too). B splits only where L >= 2 (expected behind the block); else
+                    B1 and B2 are the same pixels everywhere
+       TM_D20_OWN (emission only): every primitive untextured in a colour of its own (d20.py --check). */
+    {
+        static const format_t pal_fmt = { "palette 8 bpp decal", OP, 1, 0, 0, PixelFmt_Pal8, 0, 0, 0, P0, 1, 0 };
+        static const format_t pal_ofs = { "palette 8 bpp decal offset", OP, 1, 0, 1, PixelFmt_Pal8, 0, 0, 0, P0, 1, 0 };
+        static const format_t unt = { "untextured", OP, 0, 0, 0, 0, 0, 0, 0, P0, 1, 0 };
+        static const short scn[][3] = {         /* v, k, p */
+            { 0, 7, 0 }, { 1, 7, 8 }, { 1, 7, 20 }, { 2, 7, 0 }, { 3, 1, 0 }, { 3, 2, 0 }, { 3, 1, 1 },
+            { 4, 4, 14 }, { 4, 4, 16 }, { 5, 3, 0 }, { 5, 3, 16 }, { 6, 7, 0 }, { 7, 7, 0 },
+            { 8, 0, 0 }, { 8, 0, 1 }, { 9, 6, 1 }, { 9, 14, 1 }, { 9, 6, 0 }, { 9, 6, 3 }, { 8, 0, 2 }, { 8, 0, 3 },
+        };
+        static uint8_t zeros20[65536];
+        const uint32_t fbw = TM_REG_RD(FB_W_CTRL_addr);
+        const uint32_t tex_keep = tex, so_keep = sprite_offs;
+        int ci, si, y, j, n20 = 0, own20 = 0;
+#ifdef TM_D20_OWN
+        const int ncfg = 1;
+        own20 = 1;
+#else
+        const int ncfg = 3;
+#endif
+#define AC20(y_, i_) (7 * (y_) + (i_) + 2)
+#define D20C(x, y_, w, h) rect(own20 ? &unt : &pal_fmt, 1, DepthMode_Always, x, y_, w, h, front, n20++, own20)
+#define D20S(code, x, y_, w, h) do { sprite_offs = (uint32_t)(code) << 24; \
+            rect(own20 ? &unt : &pal_ofs, 1, DepthMode_Always, x, y_, w, h, front, n20++, own20); sprite_offs = 0; } while(0)
+#define D20R(x, y_, w, h) do { if(own20) rect(&unt, 1, DepthMode_Always, x, y_, w, h, front, n20, 1); \
+            else d19_reader(0, x, y_, w, h); \
+            n20++; } while(0)
+#define D20B(x, y_, w, h) rect(own20 ? &unt : &formats[23], 1, DepthMode_Always, x, y_, w, h, front, n20++, own20)
+#define D20X(x, y_) do { stick_blend = !own20; rect(&unt, 1, DepthMode_Always, x, y_, 1, 1, front, n20++, own20); \
+            stick_blend = 0; } while(0)
+        /* 128 KB of zeros: the clocks' and readers' texels (64 KB) and the 565 block's (256 x 256 x 2) */
+        tex = pvr_tex_alloc(2 * (int)sizeof(zeros20));
+        pvr_tex_load(tex, zeros20, sizeof(zeros20));
+        pvr_tex_load(tex + sizeof(zeros20), zeros20, sizeof(zeros20));
+        shad_decal = 1;
+        bg_fmt = &pal_fmt;
+        region_addr = ONE_TILE;
+#ifndef D20_SI0
+#define D20_SI0 0
+#endif
+#ifndef D20_SI1
+#define D20_SI1 9999
+#endif
+        for(ci = 0; ci < ncfg; ci++) {
+#ifdef D20_CFG
+            if(ci != D20_CFG) continue;
+#endif
+            TM_REG_WR(SPAN_SORT_CFG_addr, ci == 2 ? 0x10101u : ci ? 0x101u : 0u);
+            for(si = D20_SI0; si <= D20_SI1 && si < (int)(sizeof(scn) / sizeof(scn[0])); si++) {
+                const int v = scn[si][0], kk = scn[si][1], pp = scn[si][2];
+                const int id = 1000 * ci + si;
+                if(v == 6 && ci == 2)
+                    continue;               /* the bit with the cache bypassed: never (and nothing to tell apart) */
+#if !defined(TM_EMIT) && !(defined(D20_CFG) && D20_SI0 == 11 && D20_SI1 == 11)
+                if(v == 6)
+                    continue;               /* never run on a console: only in a slice of its own, run last */
+#endif
+                n20 = 0;
+                printf("D %d 8 %d %d %d\n", id, v, kk, pp);
+                ta_list_begin(ListType_Opaque);
+                sprite_offs = 0;
+                if(v == 0) {
+                    D20C(0, 1, 1, 31);
+                    D20S(240, 0, 0, 1, 1);
+                    D20R(1, 0, 31 - kk, 32);
+                    for(y = 0; y < 32; y++)
+                        for(j = 0; j < kk; j++)
+                            D20S(AC20(y, j), 32 - kk + j, y, 1, 1);
+                }
+                if(v == 1 || v == 2 || v == 6 || v == 7) {
+                    const int y0 = v == 1 ? pp : 0, h = v == 2 ? 31 - y0 : 32 - y0;
+                    D20C(0, 0, 1, 32);
+                    if(y0)
+                        D20C(kk + 1, 0, 31 - kk, y0);
+                    cbp_on = v == 6;
+                    D20R(kk + 1, y0, 31 - kk, h);
+                    cbp_on = 0;
+                    if(v == 2)
+                        D20C(kk + 1, 31, 31 - kk, 1);
+                    for(y = 0; y < 32; y++)
+                        for(j = 0; j < kk; j++) {
+                            if(v == 7 && y == 16 && j == kk - 1)
+                                D20X(1 + j, y);
+                            else
+                                D20S(AC20(y, j), 1 + j, y, 1, 1);
+                        }
+                }
+                if(v == 3) {
+                    D20R(kk, 0, 32 - kk, pp ? 32 : 31);
+                    if(!pp)
+                        D20C(kk, 31, 32 - kk, 1);
+                    for(y = 0; y < 32; y++)
+                        for(j = 0; j < kk; j++)
+                            D20S(AC20(y, j), j, y, 1, 1);
+                }
+                if(v == 4) {
+                    for(j = 0; j < pp; j++)
+                        D20C(j, 0, 1, 32);
+                    D20R(pp + kk, 0, 32 - pp - kk, 32);
+                    for(y = 0; y < 32; y++)
+                        for(j = 0; j < kk; j++)
+                            D20S(AC20(y, j), pp + j, y, 1, 1);
+                }
+                if(v == 5) {
+                    D20R(1, 0, 12, 32);
+                    if(pp)
+                        D20C(16, 0, 16, pp);
+                    D20R(16, pp, 16, 32 - pp);
+                    for(y = 0; y < 32; y++) {
+                        D20S(AC20(y, 0), 0, y, 1, 1);
+                        for(j = 0; j < kk; j++)
+                            D20S(AC20(y, 1 + j), 13 + j, y, 1, 1);
+                    }
+                }
+                if(v == 8 && pp == 3) {
+                    D20S(250, 17, 0, 1, 32);
+                    D20C(25, 0, 7, 32);
+                    for(y = 0; y < 32; y++) {
+                        D20S(AC20(y, 0), 0, y, 1, 1);
+                        for(j = 0; j < 16; j++)
+                            D20C(1 + j, y, 1, 1);
+                        for(j = 0; j < 2; j++)
+                            D20C(18 + j, y, 1, 1);
+                        D20R(20, y, 4, 1);
+                        D20C(24, y, 1, 1);
+                    }
+                }
+                if(v == 8 && pp != 3) {
+                    if(pp != 1)
+                        D20S(250, pp ? 23 : 24, 0, 1, 32);
+                    D20C(25, 0, 7, 32);
+                    for(y = 0; y < 32; y++) {
+                        D20S(AC20(y, 0), 0, y, 1, 1);
+                        for(j = 0; j < 18; j++)
+                            D20C(1 + j, y, 1, 1);
+                        D20R(19, y, 4, 1);
+                        D20C(pp == 2 ? 24 : 23, y, 1, 1);
+                        if(pp == 1)
+                            D20S(AC20(y, 1), 24, y, 1, 1);
+                    }
+                }
+                if(v == 9) {
+                    D20C(0, 0, 32, 15);
+                    D20S(240, 0, 15, 1, 1);
+                    for(j = 0; j < 14; j++)             /* P0 more set-ups before R than the look-ahead */
+                        D20C(1 + j, 15, 1, 1);
+                    D20C(15, 15, 17, 1);
+                    if(pp & 1)
+                        D20B(0, 16, 32, 8);
+                    else
+                        D20C(0, 16, 32, 8);
+                    D20S(200, 0, 24, 1, 1);
+                    D20R(1, 24, 4, pp & 2 ? 1 : 8);
+                    for(j = 0; j < kk; j++)
+                        D20S(201 + j, 5 + j, 24, 1, 1);
+                    D20C(5 + kk, 24, 27 - kk, 1);
+                    if(pp & 2)
+                        D20C(0, 25, 32, 7);
+                    else {
+                        D20C(0, 25, 1, 7);
+                        D20C(5, 25, 27, 7);
+                    }
+                }
+                TM_REG_WR(FB_W_CTRL_addr, (fbw & ~7u) | 6u);     /* the alpha read back: 8888 */
+                order_mask = 0xffffffffu;
+                order_go("d20", id, 1);
+                TM_REG_WR(FB_W_CTRL_addr, fbw);
+                order_mask = 0xffffffu;
+            }
+        }
+#undef AC20
+#undef D20C
+#undef D20S
+#undef D20R
+#undef D20B
+#undef D20X
+        (void)n20; (void)own20;
+        sprite_offs = so_keep;
+        shad_decal = 0;
+        bg_fmt = NULL;
+        tex = tex_keep;
         TM_REG_WR(SPAN_SORT_CFG_addr, 0x101u);
     }
     TM_REG_WR(FB_R_CTRL_addr, fb_r);

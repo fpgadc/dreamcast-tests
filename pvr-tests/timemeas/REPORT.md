@@ -1317,6 +1317,104 @@ Part 3 (run57, sort off, ids 118-150; offline-checked before: refsw3-offline 33 
   fam6_search.py's 12 settings, 4 seeds for rand) every one of lru / fifo / slru / plru / nru / rand predicts n of n
   exactly. So the size is pinned (16) and the policy among live entries is not.
 
+### D20 (1): when the kept offset colour is taken (`TM_D20`, 2026-12-13)
+
+D19 (c) family 4 found that a bump map drawn without the offset bit (the reader W) shows, sort off and with 0x101, the
+offset colour of the setter before its first set-up on every line. With the TSP cache bypassed (0x10101) it shows the
+setter before each of its set-ups. This probe pins the rule (polly2-rtl PLAN D20 (1), the owner's «Probe kai meta
+refsw3»). It asks two things:
+
+- **A**, where the last offset colour is written. A1: at a setter's SET-UP, so a kept setter that hits writes nothing.
+  A2: when a setter is shaded, hits too, in the clocked order. A3: when a miss is shaded.
+- **B**, when the reader takes it. B1: at its set-up. B2: at its first run. The owner's third point, its first pixel,
+  gives B2's pixels in every scene: a run is shaded whole.
+
+Variants: STICKY, ONE, lt1, allk, cbp, KT1, KT2, REF (the d20.py docstring). K30 was added after the run (below).
+
+The scenes: 21 scenes x SPAN_SORT_CFG 0 / 0x101 / 0x10101, 62 renders, one tile each, 8888 readback, palette clock.
+v 6 (CacheBypass on a bump sprite) never ran with 0x10101 and ran last, in slices of its own.
+
+| Run | What | Renders | Result |
+|---|---|---|---|
+| run75 | known-good check: D19 part 2, 0x10101, scene 104 (as in run74) | 1 | complete |
+| run76 | cfg 0, scenes 0-9 | 10 | complete |
+| run77 | cfg 0, scenes 10-20 (v 6 skipped) | 10 | complete |
+| run78 | 0x101, scenes 0-9 | 10 | complete |
+| run79 | 0x101, scenes 10-20 | 10 | complete |
+| run80 | 0x10101, scenes 0-9 | 10 | complete |
+| run81 | 0x10101, scenes 10-20 | 10 | complete |
+| run82 | 0x101, scene 11 (v 6, CacheBypass) | 1 | complete |
+| run83 | cfg 0, scene 11 (v 6, CacheBypass) | 1 | complete |
+
+Every run was about 9 s, one at a time, with each log checked (32 R lines a render, "T end") before the next upload.
+Offline first: each slice's exact console stream went through refsw3-offline ("T end", empty stderr; SPAN_SORT_CFG
+written only as 0 / 0x101 / 0x10101). `d20.py --check` on the own-colour build: 21 scenes, 0 bad. `--self`: 1726 of 1726.
+
+Table K (tables_d20.txt) gives the lines each hypothesis predicts right, of 1705 reader lines (v 7: lines before the
+stuck alpha):
+
+| Hypothesis | Lines right | Verdict |
+|---|---|---|
+| A1B1 | 1604 | holds wherever the store model is right (see K30 and v 0) |
+| **K30** (A1B1, a reader ending on line 30 kept) | **1681** | every scene but v 0 (24 lines) |
+| A1B2 / KT1 | 1529 / 1499 | refuted: 0 of 1 line in all 12 v 9 scenes |
+| A2B2 / A2B1 / KT2 | 1496 / 1437 / 1466 | refuted: scenes 20, 13, 19 (and their 0x101 lines) |
+| A3B1 | 1545 | refuted: 0 in v 9 when the look-ahead passes R (L >= 2) |
+| STICKY | 1490 | refuted: eviction (8: 1 of 32, 1008: 10) and every 0x10101 scene |
+| ONE | 1534 | refuted: two readers keep their own colours (9 / 1009 / 10 / 1010) |
+| lt1 | 1574 | not decided (scene 4's W turned out to be kept: K30) |
+| allk / cbp / REF | 1227 / 1555 / 1149 | refuted |
+
+- **A1, timing-free (scene 20, v 8 p 3, added for the review).** KS(y) is queued after s(y), 17 misses back, and two
+  misses before R(y). The clock shows s(y) < KS(y) < R's set-up on all 31 lines (sort off). The console's R(y) = s(y)
+  on lines 1-30, so A1 holds (32 / 32); every A2 gets 2 / 32. At 0x101 the 6 lines where the sorter queues the same
+  order ('+') agree.
+- **A1 with the clock (scenes 13 / 19).** KS(y) is shaded a step or more before R(y)'s set-up starts on 30 of 31 lines
+  ('2'). R(y) = s(y), so A1 holds and A2 gets 2 / 32. At 0x101, 1013 / 1019 have 6 such lines each.
+- **B1 (scenes 15-18 x 3 cfg).** On line 24 the clock shows the setters s_1 .. s_L set up ahead of R's first run. L is
+  2-7 in every one of the 12 scenes: sort off L 5 / 7 / 4 / 6, 0x101 4 / 5 / 2 / 6, 0x10101 4 / 4 / 2 / 6. R shows
+  s_0 in all 12, so A1B1 holds, and A1B2, KT1 and A3B1 get 0. The reader takes the colour at its SET-UP. Its first
+  run and first pixel are refuted.
+- **K30.** A W of 24 x 31 / 31 x 31 that ends on line 30 (v 2, v 3 p 0) shows line 0's setter on all 31 lines, at
+  sort off and 0x101, as a kept entry would. The line period gives the same answer: scene 3 449 clk against scene 1
+  (kept W) 453; scene 5 (2 setters a line) 123 = 2 x 64, with no 49-clock bump set-up. E-BOTTOM as modelled (kept
+  only if y + h >= 32) does not fit this reader. The 1x1 setters on line 30 still behave as not kept: kept, they
+  would evict W on line 31 in scenes 7 / 20. The boundary between D19's 1x16 on lines 0-15 (missing) and this reader
+  is not pinned.
+- **v 0 (open).** W covers x 1..24 on all 32 lines and is kept, with 7 setters to its right on each line. Sort off,
+  it is set up again on lines 15 and 30: the line's setters start 49 clk late, and W shows 14:6, then 29:6. Each
+  re-setup is followed by a ~1230 clk gap (line period 1685 against ~450). Lines 16-18 then repeat the tile start's
+  ramp (12 / 37 / 160 clk, as lines 1-3). At 0x101 the same happens once, on line 25. The capture is still A1B1's
+  (the setter set up last before W's set-up). Neither store model has a trigger for it; v 1 (setters to W's left)
+  has a ~1000 clk gap on line 9 with no re-setup.
+- **The stuck alpha (scenes 12 / 1012 / 2012).** Sort off the alpha turns 0 from line 19, as the overtaking model
+  gives (queue order 16). At 0x101 / 0x10101 it turns 0 from line 28: W's first queued run after the trigger, which
+  starts visit 208 of 230. W's kept colour stays the one taken at its set-up (0:6). This reconciles D19's "line 0's
+  colour, stuck from line 24". The stuck alpha is a live per-run flag in the clocked order (D20 (2)). The kept offset
+  colour is a separate value taken at the set-up.
+- **CacheBypass (v 6, 11 / 1011).** W with the bit set reads 0:6 on all lines, as without it. The bit does not change
+  the kept colour (cbp 14 / 32 at 0x101).
+
+**The rule** (K30's store aside):
+
+- One last-offset-colour register is written by the SET-UP of every primitive with the offset bit, in the order the
+  store sets primitives up: the queue order of the misses. A hit writes nothing.
+- A reader takes the register's value at each of its set-ups and uses it on every run until it is set up again.
+- A set-up happens on a first use in the tile, on a transient re-setup, after an eviction from the 16 kept entries,
+  and on every use with 0x10101.
+- No clock is needed for this colour: the set-ups are in queue order. A3B2 gives the same pixels in every scene.
+
+Open:
+
+- K30's boundary.
+- v 0's periodic re-setup.
+- LTN 1 / 2: the transient reader of scene 4 was kept.
+
+    TEST_DEFS="-DTM_D20 -DD20_CFG=0 -DD20_SI0=0 -DD20_SI1=9" bash run2.sh timemeas hw=<ip>    # one slice (cfg 0 / 1 / 2)
+    TEST_DEFS="-DTM_D20 -DD20_CFG=1 -DD20_SI0=11 -DD20_SI1=11" bash run2.sh timemeas hw=<ip>  # v 6, a slice of its own
+    python3 pvr-tests/timemeas/d20.py fit/timemeas_logs/timemeas_run76_d20_cfg0_s0-9.log+...+timemeas_run83_d20_cfg0_s11_cbp.log
+    python3 pvr-tests/timemeas/d20.py --check <tm-d20c through refsw3-offline> ; --self <tm-d20 through refsw3-offline>
+
 ## Not known
 
 - What makes runs cost more when more than about 12 different triangles are on a line (not the store: T6).
