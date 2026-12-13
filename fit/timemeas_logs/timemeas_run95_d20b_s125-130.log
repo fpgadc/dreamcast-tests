@@ -1,0 +1,334 @@
+Console enabled
+Upload </tmp/pvr_tests/d20b_s125-130/timemeas/build/hw.elf>
+File format is ELF, start address is 0x8c010000
+Section .text, lma 0x8c010000, size 282372
+dcload-ip 2.0.3 using Broadband Adapter (HIT-0400)
+Section .init, lma 0x8c054f04, size 54
+Section .fini, lma 0x8c054f3c, size 42
+Section .rodata, lma 0x8c054f68, size 52396
+Section .eh_frame, lma 0x8c061c14, size 452
+Section .ctors, lma 0x8c061e58, size 8
+Section .dtors, lma 0x8c061e60, size 8
+Section .data, lma 0x8c061e80, size 11884
+Section .got, lma 0x8c064cec, size 12
+Transferred 347228 bytes at 13491368.973423 bytes / sec
+Executing at <0xac010000>
+Sending execute command (0xac010000, console=1, cdfsredir=0)...executing
+
+--
+KallistiOS v2.1.0
+  Git revision: a02b86e8
+  Tue Mar  3 18:50:08 EET 2026
+  <builder>:/opt/toolchains/dc/kos
+  sh-elf-gcc (GCC) 13.2.0
+thd: pre-emption enabled, HZ=100
+maple: active drivers:
+    Dreameye (Camera): Camera
+    Sound Input Peripheral: Microphone
+    PuruPuru (Vibration) Pack: JumpPack
+    VMU Driver: Clock, LCD, MemoryCard
+    Mouse Driver: Mouse
+    Keyboard Driver: Keyboard
+    Controller Driver: Controller
+    Lightgun: LightGun
+  DMA Buffer at ac307620
+vid_set_mode: 640x480 VGA with 1 framebuffers.
+dc-load console support enabled
+maple: attached devices:
+  A0: Dreamcast Controller           (01000000: Controller)
+
+vid_set_mode: 640x480 VGA with 1 framebuffers.
+T display 80000d off
+F 0 untextured flat
+F 1 untextured gouraud
+F 2 565 flat
+F 3 565 gouraud
+F 4 565 flat offset
+F 5 565 gouraud offset
+F 6 565 gouraud bilinear
+F 7 565 gouraud mipmapped point
+F 8 565 gouraud mipmapped bilinear
+F 9 565 gouraud trilinear A
+F 10 565 gouraud trilinear B
+F 11 1555 gouraud
+F 12 4444 gouraud
+F 13 YUV422 gouraud
+F 14 bump gouraud offset
+F 15 palette 4 bpp gouraud
+F 16 palette 8 bpp gouraud
+F 17 565 VQ gouraud
+F 18 565 VQ mipmapped gouraud
+F 19 565 not twiddled gouraud
+F 20 YUV422 gouraud bilinear
+F 21 palette 8 bpp gouraud bilinear
+F 22 565 VQ gouraud bilinear
+F 23 565 gouraud, 8 texels a pixel
+F 24 565 gouraud mipmapped, 8 texels a pixel
+F 25 565 gouraud trilinear A, 6 texels a pixel
+F 26 565 gouraud, fog table
+F 27 565 gouraud, punch through list
+F 28 565 gouraud, translucent list
+F 29 untextured gouraud, translucent list
+F 30 YUV422 not twiddled gouraud
+F 31 YUV422 not twiddled gouraud bilinear
+F 32 565 not twiddled gouraud bilinear
+F 33 1555 gouraud bilinear
+F 34 4444 gouraud bilinear
+F 35 YUV422 gouraud mipmapped bilinear
+F 36 YUV422 gouraud, 8 texels a pixel
+F 37 YUV422 gouraud bilinear, 8 texels a pixel
+F 38 565 gouraud bilinear, 8 texels a pixel
+F 39 YUV422 VQ gouraud
+F 40 YUV422 VQ gouraud bilinear
+F 41 palette 4 bpp VQ gouraud
+F 42 palette 8 bpp VQ gouraud
+F 43 palette 8 bpp VQ gouraud bilinear
+F 44 palette 4 bpp gouraud bilinear
+F 45 565 VQ gouraud, 8 texels a pixel
+F 46 palette 8 bpp gouraud, 8 texels a pixel
+F 47 565 gouraud offset, 8 texels a pixel
+F 48 565 gouraud offset mipmapped point
+L 0 nothing (the background)
+L 1 1 sprite 32x32
+L 2 1 quad 32x32
+L 3 32 quads 32x1
+L 4 32 quads 1x32
+L 5 1024 quads 1x1
+L 6 32 sprites 32x1
+L 7 32 sprites 1x32
+L 8 1024 sprites 1x1
+L 9 16 quads 8x8
+L 10 64 quads 4x4
+L 11 256 quads 2x2
+L 12 4 quads 8x32
+L 13 4 quads 32x8
+L 14 1 quad 32x16
+L 15 1 quad 16x32
+L 16 256 sprites 2x2
+D 125 9 0 10 24 0 30 2
+O d20b 125 1 writes 1393 counts 34204
+R 0 0 ff00012b ff00012f ff000136 ff00013a ff000140 ff000143 ff000144 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff ff00014e
+R 0 1 ff000150 ff000155 ff00015b ff000160 ff000165 ff000144 ff000144 dffffff dffffff dffffff dffffff dffffff dffffff dffffff dffffff dffffff dffffff dffffff dffffff dffffff dffffff dffffff dffffff dffffff dffffff dffffff dffffff dffffff dffffff dffffff dffffff ff00014e
+R 0 2 ff00016e ff000173 ff000179 ff00017e ff000183 ff00014e ff00014e 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff 14ffffff ff00014e
+R 0 3 ff00018c ff000191 ff000197 ff00019c ff0001a1 ff000157 ff000157 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff 1bffffff ff00015c
+R 0 4 ff0001ab ff0001b0 ff0001b6 ff0001ba ff0001bf ff000178 ff000178 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff 22ffffff ff00017b
+R 0 5 ff0001c9 ff0001ce ff0001d3 ff0001d8 ff0001dd ff000193 ff000193 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff 29ffffff ff000198
+R 0 6 ff0001e7 ff0001ec ff0001f1 ff0001f6 ff0001fb ff0001b1 ff0001b1 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff 30ffffff ff0001b6
+R 0 7 ff000205 ff00020a ff00020f ff000214 ff00021a ff0001cf ff0001cf 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff 37ffffff ff0001d4
+R 0 8 ff000224 ff000228 ff00022e ff000232 ff000238 ff0001ee ff0001ee 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff 3effffff ff0001f3
+R 0 9 ff000241 ff000246 ff00024b ff000251 ff000256 ff00020b ff00020b 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff 45ffffff ff000211
+R 0 10 ff00025f ff000264 ff000269 ff00026f ff000274 ff000229 ff000229 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff 4cffffff ff00022f
+R 0 11 ff00027d ff000282 ff000288 ff00028d ff000292 ff000248 ff000248 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff 53ffffff ff00024d
+R 0 12 ff00029c ff0002a0 ff0002a7 ff0002ab ff0002b0 ff000266 ff000266 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff 5affffff ff00026c
+R 0 13 ff0002b9 ff0002bf ff0002c4 ff0002c9 ff0002ce ff000284 ff000284 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff 61ffffff ff000289
+R 0 14 ff0002d7 ff0002dd ff0002e2 ff0002e7 ff0002ec ff0002a2 ff0002a2 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff 68ffffff ff0002a7
+R 0 15 ff0002f6 ff0002fb ff000300 ff000305 ff00030a ff0002c1 ff0002c1 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff 6fffffff ff0002c5
+R 0 16 ff000314 ff000319 ff00031f ff000323 ff000328 ff0002e1 ff0002e1 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff ff0002e4
+R 0 17 ff000332 ff000337 ff00033c ff000341 ff000347 ff0002fc ff0002fd 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff 7dffffff ff000301
+R 0 18 ff000350 ff000355 ff00035a ff00035f ff000365 ff00031a ff00031a 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff 84ffffff ff00031f
+R 0 19 ff00036e ff000373 ff000378 ff00037e ff000383 ff000338 ff000338 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff 8bffffff ff00033d
+R 0 20 ff00038d ff000391 ff000397 ff00039c ff0003a1 ff000359 ff000359 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff 92ffffff ff00035c
+R 0 21 ff0003aa ff0003af ff0003b5 ff0003ba ff0003bf ff000374 ff000375 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff 99ffffff ff00037a
+R 0 22 ff0003c8 ff0003cd ff0003d3 ff0003d8 ff0003dd ff000392 ff000393 a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff a0ffffff ff000398
+R 0 23 ff0003e6 ff0003ec ff0003f1 ff0003f6 ff0003fb ff0003b1 ff0003b1 a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff a7ffffff ff0003b6
+R 0 24 ff000405 ff000409 ff000410 ff000414 ff000419 ff0003d1 ff0003d1 aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff aeffffff ff0003d5
+R 0 25 ff000422 ff000428 ff00042d ff000432 ff000437 ff0003ed ff0003ed b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff b5ffffff ff0003f2
+R 0 26 ff000441 ff000446 ff00044b ff000450 ff000455 ff00040b ff00040b bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff bcffffff ff000410
+R 0 27 ff00045f ff000464 ff000469 ff00046e ff000473 ff000429 ff000429 c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff c3ffffff ff00042e
+R 0 28 ff00047e ff000482 ff000488 ff00048c ff000491 ff000448 ff000448 caffffff caffffff caffffff caffffff caffffff caffffff caffffff caffffff caffffff caffffff caffffff caffffff caffffff caffffff caffffff caffffff caffffff caffffff caffffff caffffff caffffff caffffff caffffff caffffff ff00044e
+R 0 29 ff00049b ff0004a0 ff0004a5 ff0004aa ff0004b0 ff000465 ff000465 d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff d1ffffff ff00046a
+R 0 30 ff0004b9 ff0004be ff0004c3 ff0004c9 ff0004ce ff000483 ff000483 d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff d8ffffff ff000489
+R 0 31 ff0004d7 ff0004dc ff0004e1 ff0004e6 ff0004ec ff000489 ff000489 ff0004f0 ff0004f1 ff0004f1 ff0004f1 ff0004f1 ff0004f2 ff0004f2 ff0004f2 ff0004f2 ff0004f2 ff0004f2 ff0004f3 ff0004f3 ff0004f3 ff0004f3 ff0004f3 ff0004f4 ff0004f4 ff0004f4 ff0004f4 ff0004f4 ff0004f4 ff0004f5 ff0004f5 ff00048a
+D 126 9 0 10 1 0 30 2
+O d20b 126 1 writes 1385 counts 34002
+R 0 0 ff00012b ff00012f ff000136 ff00013a ff000140 ff000143 ff000145 ff000145 ff000145 ff000146 ff000146 ff000146 ff000146 ff000146 ff000146 ff000147 ff000147 ff000147 ff000147 ff000147 ff000148 ff000148 ff000148 ff000148 ff000148 ff000148 ff000148 ff000148 ff000149 ff000149 6ffffff ff00014e
+R 0 1 ff000153 ff000155 ff00015b ff000160 ff000165 ff000149 ff000149 ff000149 ff00014a ff00014a ff00014a ff00014a ff00014a ff00014a ff00014b ff00014b ff00014b ff00014b ff00014b ff00014c ff00014c ff00014c ff00014c ff00014c ff00014c ff00014d ff00014d ff00014d ff00014d ff00014d dffffff ff00014e
+R 0 2 ff00016e ff000173 ff00017c ff00017e ff000183 ff00014e ff00014e ff00014e ff00014f ff00014f ff00014f ff00014f ff00014f ff00014f ff000150 ff000150 ff000150 ff000150 ff000150 ff000151 ff000151 ff000151 ff000151 ff000151 ff000151 ff000152 ff000152 ff000152 ff000152 ff000152 14ffffff ff000152
+R 0 3 ff00018c ff000191 ff000197 ff00019c ff0001a1 ff000157 ff000157 ff000157 ff000157 ff000157 ff000157 ff000158 ff000158 ff000158 ff000158 ff000158 ff000159 ff000159 ff000159 ff000159 ff000159 ff000159 ff000159 ff00015a ff00015a ff00015a ff00015a ff00015a ff00015b ff00015b 1bffffff ff00015c
+R 0 4 ff0001ab ff0001b0 ff0001b6 ff0001ba ff0001bf ff000177 ff000178 ff000178 ff000178 ff000178 ff000178 ff000178 ff000179 ff000179 ff000179 ff000179 ff000179 ff000179 ff00017a ff00017a ff00017a ff00017a ff00017a ff00017a ff00017b ff00017b ff00017b ff00017b ff00017b ff00017c 22ffffff ff00017c
+R 0 5 ff0001c8 ff0001ce ff0001d3 ff0001d8 ff0001dd ff000193 ff000193 ff000193 ff000193 ff000193 ff000194 ff000194 ff000194 ff000194 ff000194 ff000195 ff000195 ff000195 ff000195 ff000195 ff000195 ff000196 ff000196 ff000196 ff000196 ff000196 ff000197 ff000197 ff000197 ff000197 29ffffff ff000198
+R 0 6 ff0001e6 ff0001ec ff0001f2 ff0001f6 ff0001fb ff0001b1 ff0001b1 ff0001b1 ff0001b1 ff0001b2 ff0001b2 ff0001b2 ff0001b2 ff0001b2 ff0001b2 ff0001b3 ff0001b3 ff0001b3 ff0001b3 ff0001b3 ff0001b4 ff0001b4 ff0001b4 ff0001b4 ff0001b4 ff0001b4 ff0001b5 ff0001b5 ff0001b5 ff0001b5 30ffffff ff0001b6
+R 0 7 ff000205 ff00020a ff000210 ff000214 ff000219 ff0001cf ff0001cf ff0001cf ff0001cf ff0001d0 ff0001d0 ff0001d0 ff0001d0 ff0001d0 ff0001d1 ff0001d1 ff0001d1 ff0001d1 ff0001d1 ff0001d1 ff0001d1 ff0001d2 ff0001d2 ff0001d2 ff0001d2 ff0001d2 ff0001d3 ff0001d3 ff0001d3 ff0001d3 37ffffff ff0001d4
+R 0 8 ff000224 ff000228 ff00022e ff000232 ff000238 ff0001ee ff0001ee ff0001ee ff0001ef ff0001ef ff0001ef ff0001ef ff0001ef ff0001ef ff0001f0 ff0001f0 ff0001f0 ff0001f0 ff0001f0 ff0001f1 ff0001f1 ff0001f1 ff0001f1 ff0001f1 ff0001f1 ff0001f1 ff0001f2 ff0001f2 ff0001f2 ff0001f2 3effffff ff0001f3
+R 0 9 ff000241 ff000246 ff00024c ff000251 ff000256 ff00020b ff00020b ff00020b ff00020c ff00020c ff00020c ff00020c ff00020c ff00020c ff00020d ff00020d ff00020d ff00020d ff00020d ff00020e ff00020e ff00020e ff00020e ff00020e ff00020e ff00020f ff00020f ff00020f ff00020f ff00020f 45ffffff ff000210
+R 0 10 ff00025f ff000264 ff00026b ff00026f ff000274 ff000229 ff000229 ff000229 ff00022a ff00022a ff00022a ff00022a ff00022a ff00022b ff00022b ff00022b ff00022b ff00022b ff00022b ff00022c ff00022c ff00022c ff00022c ff00022c ff00022d ff00022d ff00022d ff00022d ff00022d ff00022d 4cffffff ff00022f
+R 0 11 ff00027d ff000282 ff000288 ff00028d ff000292 ff000247 ff000248 ff000248 ff000248 ff000248 ff000248 ff000248 ff000249 ff000249 ff000249 ff000249 ff000249 ff000249 ff00024a ff00024a ff00024a ff00024a ff00024a ff00024a ff00024b ff00024b ff00024b ff00024b ff00024b ff00024c 53ffffff ff00024d
+R 0 12 ff00029c ff0002a0 ff0002a7 ff0002ab ff0002b0 ff000267 ff000267 ff000267 ff000268 ff000268 ff000268 ff000268 ff000268 ff000268 ff000269 ff000269 ff000269 ff000269 ff000269 ff000269 ff00026a ff00026a ff00026a ff00026a ff00026a ff00026a ff00026b ff00026b ff00026b ff00026b 5affffff ff00026c
+R 0 13 ff0002b9 ff0002be ff0002c4 ff0002c9 ff0002ce ff000284 ff000284 ff000284 ff000284 ff000284 ff000284 ff000285 ff000285 ff000285 ff000285 ff000285 ff000286 ff000286 ff000286 ff000286 ff000286 ff000286 ff000287 ff000287 ff000287 ff000287 ff000287 ff000288 ff000288 ff000288 61ffffff ff000289
+R 0 14 ff0002d7 ff0002dc ff0002e4 ff0002e7 ff0002ec ff0002a2 ff0002a2 ff0002a2 ff0002a2 ff0002a2 ff0002a3 ff0002a3 ff0002a3 ff0002a3 ff0002a3 ff0002a3 ff0002a4 ff0002a4 ff0002a4 ff0002a4 ff0002a4 ff0002a5 ff0002a5 ff0002a5 ff0002a5 ff0002a5 ff0002a5 ff0002a6 ff0002a6 ff0002a6 68ffffff ff0002a7
+R 0 15 ff0002f5 ff0002fb ff000300 ff000305 ff00030a ff0002c0 ff0002c0 ff0002c0 ff0002c0 ff0002c0 ff0002c1 ff0002c1 ff0002c1 ff0002c1 ff0002c1 ff0002c1 ff0002c2 ff0002c2 ff0002c2 ff0002c2 ff0002c2 ff0002c2 ff0002c3 ff0002c3 ff0002c3 ff0002c3 ff0002c3 ff0002c4 ff0002c4 ff0002c4 6fffffff ff0002c5
+R 0 16 ff000314 ff000319 ff00031f ff000323 ff000328 ff0002df ff0002df ff0002e0 ff0002e0 ff0002e0 ff0002e0 ff0002e0 ff0002e1 ff0002e1 ff0002e1 ff0002e1 ff0002e1 ff0002e1 ff0002e1 ff0002e2 ff0002e2 ff0002e2 ff0002e2 ff0002e2 ff0002e3 ff0002e3 ff0002e3 ff0002e3 ff0002e3 ff0002e3 76ffffff ff0002e4
+R 0 17 ff000332 ff000337 ff00033c ff000341 ff000346 ff0002fc ff0002fc ff0002fc ff0002fc ff0002fd ff0002fd ff0002fd ff0002fd ff0002fd ff0002fe ff0002fe ff0002fe ff0002fe ff0002fe ff0002fe ff0002ff ff0002ff ff0002ff ff0002ff ff0002ff ff000300 ff000300 ff000300 ff000300 ff000300 7dffffff ff000301
+R 0 18 ff000350 ff000355 ff00035c ff00035f ff000364 ff00031a ff00031a ff00031a ff00031b ff00031b ff00031b ff00031b ff00031b ff00031b ff00031c ff00031c ff00031c ff00031c ff00031c ff00031d ff00031d ff00031d ff00031d ff00031d ff00031d ff00031e ff00031e ff00031e ff00031e ff00031e 84ffffff ff00031f
+R 0 19 ff00036e ff000373 ff000379 ff00037d ff000383 ff000338 ff000338 ff000338 ff000339 ff000339 ff000339 ff000339 ff000339 ff000339 ff000339 ff00033a ff00033a ff00033a ff00033a ff00033a ff00033b ff00033b ff00033b ff00033b ff00033b ff00033b ff00033c ff00033c ff00033c ff00033c 8bffffff ff00033d
+R 0 20 ff00038d ff000391 ff000397 ff00039b ff0003a1 ff000358 ff000358 ff000358 ff000358 ff000358 ff000359 ff000359 ff000359 ff000359 ff000359 ff000359 ff000359 ff00035a ff00035a ff00035a ff00035a ff00035a ff00035b ff00035b ff00035b ff00035b ff00035b ff00035b ff00035c ff00035c 92ffffff ff00035c
+R 0 21 ff0003aa ff0003af ff0003b5 ff0003ba ff0003bf ff000374 ff000374 ff000375 ff000375 ff000375 ff000375 ff000375 ff000375 ff000376 ff000376 ff000376 ff000376 ff000376 ff000377 ff000377 ff000377 ff000377 ff000377 ff000377 ff000378 ff000378 ff000378 ff000378 ff000378 ff000379 99ffffff ff000379
+R 0 22 ff0003c8 ff0003cd ff0003d4 ff0003d8 ff0003dd ff000392 ff000392 ff000393 ff000393 ff000393 ff000393 ff000393 ff000394 ff000394 ff000394 ff000394 ff000394 ff000394 ff000395 ff000395 ff000395 ff000395 ff000395 ff000396 ff000396 ff000396 ff000396 ff000396 ff000396 ff000397 a0ffffff ff000398
+R 0 23 ff0003e6 ff0003eb ff0003f1 ff0003f6 ff0003fb ff0003b1 ff0003b1 ff0003b1 ff0003b1 ff0003b1 ff0003b1 ff0003b1 ff0003b2 ff0003b2 ff0003b2 ff0003b2 ff0003b2 ff0003b3 ff0003b3 ff0003b3 ff0003b3 ff0003b3 ff0003b3 ff0003b4 ff0003b4 ff0003b4 ff0003b4 ff0003b4 ff0003b5 ff0003b5 a7ffffff ff0003b6
+R 0 24 ff000405 ff000409 ff000410 ff000414 ff000419 ff0003d0 ff0003d0 ff0003d0 ff0003d1 ff0003d1 ff0003d1 ff0003d1 ff0003d1 ff0003d1 ff0003d2 ff0003d2 ff0003d2 ff0003d2 ff0003d2 ff0003d2 ff0003d3 ff0003d3 ff0003d3 ff0003d3 ff0003d3 ff0003d4 ff0003d4 ff0003d4 ff0003d4 ff0003d4 aeffffff ff0003d5
+R 0 25 ff000422 ff000428 ff00042d ff000432 ff000437 ff0003ed ff0003ed ff0003ed ff0003ed ff0003ed ff0003ee ff0003ee ff0003ee ff0003ee ff0003ee ff0003ef ff0003ef ff0003ef ff0003ef ff0003ef ff0003ef ff0003f0 ff0003f0 ff0003f0 ff0003f0 ff0003f0 ff0003f1 ff0003f1 ff0003f1 ff0003f1 b5ffffff ff0003f2
+R 0 26 ff000440 ff000446 ff00044d ff000450 ff000455 ff00040b ff00040b ff00040b ff00040b ff00040c ff00040c ff00040c ff00040c ff00040c ff00040c ff00040d ff00040d ff00040d ff00040d ff00040d ff00040e ff00040e ff00040e ff00040e ff00040e ff00040e ff00040f ff00040f ff00040f ff00040f bcffffff ff000410
+R 0 27 ff00045f ff000464 ff000469 ff00046e ff000473 ff000429 ff000429 ff000429 ff000429 ff000429 ff00042a ff00042a ff00042a ff00042a ff00042a ff00042b ff00042b ff00042b ff00042b ff00042b ff00042b ff00042c ff00042c ff00042c ff00042c ff00042c ff00042d ff00042d ff00042d ff00042d c3ffffff ff00042e
+R 0 28 ff00047e ff000482 ff000488 ff00048e ff000491 ff000448 ff000449 ff000449 ff000449 ff000449 ff000449 ff000449 ff00044a ff00044a ff00044a ff00044a ff00044a ff00044a ff00044b ff00044b ff00044b ff00044b ff00044b ff00044c ff00044c ff00044c ff00044c ff00044c ff00044c ff00044d caffffff ff00044d
+R 0 29 ff00049b ff0004a0 ff0004a5 ff0004aa ff0004b0 ff000465 ff000465 ff000465 ff000466 ff000466 ff000466 ff000466 ff000466 ff000466 ff000467 ff000467 ff000467 ff000467 ff000467 ff000468 ff000468 ff000468 ff000468 ff000468 ff000468 ff000469 ff000469 ff000469 ff000469 ff000469 d1ffffff ff00046a
+R 0 30 ff0004b9 ff0004be ff0004c3 ff0004c8 ff0004ce ff000483 ff000483 ff000483 ff000484 ff000484 ff000484 ff000484 ff000484 ff000485 ff000485 ff000485 ff000485 ff000485 ff000485 ff000486 ff000486 ff000486 ff000486 ff000486 ff000487 ff000487 ff000487 ff000487 ff000487 ff000487 d8ffffff ff000489
+R 0 31 ff0004d7 ff0004dc ff0004e1 ff0004e6 ff0004eb ff000489 ff000489 ff00048a ff00048a ff00048a ff00048a ff00048a ff00048b ff00048b ff00048b ff00048b ff00048b ff00048b ff00048c ff00048c ff00048c ff00048c ff00048c ff00048d ff00048d ff00048d ff00048d ff00048d ff00048d ff00048e ff0004f0 ff00048e
+D 127 9 0 10 1 0 15 2
+O d20b 127 1 writes 1329 counts 32622
+R 0 0 ff00012b ff00012f ff000136 ff00013a ff000140 ff000143 ff000144 ff000144 ff000145 ff000145 ff000145 ff000145 ff000145 ff000145 ff000146 ff000146 ff000146 ff000146 ff000146 ff000147 ff000147 ff000147 ff000147 ff000147 ff000147 ff000148 ff000148 ff000148 ff000148 ff000148 6ffffff ff00014d
+R 0 1 ff000152 ff000156 ff00015b ff000160 ff000165 ff000149 ff000149 ff000149 ff000149 ff000149 ff000149 ff000149 ff00014a ff00014a ff00014a ff00014a ff00014a ff00014b ff00014b ff00014b ff00014b ff00014b ff00014b ff00014c ff00014c ff00014c ff00014c ff00014c ff00014d ff00014d dffffff ff00014d
+R 0 2 ff00016e ff000174 ff00017c ff00017e ff000183 ff00014d ff00014e ff00014e ff00014e ff00014e ff00014e ff00014e ff00014f ff00014f ff00014f ff00014f ff000150 ff000150 ff000150 ff000150 ff000150 ff000150 ff000151 ff000151 ff000151 ff000151 ff000151 ff000151 ff000152 ff000152 14ffffff ff000152
+R 0 3 ff00018d ff000192 ff000198 ff00019c ff0001a1 ff000157 ff000157 ff000157 ff000157 ff000158 ff000158 ff000158 ff000158 ff000158 ff000159 ff000159 ff000159 ff000159 ff000159 ff000159 ff000159 ff00015a ff00015a ff00015a ff00015a ff00015a ff00015b ff00015b ff00015b ff00015b 1bffffff ff00015c
+R 0 4 ff0001ac ff0001b0 ff0001b6 ff0001ba ff0001bf ff000178 ff000178 ff000178 ff000178 ff000178 ff000179 ff000179 ff000179 ff000179 ff000179 ff000179 ff00017a ff00017a ff00017a ff00017a ff00017a ff00017a ff00017b ff00017b ff00017b ff00017b ff00017b ff00017c ff00017c ff00017c 22ffffff ff00017c
+R 0 5 ff0001c9 ff0001ce ff0001d4 ff0001d8 ff0001de ff000193 ff000193 ff000193 ff000194 ff000194 ff000194 ff000194 ff000194 ff000194 ff000195 ff000195 ff000195 ff000195 ff000195 ff000196 ff000196 ff000196 ff000196 ff000196 ff000196 ff000197 ff000197 ff000197 ff000197 ff000197 29ffffff ff000198
+R 0 6 ff0001e7 ff0001ec ff0001f3 ff0001f6 ff0001fc ff0001b1 ff0001b1 ff0001b1 ff0001b2 ff0001b2 ff0001b2 ff0001b2 ff0001b2 ff0001b3 ff0001b3 ff0001b3 ff0001b3 ff0001b3 ff0001b3 ff0001b4 ff0001b4 ff0001b4 ff0001b4 ff0001b4 ff0001b5 ff0001b5 ff0001b5 ff0001b5 ff0001b5 ff0001b5 30ffffff ff0001b7
+R 0 7 ff000205 ff00020a ff000210 ff000215 ff00021a ff0001cf ff0001cf ff0001d0 ff0001d0 ff0001d0 ff0001d0 ff0001d0 ff0001d0 ff0001d1 ff0001d1 ff0001d1 ff0001d1 ff0001d1 ff0001d1 ff0001d2 ff0001d2 ff0001d2 ff0001d2 ff0001d2 ff0001d2 ff0001d3 ff0001d3 ff0001d3 ff0001d3 ff0001d3 37ffffff ff0001d4
+R 0 8 ff000224 ff000228 ff00022f ff000233 ff000238 ff0001ee ff0001ee ff0001ef ff0001ef ff0001ef ff0001ef ff0001ef ff0001f0 ff0001f0 ff0001f0 ff0001f0 ff0001f0 ff0001f0 ff0001f1 ff0001f1 ff0001f1 ff0001f1 ff0001f1 ff0001f1 ff0001f2 ff0001f2 ff0001f2 ff0001f2 ff0001f2 ff0001f2 3effffff ff0001f3
+R 0 9 ff000241 ff000246 ff00024c ff000251 ff000256 ff00020b ff00020c ff00020c ff00020c ff00020c ff00020c ff00020c ff00020d ff00020d ff00020d ff00020d ff00020d ff00020e ff00020e ff00020e ff00020e ff00020e ff00020e ff00020f ff00020f ff00020f ff00020f ff00020f ff000210 ff000210 45ffffff ff000211
+R 0 10 ff00025f ff000264 ff00026b ff00026f ff000274 ff000229 ff00022a ff00022a ff00022a ff00022a ff00022a ff00022b ff00022b ff00022b ff00022b ff00022b ff00022b ff00022c ff00022c ff00022c ff00022c ff00022c ff00022d ff00022d ff00022d ff00022d ff00022d ff00022d ff00022e ff00022e 4cffffff ff00022f
+R 0 11 ff00027d ff000283 ff000288 ff00028d ff000292 ff000248 ff000248 ff000248 ff000248 ff000248 ff000249 ff000249 ff000249 ff000249 ff000249 ff000249 ff00024a ff00024a ff00024a ff00024a ff00024a ff00024a ff00024b ff00024b ff00024b ff00024b ff00024b ff00024c ff00024c ff00024c 53ffffff ff00024d
+R 0 12 ff00029c ff0002a1 ff0002a7 ff0002ab ff0002b0 ff000267 ff000267 ff000267 ff000267 ff000268 ff000268 ff000268 ff000268 ff000268 ff000268 ff000269 ff000269 ff000269 ff000269 ff000269 ff000269 ff00026a ff00026a ff00026a ff00026a ff00026a ff00026a ff00026b ff00026b ff00026b 5affffff ff00026c
+R 0 13 ff0002b9 ff0002bf ff0002c4 ff0002c9 ff0002ce ff000284 ff000284 ff000284 ff000284 ff000285 ff000285 ff000285 ff000285 ff000285 ff000286 ff000286 ff000286 ff000286 ff000286 ff000286 ff000287 ff000287 ff000287 ff000287 ff000287 ff000288 ff000288 ff000288 ff000288 ff000288 61ffffff ff000289
+R 0 14 ff0002d8 ff0002dd ff0002e4 ff0002e7 ff0002ec ff0002a2 ff0002a2 ff0002a2 ff0002a3 ff0002a3 ff0002a3 ff0002a3 ff0002a3 ff0002a3 ff0002a4 ff0002a4 ff0002a4 ff0002a4 ff0002a4 ff0002a5 ff0002a5 ff0002a5 ff0002a5 ff0002a5 ff0002a5 ff0002a6 ff0002a6 ff0002a6 ff0002a6 ff0002a6 68ffffff ff0002a8
+R 0 15 ff0002f6 ff0002fb ff000300 ff000305 ff00030b ff0002c0 ff0002c0 ff0002c0 ff0002c1 ff0002c1 ff0002c1 ff0002c1 ff0002c1 ff0002c1 ff0002c1 ff0002c2 ff0002c2 ff0002c2 ff0002c2 ff0002c2 ff0002c3 ff0002c3 ff0002c3 ff0002c3 ff0002c3 ff0002c3 ff0002c4 ff0002c4 ff0002c4 ff0002c4 6fffffff ff0002c5
+R 0 16 ff000315 ff000319 ff00031f ff000323 ff000329 ff0002df ff0002df ff0002df ff0002e0 ff0002e0 ff0002e0 ff0002e0 ff0002e0 ff0002e1 ff0002e1 ff0002e1 ff0002e1 ff0002e1 ff0002e1 ff0002e1 ff0002e2 ff0002e2 ff0002e2 ff0002e2 ff0002e2 ff0002e3 ff0002e3 ff0002e3 ff0002e3 ff0002e3 ff00032c ff0002e3
+R 0 17 ff000339 ff000339 ff00033c ff000341 ff000347 ff0002f7 ff0002f7 ff0002f7 ff0002f8 ff0002f8 ff0002f8 ff0002f8 ff0002f8 ff0002f8 ff0002f9 ff0002f9 ff0002f9 ff0002f9 ff0002f9 ff0002f9 ff0002fa ff0002fa ff0002fa ff0002fa ff0002fa ff0002fa ff0002fb ff0002fb ff0002fb ff0002fb ff00032d ff00032e
+R 0 18 ff000351 ff000352 ff000356 ff00035b ff000361 ff00032f ff000330 ff000330 ff000330 ff000330 ff000330 ff000331 ff000331 ff000331 ff000331 ff000331 ff000331 ff000331 ff000332 ff000332 ff000332 ff000332 ff000332 ff000333 ff000333 ff000333 ff000333 ff000333 ff000333 ff000334 ff000334 ff000334
+R 0 19 ff000367 ff00036b ff000370 ff000376 ff00037b ff000334 ff000334 ff000335 ff000335 ff000335 ff000335 ff000335 ff000335 ff000336 ff000336 ff000336 ff000336 ff000336 ff000337 ff000337 ff000337 ff000337 ff000337 ff000337 ff000338 ff000338 ff000338 ff000338 ff000338 ff000339 ff000339 ff000339
+R 0 20 ff000381 ff000385 ff00038b ff000390 ff000395 ff00034d ff00034d ff00034d ff00034d ff00034d ff00034e ff00034e ff00034e ff00034e ff00034e ff00034e ff00034f ff00034f ff00034f ff00034f ff00034f ff000350 ff000350 ff000350 ff000350 ff000350 ff000350 ff000351 ff000351 ff000351 ff000351 ff000351
+R 0 21 ff00039b ff00039f ff0003a5 ff0003aa ff0003af ff000362 ff000362 ff000362 ff000363 ff000363 ff000363 ff000363 ff000363 ff000363 ff000364 ff000364 ff000364 ff000364 ff000364 ff000365 ff000365 ff000365 ff000365 ff000365 ff000365 ff000366 ff000366 ff000366 ff000366 ff000366 ff000367 ff000367
+R 0 22 ff0003ba ff0003ba ff0003bf ff0003c4 ff0003c9 ff00037c ff00037c ff00037c ff00037d ff00037d ff00037d ff00037d ff00037d ff00037e ff00037e ff00037e ff00037e ff00037e ff00037e ff00037f ff00037f ff00037f ff00037f ff00037f ff000380 ff000380 ff000380 ff000380 ff000380 ff000380 ff000381 ff000381
+R 0 23 ff0003cf ff0003d4 ff0003d9 ff0003de ff0003e3 ff000396 ff000396 ff000397 ff000397 ff000397 ff000397 ff000397 ff000398 ff000398 ff000398 ff000398 ff000398 ff000398 ff000399 ff000399 ff000399 ff000399 ff000399 ff000399 ff00039a ff00039a ff00039a ff00039a ff00039a ff00039a ff00039b ff00039b
+R 0 24 ff0003ea ff0003ee ff0003f4 ff0003f8 ff0003fd ff0003b5 ff0003b5 ff0003b5 ff0003b6 ff0003b6 ff0003b6 ff0003b6 ff0003b6 ff0003b7 ff0003b7 ff0003b7 ff0003b7 ff0003b7 ff0003b7 ff0003b8 ff0003b8 ff0003b8 ff0003b8 ff0003b8 ff0003b9 ff0003b9 ff0003b9 ff0003b9 ff0003b9 ff0003b9 ff0003b9 ff0003ba
+R 0 25 ff000404 ff000408 ff00040d ff000412 ff000418 ff0003ca ff0003cb ff0003cb ff0003cb ff0003cb ff0003cb ff0003cc ff0003cc ff0003cc ff0003cc ff0003cc ff0003cc ff0003cd ff0003cd ff0003cd ff0003cd ff0003cd ff0003ce ff0003ce ff0003ce ff0003ce ff0003ce ff0003ce ff0003cf ff0003cf ff0003cf ff0003cf
+R 0 26 ff000421 ff000422 ff000427 ff00042c ff000431 ff0003e5 ff0003e5 ff0003e5 ff0003e5 ff0003e5 ff0003e6 ff0003e6 ff0003e6 ff0003e6 ff0003e6 ff0003e6 ff0003e7 ff0003e7 ff0003e7 ff0003e7 ff0003e7 ff0003e8 ff0003e8 ff0003e8 ff0003e8 ff0003e8 ff0003e8 ff0003e9 ff0003e9 ff0003e9 ff0003e9 ff0003e9
+R 0 27 ff000438 ff00043c ff000441 ff000446 ff00044c ff0003ff ff0003ff ff0003ff ff0003ff ff000400 ff000400 ff000400 ff000400 ff000400 ff000400 ff000401 ff000401 ff000401 ff000401 ff000401 ff000401 ff000402 ff000402 ff000402 ff000402 ff000402 ff000402 ff000403 ff000403 ff000403 ff000403 ff000403
+R 0 28 ff000457 ff000457 ff00045c ff000461 ff000466 ff00041a ff00041a ff00041a ff00041a ff00041b ff00041e ff00041e ff00041e ff00041e ff00041e ff00041f ff00041f ff00041f ff00041f ff00041f ff00041f ff000420 ff000420 ff000420 ff000420 ff000420 ff000420 ff000420 ff000421 ff000421 ff000421 ff000421
+R 0 29 ff00046b ff000470 ff000475 ff00047b ff000480 ff000433 ff000433 ff000433 ff000433 ff000434 ff000434 ff000434 ff000434 ff000434 ff000434 ff000435 ff000435 ff000435 ff000435 ff000435 ff000436 ff000436 ff000436 ff000436 ff000436 ff000436 ff000437 ff000437 ff000437 ff000437 ff000437 ff000438
+R 0 30 ff000485 ff00048a ff000490 ff000495 ff00049a ff00044d ff00044d ff00044d ff00044e ff00044e ff00044e ff00044e ff00044e ff00044e ff00044f ff00044f ff00044f ff00044f ff00044f ff000450 ff000450 ff000450 ff000450 ff000450 ff000450 ff000451 ff000451 ff000451 ff000451 ff000451 ff000451 ff000452
+R 0 31 ff00049f ff0004a4 ff0004a9 ff0004af ff0004b4 ff000452 ff000452 ff000452 ff000452 ff000452 ff000453 ff000453 ff000453 ff000453 ff000453 ff000454 ff000454 ff000454 ff000454 ff000454 ff000454 ff000455 ff000455 ff000455 ff000455 ff000455 ff000456 ff000456 ff000456 ff000456 ff000456 ff000456
+D 128 9 1 10 24 0 30 2
+O d20b 128 1 writes 1297 counts 32360
+R 0 0 ff000124 ff000127 ff00012d ff000131 ff000137 ff00013a ff00013b 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff ff00016b
+R 0 1 ff000173 ff000174 ff000179 ff00017d ff000184 ff00013b ff00013b 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff ff00016b
+R 0 2 ff000188 ff00018d ff000193 ff000198 ff00019d ff00013b ff00013b 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff ff00016b
+R 0 3 ff0001a3 ff0001a8 ff0001ad ff0001b3 ff0001b8 ff00013b ff00013c 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff ff00016b
+R 0 4 ff0001be ff0001c3 ff0001c9 ff0001cd ff0001d4 ff00013c ff00013c 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff ff00016c
+R 0 5 ff0001d8 ff0001dd ff0001e3 ff0001e8 ff0001ed ff00013c ff00013d 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff ff00016c
+R 0 6 ff0001f3 ff0001f8 ff0001fd ff000203 ff000208 ff00013d ff00013d 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff ff00016c
+R 0 7 ff00020d ff000213 ff000218 ff00021d ff000223 ff00013d ff00013d 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff ff00016c
+R 0 8 ff00022a ff00022d ff000234 ff000238 ff00023e ff00013f ff00013f 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff ff00016e
+R 0 9 ff000243 ff000248 ff00024d ff000252 ff000257 ff000140 ff000140 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff ff00016e
+R 0 10 ff00025c ff000261 ff000266 ff00026b ff000270 ff000140 ff000140 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff ff00016e
+R 0 11 ff000274 ff000279 ff00027e ff000283 ff000288 ff000140 ff000140 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff ff00016e
+R 0 12 ff000293 ff000293 ff000298 ff00029c ff0002a1 ff000140 ff000141 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff ff00016f
+R 0 13 ff0002a6 ff0002ab ff0002b0 ff0002b4 ff0002b9 ff000141 ff000141 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff ff000170
+R 0 14 ff0002be ff0002c3 ff0002c8 ff0002ce ff0002d3 ff00028b ff00028b 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff ff000170
+R 0 15 ff0002d8 ff0002de ff0002e3 ff0002e8 ff0002ee ff00028b ff00028b 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff 6ffffff ff000170
+R 0 16 ff0002f4 ff0002fc ff0002ff ff000303 ff000308 ff00028c ff00028c 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff ff000171
+R 0 17 ff000330 ff000330 ff000330 ff000330 ff000335 ff00028c ff00028c 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff ff000171
+R 0 18 ff000335 ff000339 ff00033e ff000343 ff000348 ff00028c ff00028c 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff ff0002f5
+R 0 19 ff00034d ff000352 ff000357 ff00035c ff000360 ff00028c ff00028d 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff ff0002f5
+R 0 20 ff000367 ff00036a ff000370 ff000374 ff00037a ff00028d ff00028d 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff ff0002f7
+R 0 21 ff00037e ff000383 ff000388 ff00038d ff000392 ff00028d ff00028e 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff ff0002f7
+R 0 22 ff000397 ff00039c ff0003a0 ff0003a5 ff0003aa ff00028e ff00028e 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff ff0002f7
+R 0 23 ff0003af ff0003b4 ff0003b9 ff0003bf ff0003c4 ff00028e ff00028e 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff ff0002f8
+R 0 24 ff0003cb ff0003cf ff0003d5 ff0003d9 ff0003e0 ff00028e ff00028f 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff ff0002fa
+R 0 25 ff0003e4 ff0003e9 ff0003ef ff0003f4 ff0003f9 ff00028f ff00028f 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff ff0002fa
+R 0 26 ff0003ff ff000404 ff000409 ff00040f ff000414 ff00028f ff00028f 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff ff0002fa
+R 0 27 ff000419 ff00041f ff000424 ff000429 ff00042e ff000290 ff000290 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff ff0002fa
+R 0 28 ff000434 ff000438 ff00043e ff000442 ff000447 ff000293 ff000293 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff ff0002fb
+R 0 29 ff00044c ff000451 ff000456 ff00045a ff00045f ff000416 ff000416 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff ff0002fb
+R 0 30 ff000464 ff000469 ff00046e ff000473 ff000478 ff000417 ff000417 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff 76ffffff ff0002fb
+R 0 31 ff00047d ff000482 ff000487 ff00048c ff000490 ff000417 ff000417 ff000494 ff000496 ff000496 ff000496 ff000496 ff000496 ff000497 ff000497 ff000497 ff000497 ff000497 ff000498 ff000498 ff000498 ff000498 ff000498 ff000498 ff000498 ff000499 ff000499 ff000499 ff000499 ff000499 ff00049a ff0002fb
+D 129 9 1 10 1 0 30 2
+O d20b 129 1 writes 1345 counts 33386
+R 0 0 ff000130 ff000134 ff00013b ff00013f ff000146 ff000148 ff000149 ff00014a ff00014a ff00014a ff00014a ff00014a ff00014a ff00014b ff00014b ff00014b ff00014b ff00014b ff00014c ff00014c ff00014c ff00014c ff00014c ff00014c ff00014d ff00014d ff00014d ff00014d ff00014d ff00014e 6ffffff ff00018b
+R 0 1 ff000194 ff000194 ff000199 ff00019d ff0001a3 ff00014e ff00014e ff00014e ff00014e ff00014e ff00014f ff00014f ff00014f ff00014f ff00014f ff000150 ff000150 ff000150 ff000150 ff000150 ff000150 ff000151 ff000151 ff000151 ff000151 ff000151 ff000152 ff000152 ff000152 ff000152 6ffffff ff00018c
+R 0 2 ff0001a7 ff0001ac ff0001b1 ff0001b6 ff0001bb ff000152 ff000152 ff000153 ff000153 ff000153 ff000153 ff000153 ff000154 ff000154 ff000154 ff000154 ff000154 ff000154 ff000155 ff000155 ff000155 ff000155 ff000155 ff000156 ff000156 ff000156 ff000156 ff000156 ff000156 ff000157 6ffffff ff00018c
+R 0 3 ff0001c0 ff0001c4 ff0001c9 ff0001ce ff0001d3 ff000157 ff000157 ff000157 ff000157 ff000158 ff000158 ff000158 ff000158 ff000158 ff000158 ff000159 ff000159 ff000159 ff000159 ff000159 ff00015a ff00015a ff00015a ff00015a ff00015a ff00015a ff00015b ff00015b ff00015b ff00015b 6ffffff ff00018c
+R 0 4 ff0001da ff0001dd ff0001e3 ff0001e7 ff0001ec ff00015b ff00015c ff00015c ff00015c ff00015c ff00015c ff00015c ff00015d ff00015d ff00015d ff00015d ff00015d ff00015e ff00015e ff00015e ff00015e ff00015e ff00015e ff00015f ff00015f ff00015f ff00015f ff00015f ff000160 ff000160 6ffffff ff00018d
+R 0 5 ff0001f1 ff0001f6 ff0001fb ff000187 ff000204 ff000160 ff000160 ff000160 ff000160 ff000161 ff000161 ff000161 ff000161 ff000161 ff000162 ff000162 ff000162 ff000162 ff000162 ff000162 ff000163 ff000163 ff000163 ff000163 ff000163 ff000164 ff000164 ff000164 ff000164 ff000164 6ffffff ff00018d
+R 0 6 ff00020a ff00020f ff000214 ff00021a ff00021f ff000164 ff000165 ff000165 ff000165 ff000165 ff000165 ff000166 ff000166 ff000166 ff000166 ff000166 ff000166 ff000167 ff000167 ff000167 ff000167 ff000167 ff000168 ff000168 ff000168 ff000168 ff000168 ff000168 ff000169 ff000169 6ffffff ff00018d
+R 0 7 ff000224 ff00022a ff00022f ff000234 ff00023a ff000169 ff000169 ff000169 ff00016a ff00016a ff00016a ff00016a ff00016a ff00016a ff00016b ff00016b ff00016b ff00016b ff00016b ff00016c ff00016c ff00016c ff00016c ff00016c ff00016c ff00016d ff00016d ff00016d ff00016d ff00016d 6ffffff ff00018e
+R 0 8 ff000240 ff000244 ff00024b ff00024f ff000254 ff00016e ff00016e ff00016e ff00016e ff00016e ff00016e ff00016f ff00016f ff00016f ff00016f ff00016f ff000170 ff000170 ff000170 ff000170 ff000170 ff000170 ff000171 ff000171 ff000171 ff000171 ff000171 ff000172 ff000172 ff000172 6ffffff ff00018f
+R 0 9 ff00025a ff00025f ff000264 ff00026a ff00026f ff000172 ff000172 ff000172 ff000173 ff000173 ff000173 ff000173 ff000173 ff000174 ff000174 ff000174 ff000174 ff000174 ff000174 ff000175 ff000175 ff000175 ff000175 ff000175 ff000176 ff000176 ff000176 ff000176 ff000176 ff000176 6ffffff ff00018f
+R 0 10 ff000274 ff00027a ff00027e ff000283 ff000288 ff000177 ff000177 ff000177 ff000177 ff000177 ff000178 ff000178 ff000178 ff000178 ff000178 ff000178 ff000179 ff000179 ff000179 ff000179 ff000179 ff00017a ff00017a ff00017a ff00017a ff00017a ff00017a ff00017b ff00017b ff00017b 6ffffff ff00018f
+R 0 11 ff00028d ff000292 ff000297 ff00029c ff0002a1 ff00017b ff00017b ff00017c ff00017c ff00017c ff00017c ff00017c ff00017c ff00017d ff00017d ff00017d ff00017d ff00017d ff00017e ff00017e ff00017e ff00017e ff00017e ff00017e ff00017f ff00017f ff00017f ff00017f ff00017f ff000180 6ffffff ff00018f
+R 0 12 ff0002e1 ff0002e1 ff0002e1 ff0002e1 ff0002e3 ff000180 ff000180 ff000180 ff000180 ff000180 ff000181 ff000181 ff000181 ff000181 ff000181 ff000182 ff000182 ff000182 ff000182 ff000182 ff000182 ff000183 ff000183 ff000183 ff000183 ff000183 ff000184 ff000184 ff000184 ff000184 6ffffff ff000190
+R 0 13 ff0002e3 ff0002e3 ff0002e7 ff0002ec ff0002f1 ff000184 ff000184 ff000185 ff000185 ff000185 ff000185 ff000185 ff000186 ff000186 ff000186 ff000186 ff000186 ff000186 ff000187 ff000187 ff000187 ff000187 ff000187 ff000188 ff000188 ff000188 ff000188 ff000188 ff000188 ff000188 6ffffff ff000190
+R 0 14 ff0002f6 ff0002fb ff000301 ff000306 ff00030b ff0002a2 ff0002a2 ff0002a2 ff0002a3 ff0002a3 ff0002a3 ff0002a3 ff0002a3 ff0002a4 ff0002a4 ff0002a4 ff0002a4 ff0002a4 ff0002a4 ff0002a4 ff0002a5 ff0002a5 ff0002a5 ff0002a5 ff0002a5 ff0002a6 ff0002a6 ff0002a6 ff0002a6 ff0002a6 6ffffff ff000190
+R 0 15 ff000311 ff000316 ff00031b ff000321 ff000326 ff0002a6 ff0002a6 ff0002a7 ff0002a7 ff0002a7 ff0002a7 ff0002a7 ff0002a8 ff0002a8 ff0002a8 ff0002a8 ff0002a8 ff0002a8 ff0002a8 ff0002a9 ff0002a9 ff0002a9 ff0002a9 ff0002a9 ff0002aa ff0002aa ff0002aa ff0002aa ff0002aa ff0002aa 6ffffff ff000191
+R 0 16 ff00032c ff000334 ff000337 ff00033b ff000341 ff0002aa ff0002ab ff0002ab ff0002ab ff0002ab ff0002ab ff0002ac ff0002ac ff0002ac ff0002ac ff0002ac ff0002ac ff0002ac ff0002ad ff0002ad ff0002ad ff0002ad ff0002ad ff0002ae ff0002ae ff0002ae ff0002ae ff0002ae ff0002ae ff0002ae 76ffffff ff000194
+R 0 17 ff00034d ff00034f ff000355 ff00035a ff000360 ff0002af ff0002af ff0002af ff0002af ff0002af ff0002b0 ff0002b0 ff0002b0 ff0002b0 ff0002b0 ff0002b0 ff0002b0 ff0002b1 ff0002b1 ff0002b1 ff0002b1 ff0002b1 ff0002b2 ff0002b2 ff0002b2 ff0002b2 ff0002b2 ff0002b2 ff0002b2 ff0002b3 76ffffff ff000194
+R 0 18 ff000365 ff00036a ff00036e ff000373 ff000378 ff0002b3 ff0002b3 ff0002b3 ff0002b3 ff0002b4 ff0002b4 ff0002b4 ff0002b4 ff0002b4 ff0002b4 ff0002b4 ff0002b5 ff0002b5 ff0002b5 ff0002b5 ff0002b5 ff0002b6 ff0002b6 ff0002b6 ff0002b6 ff0002b6 ff0002b6 ff0002b6 ff0002b7 ff0002b7 76ffffff ff00032d
+R 0 19 ff00037d ff000382 ff000387 ff00038c ff000391 ff0002b7 ff0002b7 ff0002b7 ff0002b8 ff0002b8 ff0002b8 ff0002b8 ff0002b8 ff0002b8 ff0002b8 ff0002b9 ff0002b9 ff0002b9 ff0002b9 ff0002b9 ff0002ba ff0002ba ff0002ba ff0002ba ff0002ba ff0002ba ff0002ba ff0002bb ff0002bb ff0002bb 76ffffff ff00032d
+R 0 20 ff000397 ff00039b ff0003a1 ff0003a5 ff0003aa ff0002bb ff0002bb ff0002bc ff0002bc ff0002bc ff0002bc ff0002bc ff0002bc ff0002bc ff0002bd ff0002bd ff0002bd ff0002bd ff0002bd ff0002be ff0002be ff0002be ff0002be ff0002be ff0002be ff0002be ff0002bf ff0002bf ff0002bf ff0002bf 76ffffff ff00032f
+R 0 21 ff0003ae ff0003b3 ff0003b8 ff0003bd ff0003c2 ff0002bf ff0002c0 ff0002c0 ff0002c0 ff0002c0 ff0002c0 ff0002c0 ff0002c0 ff0002c1 ff0002c1 ff0002c1 ff0002c1 ff0002c1 ff0002c2 ff0002c2 ff0002c2 ff0002c2 ff0002c2 ff0002c2 ff0002c2 ff0002c3 ff0002c3 ff0002c3 ff0002c3 ff0002c3 76ffffff ff00032f
+R 0 22 ff0003c7 ff0003cc ff0003d1 ff0003d6 ff0003db ff0002c4 ff0002c4 ff0002c4 ff0002c4 ff0002c4 ff0002c4 ff0002c4 ff0002c5 ff0002c5 ff0002c5 ff0002c5 ff0002c5 ff0002c6 ff0002c6 ff0002c6 ff0002c6 ff0002c6 ff0002c6 ff0002c6 ff0002c7 ff0002c7 ff0002c7 ff0002c7 ff0002c7 ff0002c8 76ffffff ff000330
+R 0 23 ff0003e0 ff0003e4 ff0003ea ff0003ef ff0003f4 ff0002c8 ff0002c8 ff0002c8 ff0002c8 ff0002c8 ff0002c8 ff0002c9 ff0002c9 ff0002c9 ff0002c9 ff0002c9 ff0002ca ff0002ca ff0002ca ff0002ca ff0002ca ff0002ca ff0002ca ff0002cb ff0002cb ff0002cb ff0002cb ff0002cb ff0002cc ff0002cc 76ffffff ff000330
+R 0 24 ff0003fb ff0003ff ff000405 ff00040a ff00040f ff0002cc ff0002cc ff0002cc ff0002cc ff0002cc ff0002cd ff0002cd ff0002cd ff0002cd ff0002cd ff0002ce ff0002ce ff0002ce ff0002ce ff0002ce ff0002ce ff0002ce ff0002cf ff0002cf ff0002cf ff0002cf ff0002cf ff0002d0 ff0002d0 ff0002d0 76ffffff ff000331
+R 0 25 ff000414 ff00041a ff00041f ff000424 ff00042a ff0002d0 ff0002d0 ff0002d0 ff0002d0 ff0002d1 ff0002d1 ff0002d1 ff0002d1 ff0002d1 ff0002d2 ff0002d2 ff0002d2 ff0002d2 ff0002d2 ff0002d2 ff0002d2 ff0002d3 ff0002d3 ff0002d3 ff0002d3 ff0002d3 ff0002d4 ff0002d4 ff0002d4 ff0002d4 76ffffff ff000331
+R 0 26 ff00042f ff000434 ff00043a ff00043f ff000444 ff0002d4 ff0002d4 ff0002d4 ff0002d5 ff0002d5 ff0002d5 ff0002d5 ff0002d5 ff0002d6 ff0002d6 ff0002d6 ff0002d6 ff0002d6 ff0002d6 ff0002d6 ff0002d7 ff0002d7 ff0002d7 ff0002d7 ff0002d7 ff0002d8 ff0002d8 ff0002d8 ff0002d8 ff0002d8 76ffffff ff000331
+R 0 27 ff000453 ff000454 ff000454 ff00045a ff00045f ff0002d8 ff0002d8 ff0002d9 ff0002d9 ff0002d9 ff0002d9 ff0002d9 ff0002da ff0002da ff0002da ff0002da ff0002da ff0002da ff0002da ff0002db ff0002db ff0002db ff0002db ff0002db ff0002dc ff0002dc ff0002dc ff0002dc ff0002dc ff0002dc 76ffffff ff000331
+R 0 28 ff000465 ff000468 ff00046e ff000472 ff000477 ff0002dc ff0002dd ff0002dd ff0002dd ff0002dd ff0002dd ff0002de ff0002de ff0002de ff0002de ff0002de ff0002de ff0002de ff0002df ff0002df ff0002df ff0002df ff0002df ff0002e0 ff0002e0 ff0002e0 ff0002e0 ff0002e0 ff0002e0 ff0002e0 76ffffff ff000332
+R 0 29 ff00047c ff000481 ff000486 ff00048b ff000490 ff000446 ff000446 ff000446 ff000446 ff000447 ff000447 ff000447 ff000447 ff000447 ff000447 ff000448 ff000448 ff000448 ff000448 ff000448 ff000449 ff000449 ff000449 ff000449 ff000449 ff000449 ff00044a ff00044a ff00044a ff00044a 76ffffff ff000332
+R 0 30 ff000495 ff00049a ff00049f ff0004a4 ff0004a8 ff00044a ff00044b ff00044b ff00044b ff00044b ff00044b ff00044b ff00044c ff00044c ff00044c ff00044c ff00044c ff00044d ff00044d ff00044d ff00044d ff00044d ff00044d ff00044e ff00044e ff00044e ff00044e ff00044e ff00044f ff00044f 76ffffff ff000332
+R 0 31 ff0004ad ff0004b2 ff0004b7 ff0004bc ff0004c1 ff00044f ff00044f ff00044f ff00044f ff000450 ff000450 ff000450 ff000450 ff000450 ff000451 ff000451 ff000451 ff000451 ff000451 ff000451 ff000452 ff000452 ff000452 ff000452 ff000452 ff000453 ff000453 ff000453 ff000453 ff000453 ff0004c5 ff000333
+D 130 9 1 10 1 0 15 2
+O d20b 130 1 writes 1353 counts 33224
+R 0 0 ff00012b ff00012f ff000135 ff000139 ff000141 ff000143 ff000144 ff000144 ff000144 ff000144 ff000144 ff000145 ff000145 ff000145 ff000145 ff000145 ff000146 ff000146 ff000146 ff000146 ff000146 ff000146 ff000147 ff000147 ff000147 ff000147 ff000147 ff000148 ff000148 ff000148 6ffffff ff000185
+R 0 1 ff00018e ff00018e ff000193 ff000198 ff00019e ff000148 ff000148 ff000148 ff000149 ff000149 ff000149 ff000149 ff000149 ff000149 ff00014a ff00014a ff00014a ff00014a ff00014a ff00014a ff00014b ff00014b ff00014b ff00014b ff00014b ff00014c ff00014c ff00014c ff00014c ff00014c 6ffffff ff000185
+R 0 2 ff0001a2 ff0001a7 ff0001ad ff0001b2 ff0001b7 ff00014c ff00014d ff00014d ff00014d ff00014d ff00014d ff00014e ff00014e ff00014e ff00014e ff00014e ff00014e ff00014f ff00014f ff00014f ff00014f ff00014f ff000150 ff000150 ff000150 ff000150 ff000150 ff000150 ff000151 ff000151 6ffffff ff000185
+R 0 3 ff0001bc ff0001c1 ff0001c7 ff0001cc ff0001d1 ff000151 ff000151 ff000151 ff000151 ff000152 ff000152 ff000152 ff000152 ff000152 ff000152 ff000153 ff000153 ff000153 ff000153 ff000153 ff000154 ff000154 ff000154 ff000154 ff000154 ff000154 ff000155 ff000155 ff000155 ff000155 6ffffff ff000186
+R 0 4 ff0001d8 ff0001dc ff0001e2 ff0001e6 ff0001eb ff000155 ff000156 ff000156 ff000156 ff000156 ff000156 ff000156 ff000157 ff000157 ff000157 ff000157 ff000157 ff000158 ff000158 ff000158 ff000158 ff000158 ff000158 ff000159 ff000159 ff000159 ff000159 ff000159 ff000159 ff00015a 6ffffff ff000187
+R 0 5 ff0001f0 ff0001f6 ff0001fb ff000200 ff000205 ff00015a ff00015a ff00015a ff00015a ff00015a ff00015b ff00015b ff00015b ff00015b ff00015b ff00015c ff00015c ff00015c ff00015c ff00015c ff00015c ff00015d ff00015d ff00015d ff00015d ff00015d ff00015e ff00015e ff00015e ff00015e 6ffffff ff000187
+R 0 6 ff00020a ff000210 ff000215 ff00021a ff00021f ff00015e ff00015e ff00015f ff00015f ff00015f ff00015f ff00015f ff000160 ff000160 ff000160 ff000160 ff000160 ff000160 ff000161 ff000161 ff000161 ff000161 ff000161 ff000161 ff000162 ff000162 ff000162 ff000162 ff000162 ff000162 6ffffff ff000187
+R 0 7 ff000225 ff00022a ff00022f ff000234 ff000239 ff000163 ff000163 ff000163 ff000163 ff000163 ff000164 ff000164 ff000164 ff000164 ff000164 ff000164 ff000165 ff000165 ff000165 ff000165 ff000165 ff000166 ff000166 ff000166 ff000166 ff000166 ff000166 ff000167 ff000167 ff000167 6ffffff ff000187
+R 0 8 ff000240 ff000244 ff00024a ff00024e ff000254 ff000167 ff000167 ff000168 ff000168 ff000168 ff000168 ff000168 ff000168 ff000169 ff000169 ff000169 ff000169 ff000169 ff000169 ff00016a ff00016a ff00016a ff00016a ff00016a ff00016a ff00016b ff00016b ff00016b ff00016b ff00016b 6ffffff ff000188
+R 0 9 ff000259 ff00025e ff000263 ff000269 ff00026e ff00016c ff00016c ff00016c ff00016c ff00016c ff00016c ff00016d ff00016d ff00016d ff00016d ff00016d ff00016e ff00016e ff00016e ff00016e ff00016e ff00016e ff00016f ff00016f ff00016f ff00016f ff00016f ff000170 ff000170 ff000170 6ffffff ff000189
+R 0 10 ff000273 ff000278 ff00027d ff000282 ff000288 ff000170 ff000170 ff000170 ff000171 ff000171 ff000171 ff000171 ff000171 ff000171 ff000172 ff000172 ff000172 ff000172 ff000172 ff000172 ff000173 ff000173 ff000173 ff000173 ff000173 ff000174 ff000174 ff000174 ff000174 ff000174 6ffffff ff000189
+R 0 11 ff00028d ff000292 ff000297 ff00029d ff0002a2 ff000174 ff000175 ff000175 ff000175 ff000175 ff000175 ff000176 ff000176 ff000176 ff000176 ff000176 ff000176 ff000177 ff000177 ff000177 ff000177 ff000177 ff000178 ff000178 ff000178 ff000178 ff000178 ff000178 ff000179 ff000179 6ffffff ff000189
+R 0 12 ff0002e6 ff0002e6 ff0002e6 ff0002e6 ff0002e8 ff000179 ff000179 ff000179 ff000179 ff00017a ff00017a ff00017a ff00017a ff00017a ff00017a ff00017b ff00017b ff00017b ff00017b ff00017b ff00017c ff00017c ff00017c ff00017c ff00017c ff00017c ff00017d ff00017d ff00017d ff00017d 6ffffff ff00018a
+R 0 13 ff0002e8 ff0002e9 ff0002ed ff0002f2 ff0002f7 ff00017d ff00017e ff00017e ff00017e ff00017e ff00017e ff00017e ff00017f ff00017f ff00017f ff00017f ff00017f ff000180 ff000180 ff000180 ff000180 ff000180 ff000180 ff000181 ff000181 ff000181 ff000181 ff000181 ff000181 ff000182 6ffffff ff00018a
+R 0 14 ff0002fc ff000301 ff000307 ff00030c ff000311 ff0002a3 ff0002a3 ff0002a3 ff0002a4 ff0002a4 ff0002a4 ff0002a4 ff0002a4 ff0002a4 ff0002a5 ff0002a5 ff0002a5 ff0002a5 ff0002a5 ff0002a6 ff0002a6 ff0002a6 ff0002a6 ff0002a6 ff0002a6 ff0002a7 ff0002a7 ff0002a7 ff0002a7 ff0002a7 6ffffff ff00018a
+R 0 15 ff000316 ff00031c ff000321 ff000326 ff00032b ff0002a8 ff0002a8 ff0002a8 ff0002a8 ff0002a8 ff0002a8 ff0002a9 ff0002a9 ff0002a9 ff0002a9 ff0002a9 ff0002a9 ff0002aa ff0002aa ff0002aa ff0002aa ff0002aa ff0002aa ff0002ab ff0002ab ff0002ab ff0002ab ff0002ab ff0002ac ff0002ac 6ffffff ff00018b
+R 0 16 ff000332 ff000339 ff00033c ff000340 ff000345 ff0002ac ff0002ac ff0002ac ff0002ac ff0002ad ff0002ad ff0002ad ff0002ad ff0002ad ff0002ae ff0002ae ff0002ae ff0002ae ff0002ae ff0002ae ff0002af ff0002af ff0002af ff0002af ff0002af ff0002b0 ff0002b0 ff0002b0 ff0002b0 ff0002b0 ff00034a ff00018e
+R 0 17 ff000351 ff000354 ff000359 ff00035e ff000363 ff0002b0 ff0002b1 ff0002b1 ff0002b1 ff0002b1 ff0002b1 ff0002b1 ff0002b2 ff0002b2 ff0002b2 ff0002b2 ff0002b2 ff0002b2 ff0002b3 ff0002b3 ff0002b3 ff0002b3 ff0002b3 ff0002b4 ff0002b4 ff0002b4 ff0002b4 ff0002b4 ff0002b4 ff0002b5 ff00034a ff00018e
+R 0 18 ff000369 ff00036e ff000373 ff000378 ff00037d ff0002b5 ff0002b5 ff0002b5 ff0002b5 ff0002b6 ff0002b6 ff0002b6 ff0002b6 ff0002b6 ff0002b6 ff0002b7 ff0002b7 ff0002b7 ff0002b7 ff0002b7 ff0002b8 ff0002b8 ff0002b8 ff0002b8 ff0002b8 ff0002b8 ff0002b9 ff0002b9 ff0002b9 ff0002b9 ff00034b ff000332
+R 0 19 ff000383 ff000388 ff00038d ff000392 ff000398 ff0002b9 ff0002b9 ff0002ba ff0002ba ff0002ba ff0002ba ff0002ba ff0002ba ff0002bb ff0002bb ff0002bb ff0002bb ff0002bb ff0002bc ff0002bc ff0002bc ff0002bc ff0002bc ff0002bc ff0002bd ff0002bd ff0002bd ff0002bd ff0002bd ff0002be ff00034b ff000332
+R 0 20 ff00039e ff0003a2 ff0003a8 ff0003ac ff0003b2 ff0002be ff0002be ff0002be ff0002be ff0002be ff0002bf ff0002bf ff0002bf ff0002bf ff0002bf ff0002c0 ff0002c0 ff0002c0 ff0002c0 ff0002c0 ff0002c0 ff0002c1 ff0002c1 ff0002c1 ff0002c1 ff0002c1 ff0002c1 ff0002c2 ff0002c2 ff0002c2 ff00034b ff000334
+R 0 21 ff0003b7 ff0003bc ff0003c1 ff0003c7 ff0003cc ff0002c2 ff0002c2 ff0002c2 ff0002c3 ff0002c3 ff0002c3 ff0002c3 ff0002c3 ff0002c4 ff0002c4 ff0002c4 ff0002c4 ff0002c4 ff0002c4 ff0002c5 ff0002c5 ff0002c5 ff0002c5 ff0002c5 ff0002c6 ff0002c6 ff0002c6 ff0002c6 ff0002c6 ff0002c6 ff00034c ff000335
+R 0 22 ff0003d1 ff0003d6 ff0003db ff0003e1 ff0003e6 ff0002c7 ff0002c7 ff0002c7 ff0002c7 ff0002c7 ff0002c8 ff0002c8 ff0002c8 ff0002c8 ff0002c8 ff0002c8 ff0002c9 ff0002c9 ff0002c9 ff0002c9 ff0002c9 ff0002c9 ff0002ca ff0002ca ff0002ca ff0002ca ff0002ca ff0002ca ff0002cb ff0002cb ff00034c ff000335
+R 0 23 ff0003eb ff0003f0 ff0003f5 ff0003fb ff000400 ff0002cb ff0002cb ff0002cb ff0002cc ff0002cc ff0002cc ff0002cc ff0002cc ff0002cc ff0002cd ff0002cd ff0002cd ff0002cd ff0002cd ff0002ce ff0002ce ff0002ce ff0002ce ff0002ce ff0002ce ff0002cf ff0002cf ff0002cf ff0002cf ff0002cf ff00034c ff000335
+R 0 24 ff000407 ff00040a ff000411 ff000415 ff00041a ff0002d0 ff0002d0 ff0002d0 ff0002d0 ff0002d0 ff0002d0 ff0002d1 ff0002d1 ff0002d1 ff0002d1 ff0002d1 ff0002d1 ff0002d2 ff0002d2 ff0002d2 ff0002d2 ff0002d2 ff0002d2 ff0002d3 ff0002d3 ff0002d3 ff0002d3 ff0002d3 ff0002d4 ff0002d4 ff00034d ff000336
+R 0 25 ff00041f ff000424 ff00042a ff00042f ff000434 ff0002d4 ff0002d4 ff0002d4 ff0002d4 ff0002d5 ff0002d5 ff0002d5 ff0002d5 ff0002d5 ff0002d6 ff0002d6 ff0002d6 ff0002d6 ff0002d6 ff0002d6 ff0002d7 ff0002d7 ff0002d7 ff0002d7 ff0002d7 ff0002d8 ff0002d8 ff0002d8 ff0002d8 ff0002d8 ff00034d ff000336
+R 0 26 ff000439 ff00043f ff000444 ff000449 ff00044e ff0002d8 ff0002d9 ff0002d9 ff0002d9 ff0002d9 ff0002d9 ff0002d9 ff0002da ff0002da ff0002da ff0002da ff0002da ff0002da ff0002db ff0002db ff0002db ff0002db ff0002db ff0002dc ff0002dc ff0002dc ff0002dc ff0002dc ff0002dc ff0002dd ff00034e ff000336
+R 0 27 ff00045d ff00045d ff00045e ff000463 ff000468 ff0002dd ff0002dd ff0002dd ff0002dd ff0002de ff0002de ff0002de ff0002de ff0002de ff0002de ff0002df ff0002df ff0002df ff0002df ff0002df ff0002e0 ff0002e0 ff0002e0 ff0002e0 ff0002e0 ff0002e0 ff0002e1 ff0002e1 ff0002e1 ff0002e1 ff00034e ff000337
+R 0 28 ff00046f ff000473 ff000479 ff00047d ff000482 ff0002e1 ff0002e1 ff0002e2 ff0002e2 ff0002e2 ff0002e2 ff0002e2 ff0002e2 ff0002e3 ff0002e3 ff0002e3 ff0002e3 ff0002e3 ff0002e4 ff0002e4 ff0002e4 ff0002e4 ff0002e4 ff0002e4 ff0002e5 ff0002e5 ff0002e5 ff0002e5 ff0002e5 ff0002e6 ff00034e ff000337
+R 0 29 ff000488 ff00048d ff000492 ff000497 ff00049d ff000450 ff000450 ff000450 ff000450 ff000450 ff000450 ff000451 ff000451 ff000451 ff000451 ff000451 ff000451 ff000452 ff000452 ff000452 ff000452 ff000452 ff000452 ff000453 ff000453 ff000453 ff000453 ff000453 ff000454 ff000454 ff00034f ff000337
+R 0 30 ff0004a2 ff0004a7 ff0004ac ff0004b1 ff0004b7 ff000454 ff000454 ff000454 ff000454 ff000455 ff000455 ff000455 ff000455 ff000455 ff000456 ff000456 ff000456 ff000456 ff000456 ff000456 ff000457 ff000457 ff000457 ff000457 ff000457 ff000458 ff000458 ff000458 ff000458 ff000458 ff00034f ff000337
+R 0 31 ff0004bc ff0004c1 ff0004c6 ff0004cb ff0004d0 ff000458 ff000459 ff000459 ff000459 ff000459 ff000459 ff000459 ff00045a ff00045a ff00045a ff00045a ff00045a ff00045a ff00045b ff00045b ff00045b ff00045b ff00045b ff00045c ff00045c ff00045c ff00045c ff00045c ff00045c ff00045d ff000350 ff000337
+T end
+PVRIO crc 8f2380fe before page0
+PVRIO crc 21052d39 before page1
+PVRIO crc 8ac3d86c before page2
+PVRIO crc 41961af7 before page3
+PVRIO crc a54d6b01 before page4
+PVRIO crc 00743827 before page5
+PVRIO crc a7e62e4b before page6
+PVRIO crc 53797599 before page7
+PVRIO crc 491533a8 before page8
+PVRIO crc 29032458 before page9
+PVRIO crc 399eda1c before page10
+PVRIO crc cd04b52b before page11
+PVRIO crc e7f7354c before page12
+PVRIO crc 3660d100 before page13
+PVRIO crc 6d866c92 before page14
+PVRIO crc 03e178b8 before page15
+PVRIO crc 3cc491e2 before page16
+
+arch: exit return code 0
+arch: shutting down kernel
+maple: final stats -- device count = 23, vbl_cntr = 285, dma_cntr = 285
+vid_set_mode: 640x480 VGA with 1 framebuffers.

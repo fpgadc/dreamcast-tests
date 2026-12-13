@@ -79,7 +79,18 @@
                                           0x100 / 0x10001: they hang); D20_CFG / D20_SI0 / D20_SI1 one slice a run (scene
                                           11, v 6, the CacheBypass bit on a bump sprite, only in a slice of its own).
                                           pvr-tests/timemeas/d20.py reads the log */
-#if defined(TM_SETUPK2) || defined(TM_D19) || defined(TM_D20)
+/* #define TM_D20B */                  /* only the second D20 (1) probe (2026-12-13, polly2-rtl docs/PLAN.md D20 (1), the
+                                          owner's «Δεύτερο probe + D21 τώρα»): what refsw3 needs for A1B1, the store's
+                                          side: which readers ending above the tile's last line are kept (K30: width,
+                                          height, end line, class), v 0's periodic re-setup of a kept reader (setter
+                                          count, width, misses a line, hits a line, the ISP's pace), the last-two-keys
+                                          lookup (LTN 1 / 2), and the writer / reader classes (565 offset, untextured
+                                          offset, a bump map with the offset bit, a reader's own set-up, the RGB
+                                          channels, a Gouraud setter's per-vertex offset colours); SPAN_SORT_CFG 0,
+                                          0x101 and 0x10101 only, set by the program (never 0x100 / 0x10001: they
+                                          hang); D20B_SI0 / D20B_SI1 one slice a run (the scenes marked solo only in a
+                                          slice of their own). pvr-tests/timemeas/d20b.py reads the log */
+#if defined(TM_SETUPK2) || defined(TM_D19) || defined(TM_D20) || defined(TM_D20B)
 #define TM_ORDER
 #endif
 #define NUM_LAYOUTS 17
@@ -261,6 +272,8 @@ static int alpha_on;                /* D19: UseAlpha in the opaque list */
 static uint32_t sprite_base;        /* D19: a sprite's base colour (0: the default white) */
 static int rect_dy4;                 /* D19: quarter pixels added to a sprite's bottom edge (its bounding box reaches into the
                                        next line, its pixels do not: pixel centres are sampled) */
+static int rect_dx4;                 /* D20B: quarter pixels added to a sprite's right edge (v 10 d 4 / v 11 right 2: -1, the
+                                       edge at x 31.75: pixel column 31 covered, every vertex below 32.0) */
 static uint32_t order_mask __attribute__((unused)) = 0xffffffu;     /* order_go's readback: the colour (0xffffffff: with the alpha, 8888) */
 
 typedef struct {                    /* vertex, textured, packed colour, 32 bit UV, with two volumes (64 bytes) */
@@ -343,6 +356,8 @@ static void rect(const format_t *f, int sprite, int DepthMode, int x, int y, int
         TA_SpriteParam s;
         f32b xs[4] = { f32b_int(x), f32b_int(x + w), f32b_int(x + w), f32b_int(x) };
         f32b ys[4] = { f32b_int(y), f32b_int(y), f32b_int(y + h), f32b_int(y + h) };
+        if(rect_dx4)
+            xs[1] = xs[2] = f32b_scaled(4 * (x + w) + rect_dx4, -2);
         if(rect_dy4)
             ys[2] = ys[3] = f32b_scaled(4 * (y + h) + rect_dy4, -2);
         memset(&s, 0, sizeof(s));
@@ -880,7 +895,7 @@ static void order_go(const char *what, int k, int ntiles) {
 }
 #endif
 
-#if defined(TM_D19) || defined(TM_D20)
+#if defined(TM_D19) || defined(TM_D20) || defined(TM_D20B)
 #ifndef D19_F6_REPS
 #define D19_F6_REPS 4                   /* renders of each family 6 scene, sort off (review 3, P2: the repeat spread) */
 #endif
@@ -905,6 +920,29 @@ static void d19_reader(int fog, int x, int y, int w, int h) {
         alpha_on = 0;
     }
     sprite_offs = so;
+}
+#endif
+
+#ifdef TM_D20B
+/* D20B: one triangle (nv 3) or a quad strip of two (nv 4) in format f (565 Gouraud with the offset bit, formats[5],
+   or a bump map with the offset bit), vertex k at (vx[k], vy[k]) with the offset colour ofs[k]; own: untextured flat
+   in the colour of its own of primitive n (each triangle's last vertex carries it, d20b.py --check) */
+static void d20b_strip(const format_t *f, int nv, const int *vx, const int *vy, const uint32_t *ofs, int n, int own) {
+    static const format_t unt_flat = { "untextured", OP, 0, 0, 0, 0, 0, 0, 0, P0, 1, 0 };
+    PCW pcw; ISP_TSP isp; TSP tsp; TCW tcw;
+    int k;
+    header(own ? &unt_flat : f, DepthMode_Always, &pcw, &isp, &tsp, &tcw);
+    pcw.ParaType = ParamType_Polygon_or_Modifier_Volume;
+    pcw.Group_En = 1;
+    pcw.Strip_Len = 1;
+    ta_polygon(pcw, isp, tsp, tcw);
+    for(k = 0; k < nv; k++) {
+        if(own)
+            ta_vertex0(f32b_int(vx[k]), f32b_int(vy[k]), F32B_ONE, own_colour(2 * n + (k == nv - 1)), k == nv - 1);
+        else
+            ta_vertex3(f32b_int(vx[k]), f32b_int(vy[k]), F32B_ONE, f32b_scaled(vx[k], -8), f32b_scaled(vy[k], -8),
+                       0xffffffffu, ofs[k], k == nv - 1);
+    }
 }
 #endif
 
@@ -1757,6 +1795,355 @@ static void run_all(void) {
 #undef D20B
 #undef D20X
         (void)n20; (void)own20;
+        sprite_offs = so_keep;
+        shad_decal = 0;
+        bg_fmt = NULL;
+        tex = tex_keep;
+        TM_REG_WR(SPAN_SORT_CFG_addr, 0x101u);
+    }
+    TM_REG_WR(FB_R_CTRL_addr, fb_r);
+    printf("T end\n");
+    return;
+#endif
+
+#ifdef TM_D20B
+    /* ---- D20B (TM_D20B, 2026-12-13): the second console probe of polly2-rtl docs/PLAN.md D20 (1) (owner: «Δεύτερο
+       probe + D21 τώρα»), before refsw3 takes A1B1. D20 (1) (TM_D20) pinned the capture rule: one last-offset-colour
+       register written by the SET-UPS of setters in queue order (a hit writes nothing), copied by a reader (a bump map
+       without the offset bit, d19_reader: its 8888 alpha is the kept K1) at each of its own set-ups. What decides which
+       uses are set-ups is the store, and four things of it are open; each scene asks one (d20b.py scene() is the
+       reference geometry and has each hypothesis's prediction):
+         v 10 (w, y0, e, right)  K30, readers: line y: five setters at x 0 .. 4 (codes 7 y + 2 .. 7 y + 6), the
+                    reader T over x 5 .. 4 + w (right 1: flush right, x 32 - w .. 31), lines y0 .. e (clocks above and
+                    below it), a kept clock block beside it; six keys between T's runs on two lines, so a T that is not
+                    kept is set up again on every line and shows that line's last setter, a kept T shows line y0's on
+                    all its lines; the line is set-up bound (5 x 64 clk), so a re-setup also shows in the line period
+                    (D19: palette 1x16 lines 0-15 and 1x31 from line 0 at x 0 .. k - 1 not kept; D20 (1): bump 24x31 /
+                    31x31 from line 0 flush right kept). Width 1 / 2 / 8 / 24, end line 15 / 23 / 29 / 30 / 31, start
+                    0 / 8 / 16 / 24, off the right edge and on it: the dimension, the boundary and E-RIGHT (a corner at
+                    x 32 or y 32 kept, every class) apart; d 2 (scenes 125-130): T ENDING AT x 30 (x 31 - w .. 30, a
+                    kept clock column at x 31: 24x31 at x 7 and 1x31 at x 30 to line 30, 1x16 at x 30 lines 0-15), the
+                    x-side boundary for readers (E-RIGHT keeps none; a reader rule at x + w >= 31 all three); review round 3
+                    (scenes 131-140): d 3 T ENDING AT x 29 (x 30 - w .. 29, a kept 2-wide column at x 30 .. 31), d 4
+                    flush right with the right edge at x 31.75 (rect_dx4: column 31 covered, no vertex at 32.0)
+         v 11 (c + 10 right, w, y0, e) K30, classes, timed (sort off): v 10's lines with T of class c 0 palette 8 bpp,
+                    1 565, 2 untextured flat (sprites), 3 565 Gouraud, a quad strip (two triangles), at x 5 or flush
+                    right; a T not kept is set up again on every line: the line period (set-up bound) grows by its
+                    set-up against the control of the same width and place ending on line 31
+         v 12 (k, 100 nh + 10 sw + m, K, side + 2 edge)  v 0 of D20 (1) varied: P0 at (0, 0), nh hot clock columns at
+                    x 0 .. (x 0 from line 1), the kept reader W (all lines), k setters a line of width sw to its right
+                    (side 1: k / 2 of them to its left), m one-pixel clocks after them, K compare-NEVER quads (the ISP's
+                    work, no TSP work) after each setter; edge 0: the last setter (or clock) at x 31 as in D20; edge 1:
+                    a kept full-height clock column at x 31, the rest one place left (nothing new touches x 31); edge 2:
+                    the setter at x 31 on even lines only. D20 (1): k 7 sort off re-set up W on lines 15 and 30 (14:6,
+                    29:6), 0x101 once on line 25; E-RIGHT with 16 FIFO entries gives exactly that (a new kept entry a
+                    line: the x 31 setter), the lead hypotheses from the hits' lead
+         v 13 (c, e, n + 10 L)  LTN: lines 0 .. e, T (c 0 a reader, 1 a palette clock) never touching x 31 or line 31
+                    (L 0 excepted), lines e + 1 .. 31 a clock block; L 0: s(y) x 0, n - 1 one-pixel clocks, T to x 31
+                    (D20 v 3's); L 1: the same with T to x 30 and a kept column at x 31; L 2: n - 1 clocks, T to x 30
+                    (from line 1; line 0 a clock), s(y) at x 31; L 3: kept columns at x 0 and x 31, T between, no setter
+                    (timed). n keys between T's runs on two lines (+ the kept ones): T found again iff fewer than LTN;
+                    review round 3 (141-147): L 4 s(y) x 0, n - 1 clocks, T to x 29, kept columns at x 30 and x 31;
+                    L 5 n - 1 clocks, T to x 29 from line 1, s(y) 2 wide at x 30 .. 31; L 6 the same with a kept
+                    column at x 30 and s(y) at x 31
+         v 14 (s)   writer and reader classes: line y: s(y) a setter (code 7 y + 2), X(y) over x 1, 2, a one-line reader
+                    R(y) over x 3, 4, a clock, a kept clock block; X: s 0 565 with the offset bit (code 7 y + 3), 1
+                    untextured with the offset bit (7 y + 3), 2 a bump map WITH the offset bit (7 y + 3; its own pixels
+                    show which light it reads), 3 a second reader (does a reader's set-up write?), 4 a clock, s(y)'s
+                    offset colour with K3 (green) 0x30 / 0x50 (zero texels: the K3 term shows), 5 a clock, s(y) with K2
+                    (red) 0x40 / 0x60 and R(y) over texels 0x40 (the K2 term shows), 6 a 565 Gouraud triangle with the
+                    offset bit and three vertex offset colours, 7 the same as a quad strip (four), 8 a clock, s(y) with
+                    K3 0x20 and Q (blue) 0 / 0x40 (Q a quarter turn: the K3 term vanishes), 9 (148 / 149) s 7's strip
+                    with its first triangle overdrawn by a clock sent after it (only the second triangle shaded)
+       Every primitive is at one depth with compare ALWAYS, none overlapping; the readers are twiddled and point
+       sampled (bumphang cannot trigger). "D id 9 cfg v a b c d", SPAN_SORT_CFG cfg 0 = 0, 1 = 0x101, 2 = 0x10101.
+       TM_D20B_OWN (emission only): every primitive untextured in a colour of its own (d20b.py --check). The scenes
+       marked solo in scn[] (v 14 s 2, the bump map with the offset bit, sent as a quad strip as pvr-tests/bump ran it;
+       v 12 with K 4: compare-NEVER quads sort off) are combinations not run on a console before: emitted on a console
+       only in a slice of their own (D20B_SI0 = D20B_SI1 = the index). scn[] is printed by d20b.py --emit-c. */
+    {
+        static const format_t pal_fmt = { "palette 8 bpp decal", OP, 1, 0, 0, PixelFmt_Pal8, 0, 0, 0, P0, 1, 0 };
+        static const format_t pal_ofs = { "palette 8 bpp decal offset", OP, 1, 0, 1, PixelFmt_Pal8, 0, 0, 0, P0, 1, 0 };
+        static const format_t unt = { "untextured", OP, 0, 0, 0, 0, 0, 0, 0, P0, 1, 0 };
+        static const format_t unt_ofs = { "untextured offset", OP, 0, 0, 1, 0, 0, 0, 0, P0, 1, 0 };
+        static const format_t bump_ofs = { "bump map decal offset", OP, 1, 0, 1, PixelFmt_BumpMap, 0, 0, 0, P0, 1, 0 };
+        static const short scn[][7] = {         /* cfg, v, a, b, c, d, solo: printed by d20b.py --emit-c */
+            { 0, 10, 24, 0, 30, 0, 0 }, { 0, 10, 1, 0, 30, 0, 0 }, { 0, 10, 2, 0, 30, 0, 0 }, { 0, 10, 8, 0, 30, 0, 0 },
+            { 0, 10, 24, 0, 29, 0, 0 }, { 0, 10, 24, 0, 23, 0, 0 }, { 0, 10, 24, 0, 15, 0, 0 }, { 0, 10, 1, 0, 15, 0, 0 },
+            { 0, 10, 24, 16, 30, 0, 0 }, { 0, 10, 24, 8, 30, 0, 0 }, { 0, 10, 24, 24, 30, 0, 0 }, { 0, 10, 24, 0, 31, 0, 0 },
+            { 0, 10, 1, 0, 31, 0, 0 }, { 0, 10, 24, 0, 30, 1, 0 }, { 0, 10, 1, 0, 30, 1, 0 }, { 0, 10, 24, 0, 15, 1, 0 },
+            { 0, 10, 1, 0, 15, 1, 0 }, { 1, 10, 24, 0, 30, 0, 0 }, { 1, 10, 1, 0, 30, 0, 0 }, { 1, 10, 2, 0, 30, 0, 0 },
+            { 1, 10, 8, 0, 30, 0, 0 }, { 1, 10, 24, 0, 29, 0, 0 }, { 1, 10, 24, 0, 23, 0, 0 }, { 1, 10, 24, 0, 15, 0, 0 },
+            { 1, 10, 1, 0, 15, 0, 0 }, { 1, 10, 24, 16, 30, 0, 0 }, { 1, 10, 24, 8, 30, 0, 0 }, { 1, 10, 24, 24, 30, 0, 0 },
+            { 1, 10, 24, 0, 31, 0, 0 }, { 1, 10, 1, 0, 31, 0, 0 }, { 1, 10, 24, 0, 30, 1, 0 }, { 1, 10, 1, 0, 30, 1, 0 },
+            { 1, 10, 24, 0, 15, 1, 0 }, { 1, 10, 1, 0, 15, 1, 0 }, { 2, 10, 24, 0, 30, 0, 0 }, { 2, 10, 1, 0, 30, 0, 0 },
+            { 2, 10, 24, 0, 15, 1, 0 }, { 0, 11, 0, 24, 0, 30, 0 }, { 0, 11, 0, 24, 0, 31, 0 }, { 0, 11, 0, 1, 0, 30, 0 },
+            { 0, 11, 0, 1, 0, 31, 0 }, { 0, 11, 0, 24, 0, 15, 0 }, { 0, 11, 10, 24, 0, 15, 0 }, { 0, 11, 10, 24, 0, 31, 0 },
+            { 0, 11, 10, 1, 0, 30, 0 }, { 0, 11, 10, 1, 0, 31, 0 }, { 0, 11, 1, 24, 0, 30, 0 }, { 0, 11, 1, 24, 0, 31, 0 },
+            { 0, 11, 1, 1, 0, 30, 0 }, { 0, 11, 1, 1, 0, 31, 0 }, { 0, 11, 1, 24, 0, 15, 0 }, { 0, 11, 11, 24, 0, 15, 0 },
+            { 0, 11, 11, 24, 0, 31, 0 }, { 0, 11, 11, 1, 0, 30, 0 }, { 0, 11, 11, 1, 0, 31, 0 }, { 0, 11, 2, 24, 0, 30, 0 },
+            { 0, 11, 2, 24, 0, 31, 0 }, { 0, 11, 2, 1, 0, 30, 0 }, { 0, 11, 2, 1, 0, 31, 0 }, { 0, 11, 2, 24, 0, 15, 0 },
+            { 0, 11, 12, 24, 0, 15, 0 }, { 0, 11, 12, 24, 0, 31, 0 }, { 0, 11, 12, 1, 0, 30, 0 }, { 0, 11, 12, 1, 0, 31, 0 },
+            { 0, 11, 3, 24, 0, 30, 0 }, { 0, 11, 3, 24, 0, 31, 0 }, { 0, 11, 3, 2, 0, 30, 0 }, { 0, 11, 3, 2, 0, 31, 0 },
+            { 0, 11, 3, 24, 0, 15, 0 }, { 0, 11, 13, 24, 0, 15, 0 }, { 0, 11, 13, 24, 0, 31, 0 }, { 0, 11, 13, 2, 0, 30, 0 },
+            { 0, 11, 13, 2, 0, 31, 0 }, { 0, 12, 7, 110, 0, 0, 0 }, { 0, 12, 7, 110, 0, 2, 0 }, { 0, 12, 7, 110, 0, 4, 0 },
+            { 0, 12, 5, 110, 0, 0, 0 }, { 0, 12, 5, 110, 0, 2, 0 }, { 0, 12, 10, 110, 0, 0, 0 }, { 0, 12, 10, 110, 0, 2, 0 },
+            { 0, 12, 7, 10, 0, 0, 0 }, { 0, 12, 7, 10, 0, 2, 0 }, { 0, 12, 7, 310, 0, 0, 0 }, { 0, 12, 7, 310, 0, 2, 0 },
+            { 0, 12, 7, 120, 0, 0, 0 }, { 0, 12, 7, 113, 0, 0, 0 }, { 0, 12, 7, 110, 0, 1, 0 }, { 1, 12, 7, 110, 0, 0, 0 },
+            { 1, 12, 7, 110, 0, 2, 0 }, { 1, 12, 7, 10, 0, 0, 0 }, { 1, 12, 7, 310, 0, 0, 0 }, { 0, 13, 0, 15, 1, 0, 0 },
+            { 0, 13, 0, 15, 11, 0, 0 }, { 0, 13, 0, 15, 12, 0, 0 }, { 0, 13, 0, 15, 13, 0, 0 }, { 0, 13, 0, 15, 21, 0, 0 },
+            { 0, 13, 0, 15, 22, 0, 0 }, { 0, 13, 0, 15, 23, 0, 0 }, { 0, 13, 1, 15, 21, 0, 0 }, { 0, 13, 1, 15, 22, 0, 0 },
+            { 0, 13, 1, 15, 23, 0, 0 }, { 0, 13, 1, 31, 21, 0, 0 }, { 0, 13, 1, 31, 22, 0, 0 }, { 0, 13, 1, 31, 23, 0, 0 },
+            { 0, 13, 1, 15, 30, 0, 0 }, { 0, 13, 1, 31, 30, 0, 0 }, { 0, 14, 0, 0, 0, 0, 0 }, { 0, 14, 1, 0, 0, 0, 0 },
+            { 0, 14, 2, 0, 0, 0, 1 }, { 0, 14, 3, 0, 0, 0, 0 }, { 0, 14, 4, 0, 0, 0, 0 }, { 0, 14, 5, 0, 0, 0, 0 },
+            { 0, 14, 6, 0, 0, 0, 0 }, { 0, 14, 7, 0, 0, 0, 0 }, { 0, 14, 8, 0, 0, 0, 0 }, { 1, 14, 0, 0, 0, 0, 0 },
+            { 1, 14, 1, 0, 0, 0, 0 }, { 1, 14, 2, 0, 0, 0, 1 }, { 1, 14, 3, 0, 0, 0, 0 }, { 1, 14, 4, 0, 0, 0, 0 },
+            { 1, 14, 5, 0, 0, 0, 0 }, { 1, 14, 6, 0, 0, 0, 0 }, { 1, 14, 7, 0, 0, 0, 0 }, { 1, 14, 8, 0, 0, 0, 0 },
+            { 0, 12, 7, 110, 4, 0, 1 }, { 0, 10, 24, 0, 30, 2, 0 }, { 0, 10, 1, 0, 30, 2, 0 }, { 0, 10, 1, 0, 15, 2, 0 },
+            { 1, 10, 24, 0, 30, 2, 0 }, { 1, 10, 1, 0, 30, 2, 0 }, { 1, 10, 1, 0, 15, 2, 0 }, { 0, 10, 24, 0, 30, 3, 0 },
+            { 0, 10, 1, 0, 30, 3, 0 }, { 0, 10, 1, 0, 15, 3, 0 }, { 1, 10, 24, 0, 30, 3, 0 }, { 1, 10, 1, 0, 30, 3, 0 },
+            { 1, 10, 1, 0, 15, 3, 0 }, { 0, 10, 24, 0, 30, 4, 0 }, { 0, 10, 1, 0, 30, 4, 0 }, { 0, 11, 20, 1, 0, 30, 0 },
+            { 0, 11, 20, 1, 0, 31, 0 }, { 0, 13, 0, 15, 41, 0, 0 }, { 0, 13, 0, 15, 42, 0, 0 }, { 0, 13, 0, 15, 51, 0, 0 },
+            { 0, 13, 0, 15, 52, 0, 0 }, { 0, 13, 0, 15, 61, 0, 0 }, { 0, 13, 1, 15, 41, 0, 0 }, { 0, 13, 1, 31, 41, 0, 0 },
+            { 0, 14, 9, 0, 0, 0, 0 }, { 1, 14, 9, 0, 0, 0, 0 },
+        };
+#define D20B_NSCN ((int)(sizeof(scn) / sizeof(scn[0])))
+        static uint8_t zeros20b[65536], t40[65536];
+        const uint32_t fbw = TM_REG_RD(FB_W_CTRL_addr);
+        const uint32_t tex_keep = tex, so_keep = sprite_offs;
+        uint32_t tex0, tex40;
+        int si, y, j, n20 = 0, own20 = 0;
+#ifdef TM_D20B_OWN
+        own20 = 1;
+#endif
+#define AC(y_, i_) (7 * (y_) + (i_) + 2)
+#define BC(x, y_, w, h) rect(own20 ? &unt : &pal_fmt, 1, DepthMode_Always, x, y_, w, h, front, n20++, own20)
+#define BS(col, x, y_, w, h) do { sprite_offs = (col); \
+            rect(own20 ? &unt : &pal_ofs, 1, DepthMode_Always, x, y_, w, h, front, n20++, own20); sprite_offs = 0; } while(0)
+#define BR(x, y_, w, h) do { if(own20) rect(&unt, 1, DepthMode_Always, x, y_, w, h, front, n20, 1); \
+            else d19_reader(0, x, y_, w, h); \
+            n20++; } while(0)
+#define BF(fmt, col, x, y_, w, h) do { sprite_offs = (col); \
+            rect(own20 ? &unt : (fmt), 1, DepthMode_Always, x, y_, w, h, front, n20++, own20); sprite_offs = 0; } while(0)
+        memset(t40, 0x40, sizeof(t40));
+        /* 192 KB: zeros (the clocks', setters' and readers' texels, 64 KB for 8 bpp, 128 KB for the 565 / bump
+           sprites' 256 x 256 x 2), then 64 KB of 0x40 (v 14 s 5's reader: S = R = 0x40) */
+        tex0 = pvr_tex_alloc(3 * (int)sizeof(zeros20b));
+        pvr_tex_load(tex0, zeros20b, sizeof(zeros20b));
+        pvr_tex_load(tex0 + sizeof(zeros20b), zeros20b, sizeof(zeros20b));
+        tex40 = tex0 + 2 * sizeof(zeros20b);
+        pvr_tex_load(tex40, t40, sizeof(t40));
+        tex = tex0;
+        shad_decal = 1;
+        bg_fmt = &pal_fmt;
+        region_addr = ONE_TILE;
+#if !defined(TM_EMIT) || defined(D20B_SI0) || defined(D20B_SI1)
+#define D20B_GUARD                      /* a console build or a slice: the solo scenes (108, 117, 124) only in a
+                                           slice of their own */
+#endif
+#ifndef D20B_SI0
+#define D20B_SI0 0
+#endif
+#ifndef D20B_SI1
+#define D20B_SI1 9999
+#endif
+        for(si = D20B_SI0; si <= D20B_SI1 && si < D20B_NSCN; si++) {
+            const int cfg = scn[si][0], v = scn[si][1], a = scn[si][2], b = scn[si][3], c = scn[si][4], d = scn[si][5];
+#ifdef D20B_GUARD
+            /* solo: not run on a console before in this combination (compare-NEVER quads sort off; a bump map with the
+               offset bit sort off / 0x101 next to readers): each only in a slice of its own */
+            if(scn[si][6] && !(D20B_SI0 == si && D20B_SI1 == si))
+                continue;
+#endif
+            TM_REG_WR(SPAN_SORT_CFG_addr, cfg == 2 ? 0x10101u : cfg ? 0x101u : 0u);
+            n20 = 0;
+            printf("D %d 9 %d %d %d %d %d %d\n", si, cfg, v, a, b, c, d);
+            ta_list_begin(ListType_Opaque);
+            sprite_offs = 0;
+            if(v == 10 || v == 11) {            /* v 10: a = w, b = y0, c = e, d = right; v 11: a = class + 10 right */
+                const int w = v == 10 ? a : b, y0 = v == 10 ? b : c, e = v == 10 ? c : d;
+                const int rt = v == 10 ? d : a / 10 == 2 ? 4 : a / 10, cls = a % 10;
+                const int tx = rt == 2 ? 31 - w : rt == 3 ? 30 - w : rt ? 32 - w : 5;
+                if(rt == 3) {                   /* T ending at x 29 (x 30 - w .. 29): the kept block to its left, a kept
+                                                   2-wide clock column at x 30 .. 31 (review round 3, item 2) */
+                    if(w < 25)
+                        BC(5, 0, 25 - w, 32);
+                    BC(30, 0, 2, 32);
+                } else if(rt == 2) {                   /* T ending at x 30 (x 31 - w .. 30): the kept block to its left, a kept
+                                                   clock column at x 31 */
+                    if(w < 26)
+                        BC(5, 0, 26 - w, 32);
+                    BC(31, 0, 1, 32);
+                } else if(rt) {                 /* T flush right (x 32 - w .. 31): the kept block to its left */
+                    if(w < 27)
+                        BC(5, 0, 27 - w, 32);
+                } else if(5 + w < 32)
+                    BC(5 + w, 0, 27 - w, 32);
+                rect_dx4 = rt == 4 ? -1 : 0;   /* rt 4: flush right, the right edge at x 31.75 (item 3) */
+                if(v == 10)
+                    BR(tx, y0, w, e - y0 + 1);
+                else if(cls == 0)
+                    BC(tx, y0, w, e - y0 + 1);
+                else if(cls == 1)
+                    BF(&formats[2], 0, tx, y0, w, e - y0 + 1);
+                else if(cls == 2)
+                    BF(&unt, 0, tx, y0, w, e - y0 + 1);
+                else                            /* a quad strip, 565 Gouraud */
+                    rect(own20 ? &unt : &formats[3], 0, DepthMode_Always, tx, y0, w, e - y0 + 1, front, n20++, own20);
+                rect_dx4 = 0;
+                if(y0)
+                    BC(tx, 0, w, y0);
+                if(e < 31)
+                    BC(tx, e + 1, w, 31 - e);
+                for(y = 0; y < 32; y++)
+                    for(j = 0; j < 5; j++)
+                        BS((uint32_t)AC(y, j) << 24, j, y, 1, 1);
+            }
+            if(v == 12) {                       /* a = k, b = 100 nh + 10 sw + m, c = K, d = side + 2 edge */
+                const int k = a, nh = b / 100, sw = (b / 10) % 10, m = b % 10, K = c, side = d & 1, edge = d >> 1;
+                const int xw = nh ? nh : 1, kl = side ? k / 2 : 0;
+                const int xe = edge == 1 ? 31 : 32;         /* edge 1: a kept column at x 31, the rest one place left */
+                const int xr = xe - (k - kl) * sw - m;      /* the right-hand setters start here */
+                const int ww = xr - xw - kl * sw;           /* W: x xw + kl sw .. xr - 1 */
+                int kk;
+                BS(240u << 24, 0, 0, 1, 1);
+                if(nh)
+                    BC(0, 1, 1, 31);
+                for(j = 1; j < nh; j++)
+                    BC(j, 0, 1, 32);
+                BR(xw + kl * sw, 0, ww, 32);
+                if(edge == 1)
+                    BC(31, 0, 1, 32);
+                for(y = 0; y < 32; y++) {
+                    for(j = 0; j < k; j++) {
+                        const int x = j < kl ? xw + j * sw : xr + (j - kl) * sw;
+                        if(edge == 2 && (y & 1) && j == k - 1)
+                            continue;           /* edge 2: the setter at x 31 on even lines only (the background) */
+                        BS((uint32_t)AC(y, j % 7) << 24, x, y, sw, 1);
+                        for(kk = 0; kk < K; kk++)
+                            rect(&unt, 0, DepthMode_Never, x, y, 1, 1, front, 0, 0);
+                    }
+                    for(j = 0; j < m; j++)
+                        BC(xe - m + j, y, 1, 1);
+                }
+            }
+            if(v == 13) {                       /* a = class, b = e, c = n + 10 layout */
+                const int e = b, nn = c % 10, L = c / 10;
+#define BT(x, y_, w, h) do { if(a == 0) BR(x, y_, w, h); else BC(x, y_, w, h); } while(0)
+                if(L == 0) {                    /* D20 v 3's: T to x 31 */
+                    BT(nn, 0, 32 - nn, e + 1);
+                    if(e < 31)
+                        BC(0, e + 1, 32, 31 - e);
+                } else if(L == 1) {             /* T x nn .. 30, a kept column at x 31 */
+                    BT(nn, 0, 31 - nn, e + 1);
+                    BC(31, 0, 1, 32);
+                    if(e < 31)
+                        BC(0, e + 1, 31, 31 - e);
+                } else if(L == 2) {             /* T x nn - 1 .. 30 from line 1, s(y) at x 31; line 0 a clock */
+                    BT(nn - 1, 1, 32 - nn, e);
+                    BC(0, 0, 31, 1);
+                    if(e < 31)
+                        BC(0, e + 1, 32, 31 - e);
+                } else if(L == 3) {             /* kept columns at x 0 and x 31, T between, no setter */
+                    BC(0, 0, 1, 32);
+                    BT(1, 0, 30, e + 1);
+                    BC(31, 0, 1, 32);
+                    if(e < 31)
+                        BC(1, e + 1, 30, 31 - e);
+                } else if(L == 4) {             /* T x nn .. 29, kept columns at x 30 and x 31 (review round 3) */
+                    BT(nn, 0, 30 - nn, e + 1);
+                    BC(30, 0, 1, 32);
+                    BC(31, 0, 1, 32);
+                    if(e < 31)
+                        BC(0, e + 1, 30, 31 - e);
+                } else {                        /* L 5 / 6: T x nn - 1 .. 29 from line 1, line 0 a clock over x 0 .. 29;
+                                                   L 6 a kept column at x 30 */
+                    BT(nn - 1, 1, 31 - nn, e);
+                    BC(0, 0, 30, 1);
+                    if(L == 6)
+                        BC(30, 0, 1, 32);
+                    if(e < 31)
+                        BC(0, e + 1, 30, 31 - e);
+                }
+#undef BT
+                if(L <= 1 || L == 4)
+                    for(y = 0; y <= e; y++) {
+                        BS((uint32_t)AC(y, 0) << 24, 0, y, 1, 1);
+                        for(j = 1; j < nn; j++)
+                            BC(j, y, 1, 1);
+                    }
+                else if(L == 2)
+                    for(y = 0; y <= e; y++) {
+                        for(j = 0; j < (y ? nn - 1 : 0); j++)
+                            BC(j, y, 1, 1);
+                        BS((uint32_t)AC(y, 0) << 24, 31, y, 1, 1);
+                    }
+                else if(L >= 5)                 /* L 5: s(y) 2 wide at x 30 .. 31; L 6: 1 wide at x 31 */
+                    for(y = 0; y <= e; y++) {
+                        for(j = 0; j < (y ? nn - 1 : 0); j++)
+                            BC(j, y, 1, 1);
+                        BS((uint32_t)AC(y, 0) << 24, L == 5 ? 30 : 31, y, L == 5 ? 2 : 1, 1);
+                    }
+            }
+            if(v == 14) {                       /* a = s */
+                BC(6, 0, 26, 32);
+                for(y = 0; y < 32; y++) {
+                    uint32_t so = (uint32_t)AC(y, 0) << 24;
+                    if(a == 4)
+                        so |= (uint32_t)(0x30 + 0x20 * (y & 1)) << 8;      /* K3 (green) */
+                    if(a == 5)
+                        so |= (uint32_t)(0x40 + 0x20 * (y & 1)) << 16;     /* K2 (red) */
+                    if(a == 8)
+                        so |= (0x20u << 8) | (uint32_t)(0x40 * (y & 1));  /* K3 (green) 0x20, Q (blue) 0 / 0x40 */
+                    BS(so, 0, y, 1, 1);
+                    if(a == 0)
+                        BF(&formats[4], (uint32_t)AC(y, 1) << 24, 1, y, 2, 1);
+                    else if(a == 1)
+                        BF(&unt_ofs, (uint32_t)AC(y, 1) << 24, 1, y, 2, 1);
+                    else if(a == 2) {           /* a quad strip as the bump pages ran it (never a bump sprite) */
+                        const int vx4[4] = { 1, 3, 1, 3 }, vy4[4] = { y, y, y + 1, y + 1 };
+                        uint32_t of[4];
+                        for(j = 0; j < 4; j++)
+                            of[j] = (uint32_t)AC(y, 1) << 24;
+                        if(!own20) alpha_on = 1;
+                        d20b_strip(&bump_ofs, 4, vx4, vy4, of, n20++, own20);
+                        alpha_on = 0;
+                    } else if(a == 3)
+                        BR(1, y, 2, 1);
+                    else if(a == 6 || a == 7 || a == 9) {
+                        /* vertex offset alphas: even lines 0x18 0x78 0xe8 (0xa8), odd 0x28 0x98 0xf8 (0xc8) */
+                        static const uint32_t al[2][4] = { { 0x18, 0x78, 0xe8, 0xa8 }, { 0x28, 0x98, 0xf8, 0xc8 } };
+                        const int vx3[3] = { 1, 5, 1 }, vy3[3] = { y, y, y + 1 };
+                        const int vx4[4] = { 1, 3, 1, 3 }, vy4[4] = { y, y, y + 1, y + 1 };
+                        uint32_t of[4];
+                        for(j = 0; j < 4; j++)
+                            of[j] = al[y & 1][j] << 24;
+                        if(a == 6)
+                            d20b_strip(&formats[5], 3, vx3, vy3, of, n20++, own20);
+                        else
+                            d20b_strip(&formats[5], 4, vx4, vy4, of, n20++, own20);
+                        if(a == 9)              /* s 9: the strip's first triangle (x 1) overdrawn by a clock */
+                            BC(1, y, 1, 1);
+                    } else
+                        BC(1, y, 2, 1);
+                    if(a == 5 && !own20) tex = tex40;
+                    BR(3, y, 2, 1);
+                    tex = tex0;
+                    BC(5, y, 1, 1);
+                }
+            }
+            TM_REG_WR(FB_W_CTRL_addr, (fbw & ~7u) | 6u);     /* the alpha read back: 8888 */
+            order_mask = 0xffffffffu;
+            order_go("d20b", si, 1);
+            TM_REG_WR(FB_W_CTRL_addr, fbw);
+            order_mask = 0xffffffu;
+        }
+#undef AC
+#undef BC
+#undef BS
+#undef BR
+#undef BF
+        (void)n20; (void)own20; (void)tex40;
         sprite_offs = so_keep;
         shad_decal = 0;
         bg_fmt = NULL;

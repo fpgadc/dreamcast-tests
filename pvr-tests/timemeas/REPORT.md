@@ -1415,6 +1415,124 @@ Open:
     python3 pvr-tests/timemeas/d20.py fit/timemeas_logs/timemeas_run76_d20_cfg0_s0-9.log+...+timemeas_run83_d20_cfg0_s11_cbp.log
     python3 pvr-tests/timemeas/d20.py --check <tm-d20c through refsw3-offline> ; --self <tm-d20 through refsw3-offline>
 
+### D20 (1), second probe: the store that decides which uses are set-ups (`TM_D20B`, 2026-12-14)
+
+D20 (1) pinned the capture rule A1B1. A setter's SET-UP writes one last-offset-colour register, in the queue order of
+the misses, and a setter's hit writes nothing. A reader (a bump map without the offset bit) copies the register at
+each of its own set-ups. What it left open is the store: which runs are set-ups. This probe asks four things (polly2-rtl
+PLAN D20 (1), the owner's «Δεύτερο probe + D21 τώρα»): (1) which primitives that do not reach line 31 are kept, (2) v 0's
+periodic re-setup of a kept reader, (3) how many last keys a primitive that is not kept is found in (LTN), and whether a
+kept run's key enters that list (LK), and (4) the writer and reader classes. `d20b.py` holds the scene list, the
+geometry, every hypothesis and the tables. The docstring and main.c "D20B" describe each scene. 150 scenes, one tile
+each, 8888 readback, palette clock, SPAN_SORT_CFG 0 / 0x101 / 0x10101 only.
+
+Scenes 131-149 were added after the design review (round 3), before the run:
+- v 10 d 3: readers ending at x 29.
+- v 10 d 4 and v 11 right 2: flush right, with the right edge at x 31.75 (`rect_dx4`).
+- v 13 layouts 4-6: T ending at x 29. L 4 with n 1 has one key that is not kept and two kept keys between T's runs, so
+  it is the only layout where LTN 2 / nLK and LTN 3 / LK differ.
+- v 14 s 9: s 7's strip with its first triangle overdrawn by a clock.
+
+Offline before the run: all 16 slices end on "T end" with an empty stderr and no gcc warnings, and each carries exactly
+its planned ids. `--check` gave 150 scenes, 0 bad; `--self` gave 2648 reader lines, 0 differ. Scenes 0-124 emit the
+same stream as before the additions. An enumeration of every (LTN 1/2/3) x (LK / nLK) gives 6 of 6 distinct under ER and
+under ERR31, for the readers alone and for the palettes alone (polly2-rtl agents/mt4/d20b/r3/ltn_enum.txt).
+
+| Run | What | Renders | Result |
+|---|---|---|---|
+| run84 | known-good: TM_D20 -DD20_CFG=0 -DD20_SI0=3 -DD20_SI1=3 (run 76's K30 scene) | 1 | complete; the alpha of all 32 rows identical to run 76 |
+| run85 | D20B scenes 0-12 | 13 | complete |
+| run86 | 13-25 | 13 | complete |
+| run87 | 26-36 | 11 | complete |
+| run88 | 37-48 | 12 | complete |
+| run89 | 49-60 | 12 | complete |
+| run90 | 61-72 | 12 | complete |
+| run91 | 73-86 | 14 | complete |
+| run92 | 87-100 | 14 | complete |
+| run93 | 101-114 (108 left out by the guard) | 13 | complete |
+| run94 | 115-123 (117 left out by the guard) | 8 | complete |
+| run95 | 125-130 | 6 | complete |
+| run96 | 108 alone (a bump map with the offset bit, sort off) | 1 | complete |
+| run97 | 117 alone (the same, 0x101) | 1 | complete |
+| run98 | 124 alone (v 12 with compare-NEVER quads, sort off) | 1 | complete |
+| run99 | 131-140 (round 3) | 10 | complete |
+| run100 | 141-149 (round 3) | 9 | complete |
+
+Each run was one `TEST_DEFS="-DTM_D20B -DD20B_SI0=a -DD20B_SI1=b" bash run2.sh timemeas hw=<ip>` under the console
+lock, with its own PVR_TESTS folder. Every log was checked ("T end", exit code 0, the planned ids) before the next
+upload. Each took about 8 s. No timeout and no hang. The table: `tables_d20b.txt` (all 16 D20B logs joined, with
+`--ref` refsw3-offline's tm-d20b run for the RGB light).
+
+**(1) K30: which primitives are kept. ERV decided.**
+A primitive is kept when a vertex reaches x 32.0 or y 32.0 of the tile, for every class.
+- Readers: 1278 of 1278 lines under ERV. ER (pixel column 31 covered) gives 1218, ERR31 1113, K30R 781, EB 1164.
+- Readers ending at x 30 (125-129) and at x 29 (131-135) are not kept, so ERR31 and ERR30 are refuted. The 24x31 reader
+  at x 5 ending on line 30 is not kept (scene 0), so K30R, WIDE, TALLR and BOT30 are refuted.
+- A reader or palette column flush right whose right edge is at x 31.75 (137-139) is NOT kept, although it covers pixel
+  column 31. So the predicate is the vertex or bounding-box edge, not pixel coverage. It is bracketed to x_max in
+  (31.75, 32.0]; refsw3 takes `x_max >= 32.0`. The bottom edge was probed here with integer geometry only.
+- Other classes (v 11, sort off, against controls ending on line 31):
+  - 565, untextured and 565 Gouraud strips behave like the palette: flush right means kept (no re-setup, within
+    +-13 clk); at x 5 means set up again on every line (+34 .. +149 clk a line).
+  - The palette 1x31 with its edge at 31.75 is set up again (+51 clk).
+
+**(2) v 0's periodic re-setup of a kept reader. ER16 with FIFO decided; one cell is one line off.**
+- Sort off: ER16 FIFO gets 603 of 608 W lines (scenes 73-86, 124). Every other store does worse: ER15 437, ER17 449,
+  LRU / PLRU / K30R16 427, NRU 581, CNT100 / 105 417 / 421, LEADL 444, EXC 438.
+- Edge 1 (a kept column at x 31, so no new kept entry a line): no re-setup on any of 4 scenes, as ER16 predicts. CNT and
+  the lead rules predict re-setups, so they are refuted.
+- k 5 / 10, nh 0 / 3, sw 2, m 3, split, and K 4 (the ISP slowed with compare-NEVER quads): all as ER16 predicts.
+- 0x101: 128 of 128 W lines.
+- Open: edge 2 (scene 75, the x 31 setter on even lines only). The console sets W up again on line 28, reading 27:5.
+  ER16 in queue order predicts 27, ER17 predicts 29, and no tested policy gives 28 (5 lines).
+  - The console line has W(27) a hit after the evicting set-up S31(26) in queue order. That fits the eviction landing
+    after W(27) overtook S31(26) (the lead is 16-17 here).
+  - But the same timing rule would also move edge 0's re-setup from 15 to 16, and the console shows 15.
+  - It is the only line pattern not explained.
+
+**(3) LTN and LK. Decided: LTN 1 with LK.**
+A primitive that is not kept is found again only if its run immediately follows its own previous run. Any run in
+between, kept or not (the background included), makes it a set-up again.
+- Readers (pixels, no timing): ER/LTN1/LK fits 12 of 12 v 13 reader scenes, and the 5 round 3 layouts that ERR31 could
+  not keep fit as well. The deciding cells: L 2 n 1 (95) and L 5 n 1 (143), one kept key between T's runs, are set up
+  again on every line, which only LTN 1 / LK predicts.
+- Palettes (timed): L 2 n 1-3 and L 4 n 1 are set up again (R +36 .. +53 clk a line, u 39). That fits only LTN 1 under
+  ER / ERV.
+- L 3 (no setter, kept columns at x 0 and x 31) reads R -51 at x 0, and its own column x 15 reads 66 against the
+  control's 70. Its lines are shading-bound, so a re-setup hides under the shading of the previous run, and the x 0
+  clock is a kept hit that overtakes. L 3 cannot decide: excluded, as noted in the design.
+- The archived D20 (1) logs score the same under ER16 with LTN 1 and LTN 2 (1705 / 1726 both; polly2-rtl
+  agents/mt4/d20b/r3/er_d20_ltn.txt). polly2-rtl's LTN 2 is [I] and is refuted here.
+
+**(4) Writer and reader classes: all as refsw3 4f3efe15 already has them, sort off and 0x101.**
+- A 565 setter with the offset bit writes (W565 32/32).
+- An untextured primitive with the offset bit does not write (NUNT 32/32).
+- A bump map WITH the offset bit writes and is lit by its own offset colour (BOW 64/64).
+- A reader's own set-up does not write (A1B1 64/64).
+- The register keeps all four channels: FULL 27/27 (K3), 31/31 (K2), 32/32 (K3 + Q), against ALPHA 0 / 0 / 16.
+- A Gouraud triangle writes its last vertex as sent (LAST).
+- A quad strip writes the last vertex of the triangle being set up: s 7 LAST, and s 9 LAST with the first triangle
+  hidden. So the strip's second triangle writes its own v3; T1LAST and T2V2 are refuted.
+
+**The whole rule against every reader line of this probe** (polly2-rtl agents/mt4/d20b/r3/final_rule.txt):
+- ERV / LTN 1 / LK / 16 FIFO: 2643 of 2648 lines. The only lines off are scene 75's 5 (above).
+- ER / LTN 1: 2583. ERV / LTN 2: 2615. EB / LTN 2 (MT4's E-BOTTOM): 2325.
+
+What refsw3 has to implement (the store; the register and the classes it already has):
+- **Keep.** A primitive is kept iff its vertices reach x >= tile x + 32.0 or y >= tile y + 32.0. This holds for every
+  class. With SPAN_SORT_CFG 0x10101 nothing is kept.
+- **Store.** Kept primitives take one of 16 entries, filled and looked up in the queue order of the runs. A miss inserts
+  the primitive, evicting the oldest FILL (FIFO): a hit does not refresh it. Each triangle of a strip is a key of its own.
+- **Not kept.** A run is a set-up unless the run looked up just before it, of any primitive, was its own (LTN 1, LK).
+- **Register.** At each SET-UP, in queue order, a setter writes the register: a textured primitive with the offset bit
+  (palette, 565, ...), a bump map with the offset bit, or a Gouraud primitive, which writes the last vertex of the
+  triangle being set up. All four channels are written. Hits write nothing. Untextured primitives and readers do not
+  write.
+- **Reader.** A reader (a bump map without the offset bit) copies the register at each of its own set-ups and lights
+  every run with that copy until it is set up again. A bump map with the offset bit lights with its own offset colour.
+- **Open.** Scene 75's line (an eviction effect, one line late with a kept setter every second line), and the exact
+  x_max threshold between 31.75 and 32.0.
+
 ## Not known
 
 - What makes runs cost more when more than about 12 different triangles are on a line (not the store: T6).
@@ -1451,6 +1569,8 @@ Open:
     TEST_DEFS="-DTM_D19 -DTM_D19_PART=2 -DD19_CFG=0 -DD19_SI0=84 -DD19_SI1=117" bash run2.sh timemeas hw=<ip>   # one slice
     TEST_DEFS="-DTM_D19 -DTM_D19_PART=2 -DD19_CFG=0 -DD19_SI0=118" bash run2.sh timemeas hw=<ip>   # D19 part 3 (sort off)
     TEST_DEFS="-DTM_D19 -DTM_D19_PART=2 -DD19_CFG=1 -DD19_SI0=16 -DD19_SI1=28" bash run2.sh timemeas hw=<ip>   # sorted: 10-15 ids a run
+    TEST_DEFS="-DTM_D20B -DD20B_SI0=0 -DD20B_SI1=12" bash run2.sh timemeas hw=<ip>   # D20B: one slice (the solo scenes 108 / 117 / 124 alone)
+    python3 pvr-tests/timemeas/d20b.py <slice log>+<slice log>... --ref <refsw3-offline tm-d20b log>
     python3 pvr-tests/timemeas/d19.py <console log>[+<slice log>...] [<refsw3-offline log> <p2-offline log> ...]
     python3 pvr-tests/timemeas/d19.py --t6 fit/timemeas_logs/timemeas_run45_setupk2_sort0.log
     python3 pvr-tests/timemeas/span2.py fit/timemeas_logs/timemeas_run44_span2.log

@@ -1,0 +1,390 @@
+log: ../../fit/timemeas_logs/timemeas_run85_d20b_s0-12.log+../../fit/timemeas_logs/timemeas_run86_d20b_s13-25.log+../../fit/timemeas_logs/timemeas_run87_d20b_s26-36.log+../../fit/timemeas_logs/timemeas_run88_d20b_s37-48.log+../../fit/timemeas_logs/timemeas_run89_d20b_s49-60.log+../../fit/timemeas_logs/timemeas_run90_d20b_s61-72.log+../../fit/timemeas_logs/timemeas_run91_d20b_s73-86.log+../../fit/timemeas_logs/timemeas_run92_d20b_s87-100.log+../../fit/timemeas_logs/timemeas_run93_d20b_s101-114.log+../../fit/timemeas_logs/timemeas_run94_d20b_s115-123.log+../../fit/timemeas_logs/timemeas_run95_d20b_s125-130.log+../../fit/timemeas_logs/timemeas_run96_d20b_s108-108.log+../../fit/timemeas_logs/timemeas_run97_d20b_s117-117.log+../../fit/timemeas_logs/timemeas_run98_d20b_s124-124.log+../../fit/timemeas_logs/timemeas_run99_d20b_s131-140.log+../../fit/timemeas_logs/timemeas_run100_d20b_s141-149.log
+K30. Readers that do not reach line 31 (v 10): the reader's line codes, per keep rule the lines it predicts
+     right, and the line period (s(y) at x 4: kept-delta mean, median, dropped collapse gaps; per-line deltas)
+     0 cfg 0       v10 reader 24x31 lines 0-30        0 0:4, 1 1:4, 2 2:4, 3 3:4, 4 4:4, 5 5:4, 6 6:4, 7 7:4, 8 8:4, 9 9:4, 10 10:4, 11 11:4, 12 12:4, 13 13:4, 14 14:4, 15 15:4, 16 16:4, 17 17:4, 18 18:4, 19 19:4, 20 20:4, 21 21:4, 22 22:4, 23 23:4, 24 24:4, 25 25:4, 26 26:4, 27 27:4, 28 28:4, 29 29:4, 30 30:4
+        EB *  K30R 1  WIDE 1  MULTIR 1  TALLR 1  BOT30 1  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 370 (median 369) clk (bump set-up 49); deltas: 369 369 405 332 369 369 369 381 369 369 369 381 356 369 381 356 381 369 381 356 369 369 381 356 369 369 381 369
+     1 cfg 0       v10 reader 1x31 lines 0-30         0 0:4, 1 1:4, 2 2:4, 3 3:4, 4 4:4, 5 5:4, 6 6:4, 7 7:4, 8 8:4, 9 9:4, 10 10:4, 11 11:4, 12 12:4, 13 13:4, 14 14:4, 15 15:4, 16 16:4, 17 17:4, 18 18:4, 19 19:4, 20 20:4, 21 21:4, 22 22:4, 23 23:4, 24 24:4, 25 25:4, 26 26:4, 27 27:4, 28 28:4, 29 29:4, 30 30:4
+        EB *  K30R 1  WIDE *  MULTIR 1  TALLR 1  BOT30 1  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 370 (median 373) clk (bump set-up 49); deltas: 373 361 409 337 373 361 373 373 373 361 385 361 373 361 385 361 373 361 385 361 373 361 385 361 373 361 385 361
+     2 cfg 0       v10 reader 2x31 lines 0-30         0 0:4, 1 1:4, 2 2:4, 3 3:4, 4 4:4, 5 5:4, 6 6:4, 7 7:4, 8 8:4, 9 9:4, 10 10:4, 11 11:4, 12 12:4, 13 13:4, 14 14:4, 15 15:4, 16 16:4, 17 17:4, 18 18:4, 19 19:4, 20 20:4, 21 21:4, 22 22:4, 23 23:4, 24 24:4, 25 25:4, 26 26:4, 27 27:4, 28 28:4, 29 29:4, 30 30:4
+        EB *  K30R 1  WIDE 1  MULTIR 1  TALLR 1  BOT30 1  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 369 (median 369) clk (bump set-up 49); deltas: 388 375 413 325 363 350 350 375 388 388 375 363 350 363 363 350 388 388 413 338 350 350 388 338 388 375 400 350
+     3 cfg 0       v10 reader 8x31 lines 0-30         0 0:4, 1 1:4, 2 2:4, 3 3:4, 4 4:4, 5 5:4, 6 6:4, 7 7:4, 8 8:4, 9 9:4, 10 10:4, 11 11:4, 12 12:4, 13 13:4, 14 14:4, 15 15:4, 16 16:4, 17 17:4, 18 18:4, 19 19:4, 20 20:4, 21 21:4, 22 22:4, 23 23:4, 24 24:4, 25 25:4, 26 26:4, 27 27:4, 28 28:4, 29 29:4, 30 30:4
+        EB *  K30R 1  WIDE 1  MULTIR 1  TALLR 1  BOT30 1  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 370 (median 373) clk (bump set-up 49); deltas: 373 361 409 337 373 361 373 373 373 361 373 373 373 361 373 373 385 349 409 337 373 361 385 361 373 361 385 361
+     4 cfg 0       v10 reader 24x30 lines 0-29        0 0:4, 1 1:4, 2 2:4, 3 3:4, 4 4:4, 5 5:4, 6 6:4, 7 7:4, 8 8:4, 9 9:4, 10 10:4, 11 11:4, 12 12:4, 13 13:4, 14 14:4, 15 15:4, 16 16:4, 17 17:4, 18 18:4, 19 19:4, 20 20:4, 21 21:4, 22 22:4, 23 23:4, 24 24:4, 25 25:4, 26 26:4, 27 27:4, 28 28:4, 29 29:4
+        EB *  K30R *  WIDE *  MULTIR 1  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 369 (median 361) clk (bump set-up 49); deltas: 386 374 423 349 386 374 386 361 349 349 361 374 374 386 398 336 361 349 361 361 374 386 411 336 361 349 361
+     5 cfg 0       v10 reader 24x24 lines 0-23        0 0:4, 1 1:4, 2 2:4, 3 3:4, 4 4:4, 5 5:4, 6 6:4, 7 7:4, 8 8:4, 9 9:4, 10 10:4, 11 11:4, 12 12:4, 13 13:4, 14 14:4, 15 15:4, 16 16:4, 17 17:4, 18 18:4, 19 19:4, 20 20:4, 21 21:4, 22 22:4, 23 23:4
+        EB *  K30R *  WIDE *  MULTIR 1  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 370 (median 369) clk (bump set-up 49); deltas: 369 369 405 344 369 369 369 369 369 369 369 393 356 369 381 356 369 369 381 356 369
+     6 cfg 0       v10 reader 24x16 lines 0-15        0 0:4, 1 1:4, 2 2:4, 3 3:4, 4 4:4, 5 5:4, 6 6:4, 7 7:4, 8 8:4, 9 9:4, 10 10:4, 11 11:4, 12 12:4, 13 13:4, 14 14:4, 15 15:4
+        EB *  K30R *  WIDE *  MULTIR 1  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 369 (median 364) clk (bump set-up 49); deltas: 352 364 389 352 389 389 364 352 364 352 364 402 364
+     7 cfg 0       v10 reader 1x16 lines 0-15         0 0:4, 1 1:4, 2 2:4, 3 3:4, 4 4:4, 5 5:4, 6 6:4, 7 7:4, 8 8:4, 9 9:4, 10 10:4, 11 11:4, 12 12:4, 13 13:4, 14 14:4, 15 15:4
+        EB *  K30R *  WIDE *  MULTIR 1  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 370 (median 368) clk (bump set-up 49); deltas: 368 368 405 344 368 368 368 368 381 356 393 356 368
+     8 cfg 0       v10 reader 24x15 lines 16-30       16 16:4, 17 17:4, 18 18:4, 19 19:4, 20 20:4, 21 21:4, 22 22:4, 23 23:4, 24 24:4, 25 25:4, 26 26:4, 27 27:4, 28 28:4, 29 29:4, 30 30:4
+        EB *  K30R 1  WIDE 1  MULTIR 1  TALLR *  BOT30 1  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 360 (median 359) clk (bump set-up 49); deltas: 359 346 359 334 383 383 383 371 346 359 359 334
+     9 cfg 0       v10 reader 24x23 lines 8-30        8 8:4, 9 9:4, 10 10:4, 11 11:4, 12 12:4, 13 13:4, 14 14:4, 15 15:4, 16 16:4, 17 17:4, 18 18:4, 19 19:4, 20 20:4, 21 21:4, 22 22:4, 23 23:4, 24 24:4, 25 25:4, 26 26:4, 27 27:4, 28 28:4, 29 29:4, 30 30:4
+        EB *  K30R 1  WIDE 1  MULTIR 1  TALLR *  BOT30 1  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 370 (median 369) clk (bump set-up 49); deltas: 369 369 381 356 369 369 393 356 369 369 381 356 369 369 381 356 369 381 381 356
+    10 cfg 0       v10 reader 24x7 lines 24-30        24 24:4, 25 25:4, 26 26:4, 27 27:4, 28 28:4, 29 29:4, 30 30:4
+        EB *  K30R 1  WIDE 1  MULTIR 1  TALLR *  BOT30 1  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 371 (median 374) clk (bump set-up 49); deltas: 381 368 381 356
+    11 cfg 0       v10 reader 24x32 lines 0-31        0-31 0:4
+        EB *  K30R *  WIDE *  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 321 (median 319) clk (bump set-up 49); deltas: 319 319 332 307 332 319 319 319 332 307 332 307 319 319 344 307 319 319 332 307 319 319 332 307 319 332 332 307 319
+    12 cfg 0       v10 reader 1x32 lines 0-31         0-31 0:4
+        EB *  K30R *  WIDE *  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 321 (median 319) clk (bump set-up 49); deltas: 319 319 332 319 307 332 319 319 319 319 332 307 319 319 344 307 319 319 332 307 319 319 332 307 319 332 332 307 319
+    13 cfg 0       v10 reader 24x31 lines 0-30 RIGHT  0-30 0:4
+        EB 1  K30R *  WIDE *  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 321 (median 319) clk (bump set-up 49); deltas: 319 331 319 319 319 319 319 319 331 319 319 319 319 319 319 319 319 331 319 319 319 319 319 319 319 331 319 319
+    14 cfg 0       v10 reader 1x31 lines 0-30 RIGHT   0-30 0:4
+        EB 1  K30R *  WIDE 1  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 321 (median 319) clk (bump set-up 49); deltas: 319 319 332 319 319 319 319 319 319 319 319 332 319 319 319 319 319 319 319 319 332 319 319 319 319 319 319 319
+    15 cfg 0       v10 reader 24x16 lines 0-15 RIGHT  0-15 0:4
+        EB 1  K30R 1  WIDE 1  MULTIR *  TALLR 1  BOT30 1  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 321 (median 323) clk (bump set-up 49); deltas: 336 323 336 336 323 336 336 298 311 311 298 311 323
+    16 cfg 0       v10 reader 1x16 lines 0-15 RIGHT   0-15 0:4
+        EB 1  K30R 1  WIDE 1  MULTIR *  TALLR 1  BOT30 1  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 320 (median 320) clk (bump set-up 49); deltas: 320 320 320 320 320 320 320 320 320 332 320 320 320
+    17 cfg 0x101   v10 reader 24x31 lines 0-30        0-15 0:4, 16-30 16:4
+        EB *  K30R 16  WIDE 16  MULTIR 16  TALLR 16  BOT30 16  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 335 (median 325) clk (bump set-up 49); deltas: 313 313 337 313 313 325 337 301 325 325 325 313 325 313 337 722 313 313 337 313 313 325 337 301 325 325 337 301
+    18 cfg 0x101   v10 reader 1x31 lines 0-30         0-15 0:4, 16-30 16:4
+        EB *  K30R 16  WIDE *  MULTIR 16  TALLR 16  BOT30 16  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 334 (median 327) clk (bump set-up 49); deltas: 194 327 327 315 327 315 339 315 315 327 339 303 327 327 327 884 206 327 327 315 327 315 339 315 315 327 375 266
+    19 cfg 0x101   v10 reader 2x31 lines 0-30         0-15 0:4, 16-30 16:4
+        EB *  K30R 16  WIDE 16  MULTIR 16  TALLR 16  BOT30 16  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 331 (median 319) clk (bump set-up 49); deltas: 196 319 331 307 319 319 331 307 331 319 331 307 319 319 344 847 196 319 331 319 319 319 331 307 319 319 344 307
+    20 cfg 0x101   v10 reader 8x31 lines 0-30         0-15 0:4, 16-30 16:4
+        EB *  K30R 16  WIDE 16  MULTIR 16  TALLR 16  BOT30 16  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 328 (median 319) clk (bump set-up 49); deltas: 209 319 344 307 319 319 332 307 319 319 332 307 319 332 332 724 221 319 332 307 319 332 319 319 319 319 332 307
+    21 cfg 0x101   v10 reader 24x30 lines 0-29        0-15 0:4, 16-29 16:4
+        EB *  K30R *  WIDE *  MULTIR 16  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 334 (median 319) clk (bump set-up 49); deltas: 307 319 331 307 319 319 331 319 319 319 331 307 319 319 331 700 307 319 331 307 319 319 331 319 319 319 331
+    22 cfg 0x101   v10 reader 24x24 lines 0-23        0-15 0:4, 16-23 16:4
+        EB *  K30R *  WIDE *  MULTIR 16  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 331 (median 325) clk (bump set-up 49); deltas: 313 313 337 313 313 325 337 301 325 325 325 313 325 313 337 529 325 325 325 313 325
+    23 cfg 0x101   v10 reader 24x16 lines 0-15        0-15 0:4
+        EB *  K30R *  WIDE *  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 319 (median 319) clk (bump set-up 49); deltas: 307 319 331 307 331 319 331 307 319 319 331 307 319
+    24 cfg 0x101   v10 reader 1x16 lines 0-15         0-15 0:4
+        EB *  K30R *  WIDE *  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 311 (median 319) clk (bump set-up 49); deltas: 197 319 332 307 319 319 332 319 319 319 332 307 319
+    25 cfg 0x101   v10 reader 24x15 lines 16-30       16-30 16:4
+        EB *  K30R *  WIDE *  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 320 (median 319) clk (bump set-up 49); deltas: 313 313 349 301 313 325 337 301 325 325 325 313
+    26 cfg 0x101   v10 reader 24x23 lines 8-30        8-25 8:4, 26-30 26:4
+        EB *  K30R 18  WIDE 18  MULTIR 18  TALLR *  BOT30 18  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 318 (median 327) clk (bump set-up 49); deltas: 226 302 352 327 327 339 339 289 314 302 327 314 327 339 352 314 302 364 352 264
+    27 cfg 0x101   v10 reader 24x7 lines 24-30        24-30 24:4
+        EB *  K30R *  WIDE *  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 312 (median 312) clk (bump set-up 49); deltas: 312 299 324 312
+    28 cfg 0x101   v10 reader 24x32 lines 0-31        0-31 0:4
+        EB *  K30R *  WIDE *  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 326 (median 319) clk (bump set-up 49); deltas: 307 319 332 307 319 332 332 307 319 319 332 307 553 246 344 307 319 319 332 307 319 319 332 307 319 332 332 307 319
+    29 cfg 0x101   v10 reader 1x32 lines 0-31         0-31 0:4
+        EB *  K30R *  WIDE *  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 327 (median 319) clk (bump set-up 49); deltas: 184 319 332 307 332 319 332 307 319 319 332 307 332 319 332 749 209 319 332 307 319 319 332 307 319 319 344 307 319
+    30 cfg 0x101   v10 reader 24x31 lines 0-30 RIGHT  0-30 0:4
+        EB 19  K30R *  WIDE *  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 321 (median 319) clk (bump set-up 49); deltas: 270 319 332 307 332 319 332 307 319 319 332 307 319 332 319 417 282 319 332 307 319 319 332 307 319 332 332 307
+    31 cfg 0x101   v10 reader 1x31 lines 0-30 RIGHT   0-30 0:4
+        EB 19  K30R *  WIDE 19  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 316 (median 325) dropped 13:950 clk (bump set-up 49); deltas: 313 313 325 325 313 325 325 313 325 325 313 325 950 204 325 325 313 325 313 325 325 313 325 325 313 325 325 313
+    32 cfg 0x101   v10 reader 24x16 lines 0-15 RIGHT  0-15 0:4
+        EB *  K30R *  WIDE *  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 315 (median 319) clk (bump set-up 49); deltas: 246 319 331 307 331 319 331 307 319 319 331 307 331
+    33 cfg 0x101   v10 reader 1x16 lines 0-15 RIGHT   0-15 0:4
+        EB *  K30R *  WIDE *  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 320 (median 325) dropped 13:939 clk (bump set-up 49); deltas: 301 325 325 313 325 325 313 325 325 313 325 325 939
+    34 cfg 0x10101 v10 reader 24x31 lines 0-30        0-15 0:4, 16-30 16:4
+        EB *  K30R *  WIDE *  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 327 (median 319) clk (bump set-up 49); deltas: 319 319 332 307 319 319 332 307 319 332 319 319 319 319 332 528 246 319 381 307 319 319 332 307 319 332 332 307
+    35 cfg 0x10101 v10 reader 1x31 lines 0-30         0-15 0:4, 16-30 16:4
+        EB *  K30R *  WIDE *  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 330 (median 319) clk (bump set-up 49); deltas: 184 332 332 307 319 319 332 307 319 319 332 319 319 319 332 356 319 319 799 209 319 319 332 307 319 319 344 295
+    36 cfg 0x10101 v10 reader 24x16 lines 0-15 RIGHT  0-15 0:4
+        EB *  K30R *  WIDE *  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 317 (median 325) clk (bump set-up 49); deltas: 277 325 337 301 325 325 325 313 325 313 337 313 313
+   125 cfg 0       v10 reader 24x31 lines 0-30 to x30 0 0:4, 1 1:4, 2 2:4, 3 3:4, 4 4:4, 5 5:4, 6 6:4, 7 7:4, 8 8:4, 9 9:4, 10 10:4, 11 11:4, 12 12:4, 13 13:4, 14 14:4, 15 15:4, 16 16:4, 17 17:4, 18 18:4, 19 19:4, 20 20:4, 21 21:4, 22 22:4, 23 23:4, 24 24:4, 25 25:4, 26 26:4, 27 27:4, 28 28:4, 29 29:4, 30 30:4
+        EB *  K30R 1  WIDE 1  MULTIR 1  TALLR 1  BOT30 1  ER *  ERR *  ERR31 1  ER31 1  ERV *  ERR30 1
+        period 370 (median 368) clk (bump set-up 49); deltas: 368 368 368 368 368 381 368 368 368 368 368 368 368 368 368 381 368 368 368 368 368 368 368 368 368 368 368 381
+   126 cfg 0       v10 reader 1x31 lines 0-30 to x30  0 0:4, 1 1:4, 2 2:4, 3 3:4, 4 4:4, 5 5:4, 6 6:4, 7 7:4, 8 8:4, 9 9:4, 10 10:4, 11 11:4, 12 12:4, 13 13:4, 14 14:4, 15 15:4, 16 16:4, 17 17:4, 18 18:4, 19 19:4, 20 20:4, 21 21:4, 22 22:4, 23 23:4, 24 24:4, 25 25:4, 26 26:4, 27 27:4, 28 28:4, 29 29:4, 30 30:4
+        EB *  K30R 1  WIDE *  MULTIR 1  TALLR 1  BOT30 1  ER *  ERR *  ERR31 1  ER31 1  ERV *  ERR30 1
+        period 370 (median 368) clk (bump set-up 49); deltas: 368 368 368 368 368 368 381 368 368 368 368 368 368 368 368 368 368 381 368 368 368 368 368 368 368 368 368 381
+   127 cfg 0       v10 reader 1x16 lines 0-15 to x30  0 0:4, 1 1:4, 2 2:4, 3 3:4, 4 4:4, 5 5:4, 6 6:4, 7 7:4, 8 8:4, 9 9:4, 10 10:4, 11 11:4, 12 12:4, 13 13:4, 14 14:4, 15 15:4
+        EB *  K30R *  WIDE *  MULTIR 1  TALLR *  BOT30 *  ER *  ERR *  ERR31 1  ER31 1  ERV *  ERR30 1
+        period 369 (median 368) clk (bump set-up 49); deltas: 368 368 368 380 368 368 368 368 368 368 368 368 368
+   128 cfg 0x101   v10 reader 24x31 lines 0-30 to x30 0-15 0:4, 16-30 16:4
+        EB *  K30R 16  WIDE 16  MULTIR 16  TALLR 16  BOT30 16  ER *  ERR *  ERR31 16  ER31 16  ERV *  ERR30 16
+        period 326 (median 318) clk (bump set-up 49); deltas: 312 337 349 312 337 337 337 312 312 299 312 299 324 337 324 561 237 299 324 299 299 324 349 312 337 324 312 299
+   129 cfg 0x101   v10 reader 1x31 lines 0-30 to x30  0-15 0:4, 16-30 16:4
+        EB *  K30R 16  WIDE *  MULTIR 16  TALLR 16  BOT30 16  ER *  ERR *  ERR31 16  ER31 16  ERV *  ERR30 16
+        period 332 (median 310) clk (bump set-up 49); deltas: 298 298 310 298 335 335 323 335 310 310 819 174 323 335 335 385 298 310 310 298 310 310 335 335 323 335 298 310
+   130 cfg 0x101   v10 reader 1x16 lines 0-15 to x30  0-15 0:4
+        EB *  K30R *  WIDE *  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 350 (median 319) clk (bump set-up 49); deltas: 307 319 319 319 319 319 332 319 319 319 859 184 319
+   131 cfg 0       v10 reader 24x31 lines 0-30 to x29 0 0:4, 1 1:4, 2 2:4, 3 3:4, 4 4:4, 5 5:4, 6 6:4, 7 7:4, 8 8:4, 9 9:4, 10 10:4, 11 11:4, 12 12:4, 13 13:4, 14 14:4, 15 15:4, 16 16:4, 17 17:4, 18 18:4, 19 19:4, 20 20:4, 21 21:4, 22 22:4, 23 23:4, 24 24:4, 25 25:4, 26 26:4, 27 27:4, 28 28:4, 29 29:4, 30 30:4
+        EB *  K30R 1  WIDE 1  MULTIR 1  TALLR 1  BOT30 1  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 1
+        period 370 (median 368) clk (bump set-up 49); deltas: 368 368 368 380 368 368 368 368 368 368 380 380 356 368 368 368 368 380 368 368 368 368 368 380 368 368 368 368
+   132 cfg 0       v10 reader 1x31 lines 0-30 to x29  0 0:4, 1 1:4, 2 2:4, 3 3:4, 4 4:4, 5 5:4, 6 6:4, 7 7:4, 8 8:4, 9 9:4, 10 10:4, 11 11:4, 12 12:4, 13 13:4, 14 14:4, 15 15:4, 16 16:4, 17 17:4, 18 18:4, 19 19:4, 20 20:4, 21 21:4, 22 22:4, 23 23:4, 24 24:4, 25 25:4, 26 26:4, 27 27:4, 28 28:4, 29 29:4, 30 30:4
+        EB *  K30R 1  WIDE *  MULTIR 1  TALLR 1  BOT30 1  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 1
+        period 370 (median 368) clk (bump set-up 49); deltas: 368 368 368 380 368 368 368 368 368 368 380 368 368 368 368 368 368 380 368 368 368 368 368 380 368 368 368 368
+   133 cfg 0       v10 reader 1x16 lines 0-15 to x29  0 0:4, 1 1:4, 2 2:4, 3 3:4, 4 4:4, 5 5:4, 6 6:4, 7 7:4, 8 8:4, 9 9:4, 10 10:4, 11 11:4, 12 12:4, 13 13:4, 14 14:4, 15 15:4
+        EB *  K30R *  WIDE *  MULTIR 1  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 1
+        period 370 (median 371) clk (bump set-up 49); deltas: 384 384 371 384 384 371 346 346 359 346 384 371 384
+   134 cfg 0x101   v10 reader 24x31 lines 0-30 to x29 0-15 0:4, 16-30 16:4
+        EB *  K30R 16  WIDE 16  MULTIR 16  TALLR 16  BOT30 16  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 16
+        period 326 (median 320) clk (bump set-up 49); deltas: 307 320 332 320 320 320 332 307 320 332 320 320 320 320 320 541 246 320 332 307 320 320 332 320 307 332 320 320
+   135 cfg 0x101   v10 reader 1x31 lines 0-30 to x29  0-15 0:4, 16-30 16:4
+        EB *  K30R 16  WIDE *  MULTIR 16  TALLR 16  BOT30 16  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 16
+        period 334 (median 322) clk (bump set-up 49); deltas: 322 335 322 335 335 322 335 335 310 298 793 174 322 335 335 397 285 310 310 298 310 322 322 335 335 322 298 310
+   136 cfg 0x101   v10 reader 1x16 lines 0-15 to x29  0-15 0:4
+        EB *  K30R *  WIDE *  MULTIR *  TALLR *  BOT30 *  ER *  ERR *  ERR31 *  ER31 *  ERV *  ERR30 *
+        period 349 (median 319) clk (bump set-up 49); deltas: 307 319 332 319 319 319 319 319 319 319 835 184 319
+   137 cfg 0       v10 reader 24x31 lines 0-30 RIGHT edge 31.75 0 0:4, 1 1:4, 2 2:4, 3 3:4, 4 4:4, 5 5:4, 6 6:4, 7 7:4, 8 8:4, 9 9:4, 10 10:4, 11 11:4, 12 12:4, 13 13:4, 14 14:4, 15 15:4, 16 16:4, 17 17:4, 18 18:4, 19 19:4, 20 20:4, 21 21:4, 22 22:4, 23 23:4, 24 24:4, 25 25:4, 26 26:4, 27 27:4, 28 28:4, 29 29:4, 30 30:4
+        EB *  K30R 1  WIDE 1  MULTIR 1  TALLR 1  BOT30 1  ER 1  ERR 1  ERR31 1  ER31 1  ERV *  ERR30 1
+        period 370 (median 373) clk (bump set-up 49); deltas: 361 373 373 373 361 373 373 373 361 373 373 373 361 373 373 373 361 373 373 373 361 373 373 373 361 373 373 373
+   138 cfg 0       v10 reader 1x31 lines 0-30 RIGHT edge 31.75 0 0:4, 1 1:4, 2 2:4, 3 3:4, 4 4:4, 5 5:4, 6 6:4, 7 7:4, 8 8:4, 9 9:4, 10 10:4, 11 11:4, 12 12:4, 13 13:4, 14 14:4, 15 15:4, 16 16:4, 17 17:4, 18 18:4, 19 19:4, 20 20:4, 21 21:4, 22 22:4, 23 23:4, 24 24:4, 25 25:4, 26 26:4, 27 27:4, 28 28:4, 29 29:4, 30 30:4
+        EB *  K30R 1  WIDE *  MULTIR 1  TALLR 1  BOT30 1  ER 1  ERR 1  ERR31 1  ER31 1  ERV *  ERR30 1
+        period 369 (median 363) clk (bump set-up 49); deltas: 363 388 388 388 350 350 363 350 375 375 388 388 350 363 350 363 363 388 375 388 363 350 363 350 363 388 375 388
+   all: EB 1164/1278  K30R 781/1278  WIDE 904/1278  MULTIR 677/1278  TALLR 828/1278  BOT30 781/1278  ER 1218/1278  ERR 1218/1278  ERR31 1113/1278  ER31 1113/1278  ERV 1278/1278  ERR30 1008/1278
+CLS. Other classes (v 11, sort off): the line period over T's lines (s(y + 1) - s(y) at x 4) against the control
+     of the same width and place ending on line 31 (kept by every rule), both over the SAME lines (1 .. e - 2: T's
+     lines; review item 4); a T not kept is set up again each line
+    37 v11 palette 24x31 lines 0-30             period 369 (median 369); deltas: 369 369 405 332 369 369 393 344 369 369 381 369 369 369 381 356 369 369 381 356 369 369 381 356 369 369 381 356
+    38 v11 palette 24x32 lines 0-31             period 321 (median 319); deltas: 319 331 319 319 319 319 319 319 319 331 319 319 319 319 319 319 331 319 319 319 319 319 331 319 319 319 319 319 319
+    39 v11 palette 1x31 lines 0-30              period 367 (median 372); deltas: 347 359 409 347 384 372 396 372 384 372 372 334 347 359 372 359 384 384 372 334 347 359 359 372 384 372 384 334
+    40 v11 palette 1x32 lines 0-31              period 321 (median 319); deltas: 319 319 319 332 319 319 319 319 319 319 319 319 319 319 332 319 319 319 319 319 319 319 332 307 332 319 319 319 319
+    41 v11 palette 24x16 lines 0-15             period 369 (median 372); deltas: 372 385 410 348 385 372 397 372 372 348 360 335 348
+    42 v11 palette 24x16 lines 0-15 RIGHT       period 321 (median 319); deltas: 319 332 319 319 319 319 319 319 319 319 332 307 332
+    43 v11 palette 24x32 lines 0-31 RIGHT       period 320 (median 314); deltas: 314 327 327 339 339 314 314 314 301 314 314 327 339 339 327 314 314 301 314 301 339 327 339 339 314 314 301 314 314
+    44 v11 palette 1x31 lines 0-30 RIGHT        period 321 (median 323); deltas: 335 335 323 335 335 323 335 323 311 311 298 311 298 335 335 323 335 311 311 298 311 298 323 335 335 323 323 311
+    45 v11 palette 1x32 lines 0-31 RIGHT        period 321 (median 325); deltas: 325 325 313 325 325 313 325 325 313 325 325 313 325 325 313 325 325 313 325 325 313 325 325 313 325 325 313 325 325
+    46 v11 565 24x31 lines 0-30                 period 368 (median 368); deltas: 368 368 393 344 368 368 368 368 368 368 368 380 356 368 393 356 368 368 380 356 368 368 380 356 368 368 380 356
+    47 v11 565 24x32 lines 0-31                 period 320 (median 326); deltas: 326 326 326 314 326 314 326 326 326 314 338 302 326 302 290 314 326 314 338 314 314 326 338 302 326 326 326 314 326
+    48 v11 565 1x31 lines 0-30                  period 368 (median 373); deltas: 361 373 397 337 373 373 361 373 373 361 385 361 361 373 385 349 373 373 373 361 373 361 385 361 361 373 385 349
+    49 v11 565 1x32 lines 0-31                  period 321 (median 315); deltas: 315 302 327 289 340 340 327 340 315 315 315 302 315 315 352 315 340 327 340 289 302 315 327 315 340 340 340 302 315
+    50 v11 565 24x16 lines 0-15                 period 369 (median 369); deltas: 369 369 393 344 369 369 369 369 369 369 369 381 356
+    51 v11 565 24x16 lines 0-15 RIGHT           period 323 (median 324); deltas: 336 324 336 311 299 311 311 311 324 336 336 324 336
+    52 v11 565 24x32 lines 0-31 RIGHT           period 321 (median 325); deltas: 325 325 313 325 325 313 325 325 313 325 325 313 325 325 313 325 325 313 325 325 313 325 325 313 325 325 313 325 325
+    53 v11 565 1x31 lines 0-30 RIGHT            period 321 (median 320); deltas: 320 320 320 320 320 320 332 320 320 320 320 320 320 320 320 320 320 332 320 320 320 320 320 320 320 320 320 332
+    54 v11 565 1x32 lines 0-31 RIGHT            period 321 (median 319); deltas: 319 319 332 319 319 319 319 319 319 319 332 319 319 319 319 319 332 319 319 319 319 319 319 319 332 319 319 319 319
+    55 v11 untextured 24x31 lines 0-30          period 357 (median 358); deltas: 370 370 395 346 370 370 420 309 370 333 370 321 333 358 420 321 370 346 395 284 346 346 370 358 370 358 346 333
+    56 v11 untextured 24x32 lines 0-31          period 321 (median 320); deltas: 320 320 332 307 320 332 332 307 320 320 332 307 320 320 344 307 320 320 332 307 320 320 320 320 320 332 320 320 320
+    57 v11 untextured 1x31 lines 0-30           period 360 (median 357); deltas: 357 357 394 332 357 357 418 308 357 357 418 308 357 369 406 308 357 369 406 308 369 357 381 332 369 357 394 332
+    58 v11 untextured 1x32 lines 0-31           period 323 (median 328); deltas: 328 316 340 316 316 328 340 303 328 328 340 303 328 316 340 316 316 328 340 303 328 328 328 316 328 316 340 316 316
+    59 v11 untextured 24x16 lines 0-15          period 354 (median 349); deltas: 349 349 373 324 373 373 423 299 336 349 386 299 373
+    60 v11 untextured 24x16 lines 0-15 RIGHT    period 322 (median 320); deltas: 320 320 332 320 320 320 320 320 320 320 332 307 332
+    61 v11 untextured 24x32 lines 0-31 RIGHT    period 321 (median 320); deltas: 320 332 320 320 320 320 320 320 320 320 320 332 320 320 320 320 320 320 320 320 320 320 332 320 320 320 320 320 320
+    62 v11 untextured 1x31 lines 0-30 RIGHT     period 320 (median 319); deltas: 319 319 319 319 319 319 319 319 332 319 319 319 319 319 319 319 319 319 332 319 319 319 319 319 319 319 319 319
+    63 v11 untextured 1x32 lines 0-31 RIGHT     period 320 (median 319); deltas: 319 319 319 319 319 319 319 319 319 319 332 319 319 319 319 319 319 319 319 332 319 319 319 319 319 319 319 319 319
+    64 v11 565 Gouraud strip 24x31 lines 0-30   period 416 (median 417); deltas: 417 417 429 405 417 417 417 417 417 417 417 429 405 417 417 405 417 417 429 405 417 417 442 393 417 417 429 393
+    65 v11 565 Gouraud strip 24x32 lines 0-31   period 270 (median 319) dropped 7:1792; deltas: 368 319 331 307 319 -1154 1792 331 331 307 331 307 319 331 331 307 319 319 331 307 319 319 331 319 319 319 344 295 319
+    66 v11 565 Gouraud strip 2x31 lines 0-30    period 395 (median 405); deltas: 381 368 368 356 454 295 368 417 417 405 417 417 417 417 430 405 417 417 491 344 430 405 381 356 368 368 381 356
+    67 v11 565 Gouraud strip 2x32 lines 0-31    period 322 (median 319); deltas: 319 319 331 319 319 319 319 368 319 319 319 319 331 319 331 307 319 319 331 307 331 307 344 307 319 319 331 307 319
+    68 v11 565 Gouraud strip 24x16 lines 0-15   period 416 (median 412); deltas: 399 412 437 424 437 387 399 399 399 437 437 437 399
+    69 v11 565 Gouraud strip 24x16 lines 0-15 RIGHT period 326 (median 332); deltas: 332 320 332 332 320 320 320 332 332 320 332 332 320
+    70 v11 565 Gouraud strip 24x32 lines 0-31 RIGHT period 322 (median 319); deltas: 368 319 319 319 319 331 319 319 319 319 319 319 319 319 319 331 319 319 319 319 319 319 319 331 319 319 319 319 319
+    71 v11 565 Gouraud strip 2x31 lines 0-30 RIGHT period 322 (median 319); deltas: 319 319 332 319 319 319 319 368 319 319 319 319 332 319 319 319 319 319 319 319 319 319 319 332 319 319 319 319
+    72 v11 565 Gouraud strip 2x32 lines 0-31 RIGHT period 322 (median 319); deltas: 319 319 319 331 319 319 319 368 319 319 319 331 319 319 319 319 319 319 319 319 331 319 319 319 319 319 319 319 319
+   139 v11 palette 1x31 lines 0-30 RIGHT edge 31.75 period 369 (median 368); deltas: 368 368 368 381 368 368 356 381 368 368 368 368 368 368 368 368 368 368 368 368 368 368 368 368 368 368 368 368
+   140 v11 palette 1x32 lines 0-31 RIGHT edge 31.75 period 317 (median 311); deltas: 299 311 311 336 323 336 336 299 311 299 311 311 323 323 336 336 323 299 311 299 311 311 336 336 323 336 299 311 299
+   class 0 24x31: +48 clk (median +50) against the control over lines 1-28 (a set-up ~39): SET UP AGAIN each line; kept by WIDE, BOT30
+   class 0 1x31: +46 clk (median +52) against the control over lines 1-28 (a set-up ~39): SET UP AGAIN each line; kept by BOT30
+   class 0 24x16: +49 clk (median +53) against the control over lines 1-13 (a set-up ~39): SET UP AGAIN each line; kept by no rule
+   class 1 24x31: +49 clk (median +42) against the control over lines 1-28 (a set-up ~39): SET UP AGAIN each line; kept by WIDE, BOT30
+   class 1 1x31: +47 clk (median +58) against the control over lines 1-28 (a set-up ~39): SET UP AGAIN each line; kept by BOT30
+   class 1 24x16: +47 clk (median +43) against the control over lines 1-13 (a set-up ~39): SET UP AGAIN each line; kept by no rule
+   class 2 24x31: +36 clk (median +38) against the control over lines 1-28 (a set-up ~20): SET UP AGAIN each line; kept by WIDE, BOT30
+   class 2 1x31: +37 clk (median +29) against the control over lines 1-28 (a set-up ~20): SET UP AGAIN each line; kept by BOT30
+   class 2 24x16: +34 clk (median +29) against the control over lines 1-13 (a set-up ~20): SET UP AGAIN each line; kept by no rule
+   class 3 24x31: +149 clk (median +98) against the control over lines 1-28 (a set-up ~80): SET UP AGAIN each line; kept by WIDE, BOT30
+   class 3 2x31: +73 clk (median +86) against the control over lines 1-28 (a set-up ~80): SET UP AGAIN each line; kept by WIDE, BOT30
+   class 3 24x16: +214 clk (median +93) against the control over lines 1-13 (a set-up ~80): SET UP AGAIN each line; kept by no rule
+   class 0 1x31 RIGHT: -0 clk (median -2) against the control over lines 1-28 (a set-up ~39): no re-setup; kept by BOT30, ER, ERR31, ER31, ERV, ERR30
+   class 0 24x16 RIGHT: -1 clk (median +5) against the control over lines 1-13 (a set-up ~39): no re-setup; kept by ER, ERR31, ER31, ERV, ERR30
+   class 1 1x31 RIGHT: -0 clk (median +0) against the control over lines 1-28 (a set-up ~39): no re-setup; kept by BOT30, ER, ERR31, ER31, ERV, ERR30
+   class 1 24x16 RIGHT: +1 clk (median -2) against the control over lines 1-13 (a set-up ~39): no re-setup; kept by ER, ERR31, ER31, ERV, ERR30
+   class 2 1x31 RIGHT: -0 clk (median -0) against the control over lines 1-28 (a set-up ~20): no re-setup; kept by BOT30, ER, ERR31, ER31, ERV, ERR30
+   class 2 24x16 RIGHT: -0 clk (median -0) against the control over lines 1-13 (a set-up ~20): no re-setup; kept by ER, ERR31, ER31, ERV, ERR30
+   class 3 2x31 RIGHT: +0 clk (median +0) against the control over lines 1-28 (a set-up ~80): no re-setup; kept by WIDE, BOT30, ER, ERR31, ER31, ERV, ERR30
+   class 3 24x16 RIGHT: +3 clk (median +13) against the control over lines 1-13 (a set-up ~80): no re-setup; kept by ER, ERR31, ER31, ERV, ERR30
+   class 0 1x31 RIGHT: +51 clk (median +57) against the control over lines 1-28 (a set-up ~39): SET UP AGAIN each line; kept by BOT30, ER, ERR31, ER31, ERR30
+V0. A kept reader set up again (v 12): W's codes and re-setup lines (where the code changes); per hypothesis its
+    predicted re-setup lines and the W lines right: the stores (keep rule, entries, policy: ER16 = FIFO; /lru /nru
+    /plru the other policies; K30R16 = W never evicted, LRU's outcome), CNT, and LEADL / EXC
+    computed from this scene's own lead (setter misses H(y) passes, x 0's clock)
+    73 cfg 0       v12 k7 nh1 sw1 m0                        W: 0-14 P0, 15-29 14:6, 30-31 29:6   re-set up on [15, 30]
+        ER16 [15, 30] *  ER15 [14, 28] 14  ER17 [16] 15  ER16/lru - 15  ER16/nru [15] 30  ER15/nru [14] 14  ER17/nru [16] 15  ER16/plru - 15  K30R16 - 15  CNT100 [15, 30] *  CNT105 [15, 30] *  LEADL [15, 30] *  EXC [15, 30] *
+        lead y1..31: 0 7 14 18 18 18 18 18 18 18 18 18 18 18 18 0 7 14 18 18 18 18 18 18 18 18 18 18 18 18 0
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: ['15:1683', '30:1683']
+    74 cfg 0       v12 k7 nh1 sw1 m0 edge1(col31)           W: 0-31 P0   re-set up on none
+        ER16 - *  ER15 - *  ER17 - *  ER16/lru - *  ER16/nru - *  ER15/nru - *  ER17/nru - *  ER16/plru - *  K30R16 - *  CNT100 [14, 29] 14  CNT105 [15, 30] 15  LEADL - *  EXC - *
+        lead y1..31: 0 7 14 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: none
+    75 cfg 0       v12 k7 nh1 sw1 m0 edge2(x31 even)        W: 0-27 P0, 28-31 27:5   re-set up on [28]
+        ER16 [27] 27  ER15 [25] 25  ER17 [29] 28  ER16/lru - 28  ER16/nru [27] 27  ER15/nru [25] 25  ER17/nru [29] 28  ER16/plru - 28  K30R16 - 28  CNT100 [15, 31] 15  CNT105 [16] 16  LEADL [15, 27] 15  EXC [27] 27
+        lead y1..31: 0 6 13 16 17 16 17 16 17 16 17 16 17 16 17 16 17 16 17 16 17 16 17 16 17 16 17 16 0 6 13
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: ['28:1583']
+    76 cfg 0       v12 k5 nh1 sw1 m0                        W: 0-14 P0, 15-29 14:4, 30-31 29:4   re-set up on [15, 30]
+        ER16 [15, 30] *  ER15 [14, 28] 14  ER17 [16] 15  ER16/lru - 15  ER16/nru [15] 30  ER15/nru [14] 14  ER17/nru [16] 15  ER16/plru - 15  K30R16 - 15  CNT100 [20] 15  CNT105 [21] 15  LEADL [20] 15  EXC [14, 28] 14
+        lead y1..31: 0 5 10 15 18 19 19 19 19 19 19 19 19 19 19 0 5 10 15 18 19 19 19 19 19 19 19 19 19 19 0
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: ['15:1624', '30:1612']
+    77 cfg 0       v12 k5 nh1 sw1 m0 edge1(col31)           W: 0-31 P0   re-set up on none
+        ER16 - *  ER15 - *  ER17 - *  ER16/lru - *  ER16/nru - *  ER15/nru - *  ER17/nru - *  ER16/plru - *  K30R16 - *  CNT100 [20] 20  CNT105 [21] 21  LEADL - *  EXC - *
+        lead y1..31: 0 5 10 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: none
+    78 cfg 0       v12 k10 nh1 sw1 m0                       W: 0-14 P0, 15-29 14:2, 30-31 29:2   re-set up on [15, 30]
+        ER16 [15, 30] *  ER15 [14, 28] 14  ER17 [16] 15  ER16/lru - 15  ER16/nru [15] 30  ER15/nru [14] 14  ER17/nru [16] 15  ER16/plru - 15  K30R16 - 15  CNT100 [10, 20, 30] 12  CNT105 [11, 22] 11  LEADL [14, 28] 14  EXC [22] 15
+        lead y1..31: 0 10 17 17 17 17 17 17 17 17 17 17 17 17 17 0 10 17 17 17 17 17 17 17 17 17 17 17 17 17 0
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: ['15:1815', '30:1803']
+    79 cfg 0       v12 k10 nh1 sw1 m0 edge1(col31)          W: 0-31 P0   re-set up on none
+        ER16 - *  ER15 - *  ER17 - *  ER16/lru - *  ER16/nru - *  ER15/nru - *  ER17/nru - *  ER16/plru - *  K30R16 - *  CNT100 [10, 20, 30] 10  CNT105 [11, 22] 11  LEADL - *  EXC - *
+        lead y1..31: 0 10 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: none
+    80 cfg 0       v12 k7 nh0 sw1 m0                        W: 0-14 P0, 15-29 14:6, 30-31 29:6   re-set up on [15, 30]
+        ER16 [15, 30] *  ER15 [14, 28] 14  ER17 [16] 15  ER16/lru - 15  ER16/nru [15] 30  ER15/nru [14] 14  ER17/nru [16] 15  ER16/plru - 15  K30R16 - 15  CNT100 [15, 30] *  CNT105 [15, 30] *  LEADL [14, 29] 14  EXC [14, 29] 14
+        lead y1..31: 7 14 18 18 18 18 18 18 18 18 18 18 18 18 0 7 14 18 18 18 18 18 18 18 18 18 18 18 18 0 7
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: ['14:1644', '29:1644']
+    81 cfg 0       v12 k7 nh0 sw1 m0 edge1(col31)           W: 0-31 P0   re-set up on none
+        ER16 - *  ER15 - *  ER17 - *  ER16/lru - *  ER16/nru - *  ER15/nru - *  ER17/nru - *  ER16/plru - *  K30R16 - *  CNT100 [14, 29] 14  CNT105 [15, 30] 15  LEADL - *  EXC - *
+        lead y1..31: 7 7 14 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: none
+    82 cfg 0       v12 k7 nh3 sw1 m0                        W: 0-12 P0, 13-25 12:6, 26-31 25:6   re-set up on [13, 26]
+        ER16 [13, 26] *  ER15 [12, 24] 12  ER17 [14, 28] 13  ER16/lru - 13  ER16/nru [13] 26  ER15/nru [12] 12  ER17/nru [14] 13  ER16/plru - 13  K30R16 - 13  CNT100 [15, 30] 13  CNT105 [15, 30] 13  LEADL [18] 13  EXC [18] 13
+        lead y1..31: 0 7 14 18 18 18 18 18 18 18 18 18 18 0 7 14 18 18 18 18 18 18 18 18 18 18 0 7 14 18 18
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: ['13:1780', '26:1768']
+    83 cfg 0       v12 k7 nh3 sw1 m0 edge1(col31)           W: 0-31 P0   re-set up on none
+        ER16 - *  ER15 - *  ER17 - *  ER16/lru - *  ER16/nru - *  ER15/nru - *  ER17/nru - *  ER16/plru - *  K30R16 - *  CNT100 [14, 29] 14  CNT105 [15, 30] 15  LEADL - *  EXC - *
+        lead y1..31: 0 7 14 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: none
+    84 cfg 0       v12 k7 nh1 sw2 m0                        W: 0-14 P0, 15-29 14:6, 30-31 29:6   re-set up on [15, 30]
+        ER16 [15, 30] *  ER15 [14, 28] 14  ER17 [16] 15  ER16/lru - 15  ER16/nru [15] 30  ER15/nru [14] 14  ER17/nru [16] 15  ER16/plru - 15  K30R16 - 15  CNT100 [15, 30] *  CNT105 [15, 30] *  LEADL [15, 30] *  EXC [15, 30] *
+        lead y1..31: 0 7 14 18 18 18 18 18 18 18 18 18 18 18 18 0 7 14 18 18 18 18 18 18 18 18 18 18 18 18 0
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: ['15:1694', '30:1682']
+    85 cfg 0       v12 k7 nh1 sw1 m3                        W: 0-14 P0, 15-29 14:6, 30-31 29:6   re-set up on [15, 30]
+        ER16 [15, 30] *  ER15 [14, 28] 14  ER17 [16] 15  ER16/lru - 15  ER16/nru [15] 30  ER15/nru [14] 14  ER17/nru [16] 15  ER16/plru - 15  K30R16 - 15  CNT100 [10, 20, 30] 12  CNT105 [11, 22] 11  LEADL - 15  EXC - 15
+        lead y1..31: 0 7 11 11 11 11 11 11 11 11 11 11 11 11 11 0 7 11 11 11 11 11 11 11 11 11 11 11 11 11 0
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: ['15:1682', '30:1670']
+    86 cfg 0       v12 k7 nh1 sw1 m0 split                  W: 0-14 0:2, 15-29 15:2, 30-31 30:2   re-set up on [15, 30]
+        ER16 [15, 30] *  ER15 [14, 28] 14  ER17 [16, 31] 15  ER16/lru - 15  ER16/nru [15] 30  ER15/nru [14] 14  ER17/nru [16, 31] 15  ER16/plru - 15  K30R16 - 15  CNT100 [15, 30] *  CNT105 [15, 30] *  LEADL [15, 30] *  EXC [19] 15
+        lead y1..31: 0 7 14 18 18 18 18 18 18 18 18 17 18 18 18 0 7 14 18 18 18 18 18 18 18 18 18 18 18 18 0
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: ['15:1669', '30:1620']
+    87 cfg 0x101   v12 k7 nh1 sw1 m0                        W: 0-24 P0, 25-31 24:6   re-set up on [25]
+        ER16 [25] *  ER15 [25] *  ER17 [25] *  ER16/lru - 25  ER16/nru [25] *  ER15/nru [25] *  ER17/nru [25] *  ER16/plru - 25  K30R16 - 25  CNT100 [25] *  CNT105 [25] *  LEADL [15, 27] 20  EXC [6, 8, 9, 10, 11, 12, 13, 14, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28] 19
+        lead y1..31: 0 7 14 21 28 35 42 49 56 63 70 77 84 91 18 25 32 39 46 53 60 67 74 81 88 95 102 109 0 7 14
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: ['14:5134', '28:7431']
+    88 cfg 0x101   v12 k7 nh1 sw1 m0 edge1(col31)           W: 0-31 P0   re-set up on none
+        ER16 - *  ER15 - *  ER17 - *  ER16/lru - *  ER16/nru - *  ER15/nru - *  ER17/nru - *  ER16/plru - *  K30R16 - *  CNT100 [22] 22  CNT105 [22] 22  LEADL [16, 29] 16  EXC [6, 8, 9, 10, 11, 12, 13, 17, 19, 20, 21, 22, 23, 24, 25, 26, 30] 11
+        lead y1..31: 0 7 14 21 28 35 42 49 56 63 70 76 83 15 22 29 36 43 50 57 64 71 78 85 92 99 15 22 29 36 43
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: ['13:4813', '26:5795']
+    89 cfg 0x101   v12 k7 nh0 sw1 m0                        W: 0-24 P0, 25-31 24:6   re-set up on [25]
+        ER16 [25] *  ER15 [25] *  ER17 [25] *  ER16/lru - 25  ER16/nru [25] *  ER15/nru [25] *  ER17/nru [25] *  ER16/plru - 25  K30R16 - 25  CNT100 [25] *  CNT105 [25] *  LEADL [14, 29] 17  EXC [5, 7, 8, 9, 10, 11, 12, 13, 14, 20, 22, 23, 24, 25, 26, 27, 28] 19
+        lead y1..31: 7 14 21 28 35 42 49 56 63 70 77 84 91 98 0 7 14 21 28 35 42 49 56 63 70 77 84 91 18 25 32
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: ['14:6993', '28:5116']
+    90 cfg 0x101   v12 k7 nh3 sw1 m0                        W: 0-23 P0, 24-31 23:6   re-set up on [24]
+        ER16 [24] *  ER15 [24] *  ER17 [24] *  ER16/lru - 24  ER16/nru [24] *  ER15/nru [24] *  ER17/nru [24] *  ER16/plru - 24  K30R16 - 24  CNT100 [24] *  CNT105 [24] *  LEADL [15, 30] 17  EXC [6, 8, 9, 10, 11, 12, 13, 17, 19, 20, 21, 22, 23, 24, 25, 26] 20
+        lead y1..31: 0 7 14 21 28 35 42 49 56 63 70 77 84 18 25 32 39 46 53 60 67 74 81 87 94 101 0 7 14 21 28
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: ['13:4692', '26:7086']
+   124 cfg 0       v12 k7 nh1 sw1 m0 NEVER x4               W: 0-14 P0, 15-29 14:6, 30-31 29:6   re-set up on [15, 30]
+        ER16 [15, 30] *  ER15 [14, 28] 14  ER17 [16] 15  ER16/lru - 15  ER16/nru [15] 30  ER15/nru [14] 14  ER17/nru [16] 15  ER16/plru - 15  K30R16 - 15  CNT100 [15, 30] *  CNT105 [15, 30] *  LEADL [15, 30] *  EXC [15, 30] *
+        lead y1..31: 0 7 14 18 18 18 18 18 18 18 18 18 18 18 18 0 7 14 18 18 18 18 18 18 18 18 18 18 18 18 0
+        H(y + 1) - H(y) over 900 clk (a collapse) after lines: ['15:1698', '30:1610']
+   all: ER16 603/608  ER15 437/608  ER17 449/608  ER16/lru 427/608  ER16/nru 581/608  ER15/nru 437/608  ER17/nru 449/608  ER16/plru 427/608  K30R16 427/608  CNT100 417/608  CNT105 421/608  LEADL 444/608  EXC 438/608
+LTN. n keys between T's runs on two lines (v 13, sort off). Readers: T's codes, per (keep rule, LTN, LK) the
+     lines right (1 .. e). Palette: T's re-setup a line R(n) = P(n) - P_ctl(n) against the kept control (T to
+     line 31), u = a palette set-up; the n 1 -> 2 step against n 2 -> 3 (LTN 1: c, c; LTN 2: c + u, c);
+     every (rule, LTN, LK)'s predicted re-setups next to it
+    91 v13 reader L0 lines 0-15 keys 1    0-15 0:0
+        fully right: ER/LTN1/LK, ER/LTN1/nLK, ER/LTN2/LK, ER/LTN2/nLK, ER/LTN3/LK, ER/LTN3/nLK, ERR31/LTN1/LK, ERR31/LTN1/nLK, ERR31/LTN2/LK, ERR31/LTN2/nLK, ERR31/LTN3/LK, ERR31/LTN3/nLK, K30R/LTN2/LK, K30R/LTN2/nLK, K30R/LTN3/LK, K30R/LTN3/nLK, EB/LTN2/LK, EB/LTN2/nLK, EB/LTN3/LK, EB/LTN3/nLK, MULTIR/LTN1/LK, MULTIR/LTN1/nLK, MULTIR/LTN2/LK, MULTIR/LTN2/nLK, MULTIR/LTN3/LK, MULTIR/LTN3/nLK
+    92 v13 reader L1 lines 0-15 keys 1    0 0:0, 1 1:0, 2 2:0, 3 3:0, 4 4:0, 5 5:0, 6 6:0, 7 7:0, 8 8:0, 9 9:0, 10 10:0, 11 11:0, 12 12:0, 13 13:0, 14 14:0, 15 15:0
+        fully right: ER/LTN1/LK, ER/LTN1/nLK, ER/LTN2/LK, K30R/LTN1/LK, K30R/LTN1/nLK, K30R/LTN2/LK, EB/LTN1/LK, EB/LTN1/nLK, EB/LTN2/LK
+    93 v13 reader L1 lines 0-15 keys 2    0 0:0, 1 1:0, 2 2:0, 3 3:0, 4 4:0, 5 5:0, 6 6:0, 7 7:0, 8 8:0, 9 9:0, 10 10:0, 11 11:0, 12 12:0, 13 13:0, 14 14:0, 15 15:0
+        fully right: ER/LTN1/LK, ER/LTN1/nLK, ER/LTN2/LK, ER/LTN2/nLK, ER/LTN3/LK, K30R/LTN1/LK, K30R/LTN1/nLK, K30R/LTN2/LK, K30R/LTN2/nLK, K30R/LTN3/LK, EB/LTN1/LK, EB/LTN1/nLK, EB/LTN2/LK, EB/LTN2/nLK, EB/LTN3/LK
+    94 v13 reader L1 lines 0-15 keys 3    0 0:0, 1 1:0, 2 2:0, 3 3:0, 4 4:0, 5 5:0, 6 6:0, 7 7:0, 8 8:0, 9 9:0, 10 10:0, 11 11:0, 12 12:0, 13 13:0, 14 14:0, 15 15:0
+        fully right: ER/LTN1/LK, ER/LTN1/nLK, ER/LTN2/LK, ER/LTN2/nLK, ER/LTN3/LK, ER/LTN3/nLK, K30R/LTN1/LK, K30R/LTN1/nLK, K30R/LTN2/LK, K30R/LTN2/nLK, K30R/LTN3/LK, K30R/LTN3/nLK, EB/LTN1/LK, EB/LTN1/nLK, EB/LTN2/LK, EB/LTN2/nLK, EB/LTN3/LK, EB/LTN3/nLK
+    95 v13 reader L2 lines 0-15 keys 1    1 0:0, 2 1:0, 3 2:0, 4 3:0, 5 4:0, 6 5:0, 7 6:0, 8 7:0, 9 8:0, 10 9:0, 11 10:0, 12 11:0, 13 12:0, 14 13:0, 15 14:0
+        fully right: ER/LTN1/LK, K30R/LTN1/LK, K30R/LTN1/nLK, EB/LTN1/LK, EB/LTN1/nLK
+    96 v13 reader L2 lines 0-15 keys 2    1 0:0, 2 1:0, 3 2:0, 4 3:0, 5 4:0, 6 5:0, 7 6:0, 8 7:0, 9 8:0, 10 9:0, 11 10:0, 12 11:0, 13 12:0, 14 13:0, 15 14:0
+        fully right: ER/LTN1/LK, ER/LTN1/nLK, ER/LTN2/LK, K30R/LTN1/LK, K30R/LTN1/nLK, K30R/LTN2/LK, K30R/LTN2/nLK, EB/LTN1/LK, EB/LTN1/nLK, EB/LTN2/LK, EB/LTN2/nLK
+    97 v13 reader L2 lines 0-15 keys 3    1 0:0, 2 1:0, 3 2:0, 4 3:0, 5 4:0, 6 5:0, 7 6:0, 8 7:0, 9 8:0, 10 9:0, 11 10:0, 12 11:0, 13 12:0, 14 13:0, 15 14:0
+        fully right: ER/LTN1/LK, ER/LTN1/nLK, ER/LTN2/LK, ER/LTN2/nLK, ER/LTN3/LK, K30R/LTN1/LK, K30R/LTN1/nLK, K30R/LTN2/LK, K30R/LTN2/nLK, K30R/LTN3/LK, K30R/LTN3/nLK, EB/LTN1/LK, EB/LTN1/nLK, EB/LTN2/LK, EB/LTN2/nLK, EB/LTN3/LK, EB/LTN3/nLK
+    98 v13 palette L2 lines 0-15 keys 1   period 83 (median 75); deltas: 63 63 75 75 63 75 75 75 75 88 125 113 113
+    99 v13 palette L2 lines 0-15 keys 2   period 137 (median 160); deltas: 74 74 61 123 160 160 184 148 160 160 172 148 160
+   100 v13 palette L2 lines 0-15 keys 3   period 193 (median 209); deltas: 74 135 246 172 209 209 221 197 209 197 233 197 209
+   101 v13 palette L2 lines 0-31 keys 1   period 47 (median 12); deltas: 197 0 12 0 0 135 0 148 0 135 0 135 0 135 12 197 148 0 0 0 0 12 0 12 25 12 12 25 12
+   102 v13 palette L2 lines 0-31 keys 2   period 84 (median 111) dropped 16:1053; deltas: 124 0 12 87 0 99 111 124 111 111 124 111 111 124 111 1053 0 74 0 12 0 99 111 124 111 111 124 111 111
+   103 v13 palette L2 lines 0-31 keys 3   period 149 (median 149); deltas: 74 74 74 99 149 149 149 136 149 161 149 149 161 149 173 669 74 74 74 74 161 149 136 149 161 149 149 161 149
+   104 v13 palette L3 lines 0-15 keys 0   period 19 (median 25); deltas: 12 0 12 12 25 25 37 12 25 25 25 25 12
+   105 v13 palette L3 lines 0-31 keys 0   period 70 (median 72); deltas: 72 72 72 72 60 72 72 72 72 60 72 72 72 72 72 60 72 72 72 72 60 72 72 72 72 72 60 72 72
+   141 v13 reader L4 lines 0-15 keys 1    0 0:0, 1 1:0, 2 2:0, 3 3:0, 4 4:0, 5 5:0, 6 6:0, 7 7:0, 8 8:0, 9 9:0, 10 10:0, 11 11:0, 12 12:0, 13 13:0, 14 14:0, 15 15:0
+        fully right: ER/LTN1/LK, ER/LTN1/nLK, ER/LTN2/LK, ER/LTN3/LK, ERR31/LTN1/LK, ERR31/LTN1/nLK, ERR31/LTN2/LK, ERR31/LTN3/LK, K30R/LTN1/LK, K30R/LTN1/nLK, K30R/LTN2/LK, K30R/LTN3/LK, EB/LTN1/LK, EB/LTN1/nLK, EB/LTN2/LK, EB/LTN3/LK
+   142 v13 reader L4 lines 0-15 keys 2    0 0:0, 1 1:0, 2 2:0, 3 3:0, 4 4:0, 5 5:0, 6 6:0, 7 7:0, 8 8:0, 9 9:0, 10 10:0, 11 11:0, 12 12:0, 13 13:0, 14 14:0, 15 15:0
+        fully right: ER/LTN1/LK, ER/LTN1/nLK, ER/LTN2/LK, ER/LTN2/nLK, ER/LTN3/LK, ERR31/LTN1/LK, ERR31/LTN1/nLK, ERR31/LTN2/LK, ERR31/LTN2/nLK, ERR31/LTN3/LK, K30R/LTN1/LK, K30R/LTN1/nLK, K30R/LTN2/LK, K30R/LTN2/nLK, K30R/LTN3/LK, EB/LTN1/LK, EB/LTN1/nLK, EB/LTN2/LK, EB/LTN2/nLK, EB/LTN3/LK
+   143 v13 reader L5 lines 0-15 keys 1    1 0:0, 2 1:0, 3 2:0, 4 3:0, 5 4:0, 6 5:0, 7 6:0, 8 7:0, 9 8:0, 10 9:0, 11 10:0, 12 11:0, 13 12:0, 14 13:0, 15 14:0
+        fully right: ER/LTN1/LK, ERR31/LTN1/LK, K30R/LTN1/LK, K30R/LTN1/nLK, EB/LTN1/LK, EB/LTN1/nLK
+   144 v13 reader L5 lines 0-15 keys 2    1 0:0, 2 1:0, 3 2:0, 4 3:0, 5 4:0, 6 5:0, 7 6:0, 8 7:0, 9 8:0, 10 9:0, 11 10:0, 12 11:0, 13 12:0, 14 13:0, 15 14:0
+        fully right: ER/LTN1/LK, ER/LTN1/nLK, ER/LTN2/LK, ERR31/LTN1/LK, ERR31/LTN1/nLK, ERR31/LTN2/LK, K30R/LTN1/LK, K30R/LTN1/nLK, K30R/LTN2/LK, K30R/LTN2/nLK, EB/LTN1/LK, EB/LTN1/nLK, EB/LTN2/LK, EB/LTN2/nLK
+   145 v13 reader L6 lines 0-15 keys 1    1 0:0, 2 1:0, 3 2:0, 4 3:0, 5 4:0, 6 5:0, 7 6:0, 8 7:0, 9 8:0, 10 9:0, 11 10:0, 12 11:0, 13 12:0, 14 13:0, 15 14:0
+        fully right: ER/LTN1/LK, ER/LTN2/LK, ERR31/LTN1/LK, ERR31/LTN2/LK, K30R/LTN1/LK, K30R/LTN1/nLK, K30R/LTN2/LK, EB/LTN1/LK, EB/LTN1/nLK, EB/LTN2/LK
+   146 v13 palette L4 lines 0-15 keys 1   period 106 (median 111); deltas: 62 74 123 111 111 111 123 123 86 123 111 123 98
+   147 v13 palette L4 lines 0-31 keys 1   period 64 (median 61); deltas: 0 135 12 135 0 148 0 135 0 148 0 148 0 135 0 148 0 0 49 61 74 61 61 74 61 61 74 61 61
+   readers, scenes fully right per combination: ER/LTN1/LK 12/12  ER/LTN1/nLK 9/12  ER/LTN2/LK 10/12  ER/LTN2/nLK 5/12  ER/LTN3/LK 6/12  ER/LTN3/nLK 2/12  ERR31/LTN1/LK 6/12  ERR31/LTN1/nLK 4/12  ERR31/LTN2/LK 5/12  ERR31/LTN2/nLK 2/12  ERR31/LTN3/LK 3/12  ERR31/LTN3/nLK 1/12  K30R/LTN1/LK 11/12  K30R/LTN1/nLK 11/12  K30R/LTN2/LK 10/12  K30R/LTN2/nLK 7/12  K30R/LTN3/LK 6/12  K30R/LTN3/nLK 3/12  EB/LTN1/LK 11/12  EB/LTN1/nLK 11/12  EB/LTN2/LK 10/12  EB/LTN2/nLK 7/12  EB/LTN3/LK 6/12  EB/LTN3/nLK 3/12  MULTIR/LTN1/LK 1/12  MULTIR/LTN1/nLK 1/12  MULTIR/LTN2/LK 1/12  MULTIR/LTN2/nLK 1/12  MULTIR/LTN3/LK 1/12  MULTIR/LTN3/nLK 1/12
+   palette L2 keys 1: R = +36 clk (median +63), u 39: SET UP AGAIN each line
+   palette L2 keys 2: R = +53 clk (median +48), u 39: SET UP AGAIN each line
+   palette L2 keys 3: R = +44 clk (median +60), u 39: SET UP AGAIN each line
+   palette L3 keys 0: R = -51 clk (median -48), u 39: no re-setup
+   palette L4 keys 1: R = +42 clk (median +49), u 39: SET UP AGAIN each line
+   L2 steps: n1->2 54, n2->3 56, c from the controls 37; n1->2 - n2->3 = -2 (threshold u / 2 = 20): re(1..3) = 1 1 1 or 0 0 0 (R against the controls decides) (the combinations: --predict, 'the L2 steps')
+   palette: combinations consistent with every decided R: K30R/LTN1/nLK, EB/LTN1/nLK, MULTIR/LTN1/nLK
+WR. Writer / reader classes (v 14): R(y)'s codes and per hypothesis the lines right (B: its own pixels too);
+    s 4 / 5 / 8: per line the raw alpha, FULL's (refsw3-offline's light, --ref), ALPHA's (and NOQ's, s 8); a line is
+    counted when at least two hypotheses differ on it (lines where all agree, and FULL-saturated lines, are not);
+    FULL+-1 tolerates an LSB of bump arithmetic
+   106 cfg 0       v14 s0 565 offset          R(y): 0 0:1, 1 1:1, 2 2:1, 3 3:1, 4 4:1, 5 5:1, 6 6:1, 7 7:1, 8 8:1, 9 9:1, 10 10:1, 11 11:1, 12 12:1, 13 13:1, 14 14:1, 15 15:1, 16 16:1, 17 17:1, 18 18:1, 19 19:1, 20 20:1, 21 21:1, 22 22:1, 23 23:1, 24 24:1, 25 25:1, 26 26:1, 27 27:1, 28 28:1, 29 29:1, 30 30:1, 31 31:1
+        W565 */32  N565 0/32  REF */32
+   107 cfg 0       v14 s1 untextured offset   R(y): 0 0:0, 1 1:0, 2 2:0, 3 3:0, 4 4:0, 5 5:0, 6 6:0, 7 7:0, 8 8:0, 9 9:0, 10 10:0, 11 11:0, 12 12:0, 13 13:0, 14 14:0, 15 15:0, 16 16:0, 17 17:0, 18 18:0, 19 19:0, 20 20:0, 21 21:0, 22 22:0, 23 23:0, 24 24:0, 25 25:0, 26 26:0, 27 27:0, 28 28:0, 29 29:0, 30 30:0, 31 31:0
+        WUNT 0/32  NUNT */32  REF */32
+   108 cfg 0       v14 s2 bump with offset    R(y): 0 0:1, 1 1:1, 2 2:1, 3 3:1, 4 4:1, 5 5:1, 6 6:1, 7 7:1, 8 8:1, 9 9:1, 10 10:1, 11 11:1, 12 12:1, 13 13:1, 14 14:1, 15 15:1, 16 16:1, 17 17:1, 18 18:1, 19 19:1, 20 20:1, 21 21:1, 22 22:1, 23 23:1, 24 24:1, 25 25:1, 26 26:1, 27 27:1, 28 28:1, 29 29:1, 30 30:1, 31 31:1
+        BOW */64  BON 32/64  BOREG 32/64  BORN 0/64  REF */64
+   109 cfg 0       v14 s3 reader, reader      R(y): 0 0:0, 1 1:0, 2 2:0, 3 3:0, 4 4:0, 5 5:0, 6 6:0, 7 7:0, 8 8:0, 9 9:0, 10 10:0, 11 11:0, 12 12:0, 13 13:0, 14 14:0, 15 15:0, 16 16:0, 17 17:0, 18 18:0, 19 19:0, 20 20:0, 21 21:0, 22 22:0, 23 23:0, 24 24:0, 25 25:0, 26 26:0, 27 27:0, 28 28:0, 29 29:0, 30 30:0, 31 31:0
+        A1B1 */64  RWRITE 32/64  REF */64
+   110 cfg 0       v14 s4 RGB K3              line:raw/FULL/ALPHA 0:48/48/2 1:87/87/9 2:62/62/16 3:101/101/23 4:76/76/30 5:115/115/37 6:90/90/44 7:129/129/51 8:104/104/58 9:143/143/65 10:118/118/72 11:157/157/79 12:132/132/86 13:171/171/93 14:146/146/100 15:185/185/107 16:160/160/114 17:199/199/121 18:174/174/128 19:213/213/135 20:188/188/142 21:227/227/149 22:202/202/156 23:241/241/163 24:216/216/170 25:255/255/177(sat) 26:230/230/184 27:255/255/191(sat) 28:244/244/198 29:255/255/205(sat) 30:255/255/212(sat) 31:255/255/219(sat)
+        FULL 27/27 (+-1: 27)  ALPHA 0/27 (+-1: 0) (lines where the hypotheses differ)
+   111 cfg 0       v14 s5 RGB K2              line:raw/FULL/ALPHA 0:28/28/2 1:48/48/9 2:42/42/16 3:62/62/23 4:56/56/30 5:76/76/37 6:70/70/44 7:90/90/51 8:84/84/58 9:104/104/65 10:98/98/72 11:118/118/79 12:112/112/86 13:132/132/93 14:126/126/100 15:146/146/107 16:140/140/114 17:160/160/121 18:154/154/128 19:174/174/135 20:168/168/142 21:188/188/149 22:182/182/156 23:202/202/163 24:196/196/170 25:216/216/177 26:210/210/184 27:230/230/191 28:224/224/198 29:244/244/205 30:238/238/212 31:255/255/219(sat)
+        FULL 31/31 (+-1: 31)  ALPHA 0/31 (+-1: 0) (lines where the hypotheses differ)
+   112 cfg 0       v14 s6 Gouraud triangle    R(y): 0 e8, 1 f8, 2 e8, 3 f8, 4 e8, 5 f8, 6 e8, 7 f8, 8 e8, 9 f8, 10 e8, 11 f8, 12 e8, 13 f8, 14 e8, 15 f8, 16 e8, 17 f8, 18 e8, 19 f8, 20 e8, 21 f8, 22 e8, 23 f8, 24 e8, 25 f8, 26 e8, 27 f8, 28 e8, 29 f8, 30 e8, 31 f8
+        LAST */32  V0 0/32  V1 0/32  PLANE 0/32  PLANE0 0/32  NONE 0/32  REF */32
+   113 cfg 0       v14 s7 Gouraud quad        R(y): 0 a8, 1 c8, 2 a8, 3 c8, 4 a8, 5 c8, 6 a8, 7 c8, 8 a8, 9 c8, 10 a8, 11 c8, 12 a8, 13 c8, 14 a8, 15 c8, 16 a8, 17 c8, 18 a8, 19 c8, 20 a8, 21 c8, 22 a8, 23 c8, 24 a8, 25 c8, 26 a8, 27 c8, 28 a8, 29 c8, 30 a8, 31 c8
+        LAST */32  T2V1 0/32  V2 0/32  PLANE 0/32  PLANE0 0/32  NONE 0/32  REF */32
+   114 cfg 0       v14 s8 RGB K3 + Q          line:raw/FULL/ALPHA/NOQ 0:32/32/2/32 1:9/9/9/39 2:46/46/16/46 3:23/23/23/53 4:60/60/30/60 5:37/37/37/67 6:74/74/44/74 7:51/51/51/81 8:88/88/58/88 9:65/65/65/95 10:102/102/72/102 11:79/79/79/109 12:116/116/86/116 13:93/93/93/123 14:130/130/100/130 15:107/107/107/137 16:144/144/114/144 17:121/121/121/151 18:158/158/128/158 19:135/135/135/165 20:172/172/142/172 21:149/149/149/179 22:186/186/156/186 23:163/163/163/193 24:200/200/170/200 25:177/177/177/207 26:214/214/184/214 27:191/191/191/221 28:228/228/198/228 29:205/205/205/235 30:242/242/212/242 31:219/219/219/249
+        FULL 32/32 (+-1: 32)  ALPHA 16/32 (+-1: 16)  NOQ 16/32 (+-1: 16) (lines where the hypotheses differ)
+   115 cfg 0x101   v14 s0 565 offset          R(y): 0 0:1, 1 1:1, 2 2:1, 3 3:1, 4 4:1, 5 5:1, 6 6:1, 7 7:1, 8 8:1, 9 9:1, 10 10:1, 11 11:1, 12 12:1, 13 13:1, 14 14:1, 15 15:1, 16 16:1, 17 17:1, 18 18:1, 19 19:1, 20 20:1, 21 21:1, 22 22:1, 23 23:1, 24 24:1, 25 25:1, 26 26:1, 27 27:1, 28 28:1, 29 29:1, 30 30:1, 31 31:1
+        W565 */32  N565 0/32  REF */32
+   116 cfg 0x101   v14 s1 untextured offset   R(y): 0 0:0, 1 1:0, 2 2:0, 3 3:0, 4 4:0, 5 5:0, 6 6:0, 7 7:0, 8 8:0, 9 9:0, 10 10:0, 11 11:0, 12 12:0, 13 13:0, 14 14:0, 15 15:0, 16 16:0, 17 17:0, 18 18:0, 19 19:0, 20 20:0, 21 21:0, 22 22:0, 23 23:0, 24 24:0, 25 25:0, 26 26:0, 27 27:0, 28 28:0, 29 29:0, 30 30:0, 31 31:0
+        WUNT 0/32  NUNT */32  REF */32
+   117 cfg 0x101   v14 s2 bump with offset    R(y): 0 0:1, 1 1:1, 2 2:1, 3 3:1, 4 4:1, 5 5:1, 6 6:1, 7 7:1, 8 8:1, 9 9:1, 10 10:1, 11 11:1, 12 12:1, 13 13:1, 14 14:1, 15 15:1, 16 16:1, 17 17:1, 18 18:1, 19 19:1, 20 20:1, 21 21:1, 22 22:1, 23 23:1, 24 24:1, 25 25:1, 26 26:1, 27 27:1, 28 28:1, 29 29:1, 30 30:1, 31 31:1
+        BOW */64  BON 32/64  BOREG 32/64  BORN 0/64  REF */64
+   118 cfg 0x101   v14 s3 reader, reader      R(y): 0 0:0, 1 1:0, 2 2:0, 3 3:0, 4 4:0, 5 5:0, 6 6:0, 7 7:0, 8 8:0, 9 9:0, 10 10:0, 11 11:0, 12 12:0, 13 13:0, 14 14:0, 15 15:0, 16 16:0, 17 17:0, 18 18:0, 19 19:0, 20 20:0, 21 21:0, 22 22:0, 23 23:0, 24 24:0, 25 25:0, 26 26:0, 27 27:0, 28 28:0, 29 29:0, 30 30:0, 31 31:0
+        A1B1 */64  RWRITE 32/64  REF */64
+   119 cfg 0x101   v14 s4 RGB K3              line:raw/FULL/ALPHA 0:48/48/2 1:87/87/9 2:62/62/16 3:101/101/23 4:76/76/30 5:115/115/37 6:90/90/44 7:129/129/51 8:104/104/58 9:143/143/65 10:118/118/72 11:157/157/79 12:132/132/86 13:171/171/93 14:146/146/100 15:185/185/107 16:160/160/114 17:199/199/121 18:174/174/128 19:213/213/135 20:188/188/142 21:227/227/149 22:202/202/156 23:241/241/163 24:216/216/170 25:255/255/177(sat) 26:230/230/184 27:255/255/191(sat) 28:244/244/198 29:255/255/205(sat) 30:255/255/212(sat) 31:255/255/219(sat)
+        FULL 27/27 (+-1: 27)  ALPHA 0/27 (+-1: 0) (lines where the hypotheses differ)
+   120 cfg 0x101   v14 s5 RGB K2              line:raw/FULL/ALPHA 0:28/28/2 1:48/48/9 2:42/42/16 3:62/62/23 4:56/56/30 5:76/76/37 6:70/70/44 7:90/90/51 8:84/84/58 9:104/104/65 10:98/98/72 11:118/118/79 12:112/112/86 13:132/132/93 14:126/126/100 15:146/146/107 16:140/140/114 17:160/160/121 18:154/154/128 19:174/174/135 20:168/168/142 21:188/188/149 22:182/182/156 23:202/202/163 24:196/196/170 25:216/216/177 26:210/210/184 27:230/230/191 28:224/224/198 29:244/244/205 30:238/238/212 31:255/255/219(sat)
+        FULL 31/31 (+-1: 31)  ALPHA 0/31 (+-1: 0) (lines where the hypotheses differ)
+   121 cfg 0x101   v14 s6 Gouraud triangle    R(y): 0 e8, 1 f8, 2 e8, 3 f8, 4 e8, 5 f8, 6 e8, 7 f8, 8 e8, 9 f8, 10 e8, 11 f8, 12 e8, 13 f8, 14 e8, 15 f8, 16 e8, 17 f8, 18 e8, 19 f8, 20 e8, 21 f8, 22 e8, 23 f8, 24 e8, 25 f8, 26 e8, 27 f8, 28 e8, 29 f8, 30 e8, 31 f8
+        LAST */32  V0 0/32  V1 0/32  PLANE 0/32  PLANE0 0/32  NONE 0/32  REF */32
+   122 cfg 0x101   v14 s7 Gouraud quad        R(y): 0 a8, 1 c8, 2 a8, 3 c8, 4 a8, 5 c8, 6 a8, 7 c8, 8 a8, 9 c8, 10 a8, 11 c8, 12 a8, 13 c8, 14 a8, 15 c8, 16 a8, 17 c8, 18 a8, 19 c8, 20 a8, 21 c8, 22 a8, 23 c8, 24 a8, 25 c8, 26 a8, 27 c8, 28 a8, 29 c8, 30 a8, 31 c8
+        LAST */32  T2V1 0/32  V2 0/32  PLANE 0/32  PLANE0 0/32  NONE 0/32  REF */32
+   123 cfg 0x101   v14 s8 RGB K3 + Q          line:raw/FULL/ALPHA/NOQ 0:32/32/2/32 1:9/9/9/39 2:46/46/16/46 3:23/23/23/53 4:60/60/30/60 5:37/37/37/67 6:74/74/44/74 7:51/51/51/81 8:88/88/58/88 9:65/65/65/95 10:102/102/72/102 11:79/79/79/109 12:116/116/86/116 13:93/93/93/123 14:130/130/100/130 15:107/107/107/137 16:144/144/114/144 17:121/121/121/151 18:158/158/128/158 19:135/135/135/165 20:172/172/142/172 21:149/149/149/179 22:186/186/156/186 23:163/163/163/193 24:200/200/170/200 25:177/177/177/207 26:214/214/184/214 27:191/191/191/221 28:228/228/198/228 29:205/205/205/235 30:242/242/212/242 31:219/219/219/249
+        FULL 32/32 (+-1: 32)  ALPHA 16/32 (+-1: 16)  NOQ 16/32 (+-1: 16) (lines where the hypotheses differ)
+   148 cfg 0       v14 s9 Gouraud quad, tri 1 hidden R(y): 0 a8, 1 c8, 2 a8, 3 c8, 4 a8, 5 c8, 6 a8, 7 c8, 8 a8, 9 c8, 10 a8, 11 c8, 12 a8, 13 c8, 14 a8, 15 c8, 16 a8, 17 c8, 18 a8, 19 c8, 20 a8, 21 c8, 22 a8, 23 c8, 24 a8, 25 c8, 26 a8, 27 c8, 28 a8, 29 c8, 30 a8, 31 c8
+        LAST */32  T2V1 0/32  T2V2 0/32  T1LAST 0/32  PLANE 0/32  PLANE0 0/32  NONE 0/32  REF */32
+   149 cfg 0x101   v14 s9 Gouraud quad, tri 1 hidden R(y): 0 a8, 1 c8, 2 a8, 3 c8, 4 a8, 5 c8, 6 a8, 7 c8, 8 a8, 9 c8, 10 a8, 11 c8, 12 a8, 13 c8, 14 a8, 15 c8, 16 a8, 17 c8, 18 a8, 19 c8, 20 a8, 21 c8, 22 a8, 23 c8, 24 a8, 25 c8, 26 a8, 27 c8, 28 a8, 29 c8, 30 a8, 31 c8
+        LAST */32  T2V1 0/32  T2V2 0/32  T1LAST 0/32  PLANE 0/32  PLANE0 0/32  NONE 0/32  REF */32
